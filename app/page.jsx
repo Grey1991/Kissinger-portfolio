@@ -1,74 +1,33 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { RESUME_DATA } from './data/resume-data';
-
-// UI Components
-
-// Section Components
-import { Navigation } from './components/sections/Navigation';
-import { HeroSection } from './components/sections/HeroSection';
-import { AboutSection } from './components/sections/AboutSection';
-import { SkillsSection } from './components/sections/SkillsSection';
-import { WorksSection } from './components/sections/WorksSection';
-import { ContactSection } from './components/sections/ContactSection';
-
-// Complex Components
-import { ProjectModal } from './components/ProjectModal';
-
-// Styles
-import './styles/animations.css';
-import './styles/case-studies.css';
-import './styles/case-study-gallery.css';
+import { useState } from "react";
+import { RESUME_DATA } from "./data/resume-data";
+import { ProjectModal } from "./components/ProjectModal";
+import { StudioHeader } from "./components/sections/studio/StudioHeader";
+import { StudioIntro } from "./components/sections/studio/StudioIntro";
+import { StudioWork } from "./components/sections/studio/StudioWork";
+import { StudioAbout } from "./components/sections/studio/StudioAbout";
+import { StudioNavigation } from "./components/sections/studio/StudioNavigation";
+import "./styles/animations.css";
+import "./styles/case-studies.css";
+import "./styles/case-study-gallery.css";
+import "./styles/studio-home.css";
 
 export default function Portfolio() {
-  const [selectedProject, setSelectedProject] = useState(null);
-
+  const [project, setProject] = useState(null);
+  const openProject = (id) => setProject(RESUME_DATA.projects.find(item => item.id === id));
   return (
-    <div className="portfolio-home min-h-screen font-sans">
-
-      {/* Navigation */}
-      <Navigation 
-        email={RESUME_DATA.contact.email}
-        linkedin={RESUME_DATA.contact.linkedin}
-      />
-
-      {/* Hero Section */}
-      <HeroSection name={RESUME_DATA.name} role={RESUME_DATA.role} />
-
-      {/* Main Content */}
-      <main className="relative z-10">
-        
-        {/* Works Section */}
-        <WorksSection 
-          projects={RESUME_DATA.projects}
-          onProjectClick={setSelectedProject}
-        />
-
-        <AboutSection summary={RESUME_DATA.summary} />
-
-        {/* Skills Section */}
-        <SkillsSection 
-          skills={RESUME_DATA.skills}
-          tools={RESUME_DATA.tools}
-        />
-
-        {/* Contact Section */}
-        <ContactSection 
-          email={RESUME_DATA.contact.email}
-          linkedin={RESUME_DATA.contact.linkedin}
-          website={RESUME_DATA.contact.website}
-        />
-
-      </main>
-      
-      {/* Project Detail Modal */}
-      {selectedProject && (
-        <ProjectModal 
-          project={selectedProject} 
-          onClose={() => setSelectedProject(null)} 
-        />
-      )}
-    </div>
+    <>
+      <div className="studio-portfolio">
+        <StudioHeader />
+        <main>
+          <StudioIntro />
+          <StudioWork onSelect={openProject} paused={Boolean(project)} />
+          <StudioAbout />
+        </main>
+        <StudioNavigation />
+      </div>
+      {project && <div className="portfolio-home"><ProjectModal project={project} onClose={() => setProject(null)} /></div>}
+    </>
   );
 }

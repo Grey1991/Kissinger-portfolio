@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title description">
+  <title id="title">Kissinger Hu</title>
+  <desc id="description">A charcoal cat silhouette with the initials K and H in cream.</desc>
+  <path fill="#252621" d="M7 27 6 7c0-2 2-3 4-2l14 10c5-2 11-2 16 0L54 5c2-1 4 0 4 2l-1 20c2 3 3 7 3 11 0 13-11 22-28 22S4 51 4 38c0-4 1-8 3-11Z"/>
+  <g fill="none" stroke="#faf8ee" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 26v20m12-20L17 37l13 9"/>
+    <path d="M36 26v20m13-20v20M36 36h13"/>
+  </g>
+</svg>
