@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { usePortfolioAnalytics } from "./hooks/usePortfolioAnalytics";
+import { AnalyticsNotice } from "./components/AnalyticsNotice";
 import { RESUME_DATA } from "./data/resume-data";
 import { ProjectModal } from "./components/ProjectModal";
 import { StudioHeader } from "./components/sections/studio/StudioHeader";
@@ -31,10 +33,12 @@ export default function Portfolio() {
   // Keep only the selection so an open case follows edits to the project data.
   const openProject = (id) => setProject({ id });
   const activeProject = project && RESUME_DATA.projects.find(item => item.id === project.id);
+  const analytics = usePortfolioAnalytics(activeProject?.id);
   return (
     <>
       <div className="studio-portfolio">
         <StudioHeader />
+        {!activeProject && analytics.needsChoice && <AnalyticsNotice choose={analytics.choose} />}
         <main>
           <StudioIntro />
           <StudioWork onSelect={openProject} paused={Boolean(activeProject)} />

@@ -1,0 +1,74 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("/studio/dm-sans-latin.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+.notice {
+  position: fixed;
+  bottom: 22px;
+  right: 24px;
+  z-index: 9;
+  width: 315px;
+  padding: 16px 18px;
+  background: #fcfbf8;
+  border: 1px solid #d9dad4;
+  border-radius: 18px;
+  box-shadow: 0 6px 24px #46321b12;
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.notice p a, .privacy a {
+  color: #78472d;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.buttons button {
+  cursor: pointer;
+  border: 1px solid #c7c3bb;
+  border-radius: 999px;
+  background: #fff;
+  min-height: 44px;
+  padding: 8px 16px;
+  font-weight: 550;
+}
+
+.notice button { flex: 1; }
+.buttons button:hover { background: #f6eee5; }
+.buttons button:focus-visible, .privacy a:focus-visible {
+  outline: 3px solid #78472d;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1080px), (max-height: 520px) {
+  .notice {
+    position: static;
+    width: min(100% - 40px, 570px);
+    margin: 12px auto 0;
+    padding: 12px 14px;
+    box-shadow: none;
+  }
+}
+
+.privacy {
+  min-height: 100svh;
+  padding: clamp(32px, 7vw, 100px) 24px;
+  background: #fcfbf8;
+  color: #222320;
+  font: 1rem/1.6 "DM Sans", Arial, sans-serif;
+}
+.privacy > div { max-width: 630px; margin: auto; }
+.privacy h1 { margin: 36px 0 20px; font-size: clamp(3rem, 7vw, 5rem); line-height: 1.06; letter-spacing: -.06em; font-weight: 550; }
+.privacy h2 { margin-top: 30px; font-size: 1.35rem; letter-spacing: -.035em; font-weight: 600; }
+.privacy section { border-block: 1px solid #d9dad4; padding: 20px 0; }
+.privacy p + p, .privacy h2 + p { margin-top: 12px; }

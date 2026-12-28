@@ -155,7 +155,7 @@ footer{padding:28px 0 100px;border-top:1px solid var(--line);display:flex;justif
  .projects{margin:45px auto}.project+.project{margin-top:56px}.project-link{display:block;padding:0 4px}.stack{width:min(95%,440px);margin:0 auto;aspect-ratio:1.85}.project-copy{padding:13px 3% 0}.project-summary{margin:14px 0 8px}.case-action{margin-top:12px}.project-title{font-size:1.65rem}
  .archive{margin-top:66px;padding:26px 0 15px}.archive ul{grid-template-columns:1fr;gap:0}.archive li button{padding:12px 0}
  .about{grid-template-columns:1fr;gap:32px;padding-block:64px}.about-art{order:2}.about-art img{max-width:420px;margin:auto}
- footer{font-size:.83rem;padding-bottom:99px}.dock a{padding:9px 13px}
+ footer{font-size:.83rem;padding-bottom:99px;flex-wrap:wrap;gap:8px 12px}.dock a{padding:9px 13px}
 }
 @media(max-width:440px){
  .work .section-heading h2{font-size:clamp(1.35rem,6.4vw,1.625rem)}

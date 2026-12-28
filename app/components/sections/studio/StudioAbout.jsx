@@ -24,7 +24,11 @@ export function StudioAbout() {
       </div>
     </section>
 
-  <footer className="wrapper" id="contact"><a href="mailto:huweina98@gmail.com">huweina98@gmail.com</a><a href="#top">Back to top</a></footer>
+    <footer className="wrapper" id="contact">
+      <a href="mailto:huweina98@gmail.com">huweina98@gmail.com</a>
+      <a href="/privacy">Privacy</a>
+      <a href="#top">Back to top</a>
+    </footer>
     </>
   );
 }
