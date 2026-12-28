@@ -1,4 +1,4 @@
-import { Maximize2 } from 'lucide-react';
+import { EnlargeIcon } from '../ui/EnlargeIcon';
 import { PortfolioImage } from '../ui/PortfolioImage';
 import type { CaseScreen } from '../../data/case-study-presentation';
 
@@ -23,6 +23,6 @@ export function CaseStudyScreenPreview({ screen, onInspect, eager = false }: Pro
       <PortfolioImage src={screen.src} alt={screen.alt} original loading={loading} />
       {screen.companions?.map(item => <PortfolioImage key={item.src} src={item.src} alt={item.alt} original loading={loading} />)}
     </div> : <PortfolioImage src={screen.src} alt={screen.alt} loading={loading} fetchPriority={eager ? 'high' : 'auto'} sizes={screen.frame === 'surfguard-dashboard' ? '(min-width: 1280px) 3500px, (min-width: 768px) 2200px, 1100px' : '(min-width: 1280px) 1150px, 100vw'} />}
-    <span className="case-screen-enlarge" aria-hidden="true"><Maximize2 size={15} /><span>Inspect screen</span></span>
+    <EnlargeIcon />
   </button>;
 }

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1488" viewBox="0 0 360 744" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+<title>Mobile / pending</title>
+<rect x="0" y="0" width="360" height="744" rx="0" fill="#f6f6f6" stroke="none"/><g id="Top-navigation">
+<rect x="0" y="0" width="360" height="58" rx="0" fill="#ebebeb" stroke="none"/><circle cx="27" cy="29" r="11" fill="#929292"/><rect x="48" y="24" width="65" height="10" rx="2.2" fill="#aaa" stroke="none"/><circle cx="295" cy="29" r="15" fill="#aaa"/><path d="M320 23h21m-21 6h21m-21 6h21" fill="none" stroke="#929292" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Title">
+<rect x="18" y="89.05" width="103" height="12" rx="2.64" fill="#949494" stroke="none"/><rect x="274" y="78" width="68" height="34" rx="4" fill="#ccc" stroke="none"/><rect x="293" y="90.6" width="28" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+<g id="Approval-notice">
+<rect x="18" y="135" width="324" height="117" rx="3" fill="#e7e7e7" stroke="none"/><rect x="18" y="135" width="4" height="117" rx="0" fill="#454545" stroke="none"/><rect x="35" y="150.95" width="138" height="9" rx="1.98" fill="#949494" stroke="none"/><rect x="35" y="176.25" width="241" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="35" y="196.25" width="76" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="35" y="222.6" width="136" height="8" rx="1.76" fill="#949494" stroke="none"/><rect x="35" y="237" width="132" height="1" rx="0" fill="#232323" stroke="none"/><path d="M204 228h14m-6-6 6 6-6 6" fill="none" stroke="#232323" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Personal-information">
+<rect x="18" y="266" width="324" height="355" rx="3" fill="#fff" stroke="#d7d7d7"/><rect x="36" y="286.3" width="127" height="10" rx="2.2" fill="#949494" stroke="none"/><rect x="36" y="314" width="288" height="1" rx="0" fill="#d7d7d7" stroke="none"/><g id="Field-0">
+<rect x="36" y="333.25" width="70" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="36" y="353" width="288" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="48" y="366" width="68" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-1">
+<rect x="36" y="405.25" width="64" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="36" y="425" width="288" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="48" y="438" width="44" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-2">
+<rect x="36" y="477.25" width="44" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="36" y="497" width="288" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="48" y="510" width="91" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-3">
+<rect x="36" y="549.25" width="39" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="36" y="569" width="288" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="48" y="582" width="147" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+</g>
+<g id="Section-list">
+<rect x="18" y="633" width="324" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M36 653l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="62" y="651.25" width="100" height="8" rx="1.76" fill="#949494" stroke="none"/>
+<rect x="18" y="687" width="324" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M36 707l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><rect x="62" y="705.25" width="111" height="8" rx="1.76" fill="#949494" stroke="none"/>
+</g>
+</svg>

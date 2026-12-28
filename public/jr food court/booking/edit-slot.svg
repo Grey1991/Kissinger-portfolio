@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="226" viewBox="0 0 304 226" font-family="Roboto, Helvetica Neue, Arial, sans-serif">
+<title>Edit the booking · keep the current seat until the change is confirmed</title>
+<rect x="0" y="0" width="304" height="226" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="20" y="39" text-anchor="start" font-size="22" font-weight="600" fill="#242322">Change booking</text>
+<text x="20" y="72" text-anchor="start" font-size="17" font-weight="400" fill="#565454">Table 6  ·  Thu 20 Oct</text>
+<text x="20" y="116" text-anchor="start" font-size="22" font-weight="500" fill="#565454">12:00</text>
+<path d="M90 108H121m-7 -7l7 7 -7 7" fill="none" stroke="#ac3b21" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="140" y="116" text-anchor="start" font-size="22" font-weight="600" fill="#ac3b21">12:45</text>
+<path d="M20 141H284" fill="none" stroke="#dcd8d7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="57" y="185" text-anchor="middle" font-size="15" font-weight="600" fill="#ac3b21">Keep 12:00</text>
+<rect x="115" y="155" width="169" height="48" rx="24" fill="#c64e2f" stroke="none" stroke-width="1"/>
+<text x="199.5" y="185" text-anchor="middle" font-size="17" font-weight="600" fill="white">Confirm 12:45</text>
+</svg>

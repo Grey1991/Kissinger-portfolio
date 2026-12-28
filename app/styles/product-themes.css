@@ -1,0 +1,172 @@
+/* Theme the reading surface only. Product images keep their original colours. */
+.portfolio-home .project-detail-modal[data-project="nootee"] {
+  --accent:#075da3;--toast:#6b9ac4;--latte:#e0effe;--cream:#f5faff;--cocoa:#143e62;
+  --surface:#edf5fc;--rule:#d5e2ef;--story-copy:#405265;--story-ink:#172431;--paper:#fbfcfe;
+}
+.portfolio-home .project-detail-modal[data-project="jrfood"] {
+  --accent:#a63c1f;--toast:#c8775c;--latte:#fce8e2;--cream:#fff7f4;--cocoa:#813821;
+  --surface:#fff1ea;--rule:#eedad1;--story-copy:#504440;--story-ink:#312624;--paper:#fffdfb;
+}
+/* The three member services share a cool reading surface. Their controls
+   follow the portal header, admin sidebar and public join form respectively. */
+.portfolio-home .project-detail-modal[data-project="slshub"] {
+  --accent:#1953ac; --cocoa:#373b48; --toast:#7897c4;
+  --paper:#fbfcfe; --cream:#f4f8ff; --latte:#dfebfc; --surface:#edf3fa;
+  --rule:#d7dfea; --story-ink:#242b39; --story-copy:#465264;
+  --cover:linear-gradient(115deg,#f2f6fc 15%,#e2edfa 64%,#d5e8f6);
+  --mark:#e8ae25;
+  --live:#186044;
+  .project-detail-content {
+    #rules-governance .bg-slate-700 {background:var(--toast)}
+    #rules-governance .border-l-4:not(:hover) {border-color:var(--rule)}
+    :is(#design-system,#quality-readiness) button:has(> .preview-enlarge) {background:var(--surface)}
+  }
+}
+.portfolio-home .project-detail-modal[data-project="surfguard"] {
+  --accent:#364f99; --cocoa:#293b6a; --toast:#8494bf;
+  --paper:#fafbfe; --cream:#f4f6fc; --latte:#e0e6f6; --surface:#edf0f8;
+  --rule:#d7deed; --story-ink:#20293e; --story-copy:#454f68;
+  --cover:linear-gradient(112deg,#eff2fc,#dce4f5 65%,#d5ecf1);
+  --mark:#168377; --live:#126358;
+}
+.portfolio-home .project-detail-modal[data-project="memberjoin"] {
+  --accent:#1452c9; --cocoa:#163875; --toast:#7597de;
+  --paper:#fcfdff; --cream:#f3f7ff; --latte:#deedff; --surface:#edf4ff;
+  --rule:#d7e2f3; --story-ink:#172238; --story-copy:#43516b;
+  --cover:linear-gradient(112deg,#edf5ff 4%,#e0eeff 50%,#f0e9ff);
+  --mark:#2762f2; --live:#16604a;
+  --primary-action:#1754db;
+  --family-wash:#eee7ff;
+}
+
+/* HubX uses graphite panels and blue selection. CourtCanva uses the V2
+   rail and canvas, with a deeper orange for small text on light surfaces. */
+.portfolio-home .project-detail-modal[data-project="hubx"] {
+  --accent:#165cd7; --cocoa:#192c50; --toast:#7398d3;
+  --paper:#fafbfe; --cream:#f3f7ff; --latte:#dbeaff; --surface:#edf2fb;
+  --rule:#d4deed; --story-ink:#181d2a; --story-copy:#424e65;
+  --cover:linear-gradient(112deg,#17181f 4%,#1f2432 55%,#203b67);
+  --mark:#509bff; --cover-ink:#f4f6fc; --cover-label:#b1dcfd; --cover-copy:#d8d8dd;
+  --primary-action:#165cd7; --action-hover:#134fbb;
+  --selection:#b1dcfd;
+}
+.portfolio-home .project-detail-modal[data-project="courtcanva"] {
+  --accent:#ab3907; --cocoa:#0f172b; --toast:#ca754e;
+  --paper:#fbfcfe; --cream:#fff6f1; --latte:#ffe7d9; --surface:#edf1f7;
+  --rule:#d5deea; --story-ink:#0f172b; --story-copy:#45536a;
+  --cover:linear-gradient(112deg,#f2f5fa 8%,#e2e8f0 70%,#d8e1ed);
+  --mark:#f54a00;
+}
+
+.portfolio-home .project-detail-modal[data-project]:is(
+  [data-project="slshub"],[data-project="surfguard"],[data-project="memberjoin"],
+  [data-project="hubx"],[data-project="courtcanva"],[data-project="nootee"],[data-project="jrfood"]
+) {
+  --lift:0 5px 18px color-mix(in srgb,var(--cocoa) 6%,transparent);
+  background:var(--paper);
+  .project-detail-frame,.project-detail-layout,.chapter-options {background:var(--paper)}
+  .project-detail-frame::before {background:linear-gradient(var(--paper) 66%,transparent)}
+  .sls-opening .sls-opening-stage {background:linear-gradient(115deg,var(--surface),var(--latte));color:var(--story-ink)}
+  .sls-opening h2 svg {stroke:var(--toast)}
+  .sls-opening .case-opening-status {color:var(--cocoa);border-color:var(--toast)}
+  .case-opening-status > span {background:var(--accent);box-shadow:0 0 0 3px var(--latte)}
+  .sls-opening .sls-opening-role,.case-reading-nav :is(a,button) {color:var(--story-copy)}
+  .case-reading-nav,.project-detail-close {background:color-mix(in srgb,var(--paper) 95%,transparent);scrollbar-color:var(--toast) transparent}
+  .case-reading-nav a[aria-current] {color:var(--cocoa)}
+  .case-reading-nav a:not([aria-current]):hover,.project-detail-close:hover {border-color:var(--toast);background:var(--cream);color:var(--cocoa)}
+  .chapter-picker button:is(:hover,[aria-expanded="true"]) {box-shadow:inset 0 0 0 1px var(--toast)}
+  .sls-opening .case-opening-link {background:var(--cocoa);color:white}
+  .sls-opening .case-opening-link:hover {background:var(--accent)}
+  .project-detail-content {
+    --hub-wash:var(--surface);
+    .phase-title::after,.hub-divider::after {background:var(--rule)}
+    .hub-intro > p,.story-lead,.report-strip dt,.hub-bridge {color:var(--story-copy)}
+    .case-study-heading,.case-scope-meta dd {color:var(--story-ink)}
+    #case-context .space-y-6 > div:last-child {background:var(--latte)}
+    .preview-enlarge {background:var(--cream);border-color:var(--rule);color:var(--accent)}
+    #hifi-section button[aria-pressed=true],#hifi-section button.w-12 {background:var(--accent);color:white;box-shadow:var(--lift)}
+    #hifi-section button[aria-pressed=false] {background:var(--surface);color:var(--cocoa);border:1px solid var(--rule)}
+    #hifi-section button.w-1\.5 {background:var(--toast)}
+    #hifi-section .text-pink-400 {background:var(--latte);color:var(--cocoa);border-color:var(--rule)}
+  }
+}
+
+.portfolio-home .project-detail-modal[data-project]:is(
+  [data-project="slshub"],[data-project="surfguard"],[data-project="memberjoin"],
+  [data-project="hubx"],[data-project="courtcanva"]
+) {
+  --ink:var(--story-ink);
+  --reading-title:var(--story-ink);
+  --reading-body:var(--story-copy);
+  --reading-line:var(--rule);
+  --portfolio-accent:var(--accent);
+  .project-detail-scroll {scrollbar-color:var(--toast) transparent}
+  .sls-opening {
+    .sls-opening-stage {background:var(--cover);color:var(--cover-ink,var(--story-ink))}
+    .sls-opening-label {color:var(--cover-label,var(--accent))}
+    .sls-opening-role {color:var(--cover-copy,var(--story-copy))}
+    .case-opening-status {color:var(--live,var(--cocoa));border-color:var(--toast)}
+    .case-opening-status > span {background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,currentColor 10%,transparent)}
+    h2 svg {stroke:var(--mark)}
+    .sls-patrol-print::after {background:color-mix(in srgb,var(--toast) 36%,#ffffff70)}
+    .case-opening-link {
+      border-color:transparent;background:var(--primary-action,var(--cocoa));
+      &:is(:hover,:focus-visible) {background:var(--action-hover,var(--accent));color:white}
+    }
+    :is(button,a):focus-visible {outline-color:var(--cover-label,var(--accent))}
+  }
+  .case-reading-nav :is(a,button):focus-visible,.project-detail-close:focus-visible {outline:2px solid var(--accent);outline-offset:1px}
+  .case-reading-desktop a:not([aria-current]):focus-visible {background:var(--cream);color:var(--cocoa)}
+  .chapter-options a[aria-current] {background:var(--latte);color:var(--cocoa)}
+  .chapter-options {box-shadow:0 12px 36px color-mix(in srgb,var(--cocoa) 12%,transparent)}
+  .project-detail-content {
+    color:var(--story-ink);
+    .case-ending {--rule:inherit;--lift:inherit;color:var(--story-ink)}
+    .case-next-copy {color:var(--story-copy)}
+    .case-next-copy strong {color:var(--story-ink)}
+    .story-quality {background:var(--surface)}
+    .qa-row,.report-note,.report-outcomes p {color:var(--story-copy)}
+    .qa-route strong {border-color:var(--rule);color:var(--story-ink)}
+    .case-report h4,.case-scope-meta dd {color:var(--story-ink)}
+    button:has(> .preview-enlarge) {
+      &:focus-visible {outline-color:var(--accent)}
+      > .preview-enlarge {box-shadow:var(--lift)}
+      &:is(:hover,:focus-visible) > .preview-enlarge {background:var(--latte);border-color:var(--toast);color:var(--cocoa)}
+      > .preview-caption {background:color-mix(in srgb,var(--paper) 96%,transparent);color:var(--cocoa)}
+    }
+  }
+}
+
+.portfolio-home .project-detail-modal[data-project="jrfood"] .project-detail-content {
+  #flow {
+    button[aria-pressed=true] {background:var(--accent);color:white;box-shadow:var(--lift)}
+    button[aria-pressed=false] {color:var(--cocoa)}
+    .case-flow-scroll {background:var(--cream);border-color:var(--rule);scrollbar-color:var(--toast) var(--surface)}
+    .case-flow-canvas line {stroke:var(--toast)}
+    .case-flow-canvas .rounded-full {color:var(--story-ink);background:white;border-color:var(--toast);box-shadow:var(--lift)}
+    .case-flow-canvas :is(.text-purple-200,.text-cyan-200) {background:var(--latte);color:var(--cocoa)}
+    .case-flow-canvas .italic {color:var(--story-copy)}
+  }
+  #testing {
+    h2 > span {background:var(--toast)}
+    /* Both exports already include their own status bar and safe area. */
+    .border-slate-700:has(img) {border-color:#282524}
+    .border-slate-700:has(img) > .bg-black {display:none}
+    .pt-16:has(img) {padding-top:0}
+    .pt-16 img {object-fit:contain}
+    button.border-l-4 {filter:none;opacity:1;color:var(--story-copy)}
+    button.border-l-4.opacity-100 {border-left-color:var(--accent)}
+    button.border-l-4.opacity-40:hover {background:var(--cream)}
+    button.rounded-full.bg-white {background:var(--accent);color:white}
+    button.rounded-full.bg-transparent {color:var(--story-copy)}
+    .text-red-400 {color:var(--accent)}
+    .text-emerald-400 {color:#245a50}
+  }
+  #lowfi-carousel button.h-2 {background:var(--rule)}
+  #lowfi-carousel button.h-2.w-8 {background:var(--accent)}
+  #define-solutions .case-roadmap-step::before {background:var(--rule)}
+  #final-polish-gallery .columns-2 {
+    img {opacity:1;aspect-ratio:430/932}
+    button:hover {border-color:var(--toast);box-shadow:var(--lift)}
+  }
+}

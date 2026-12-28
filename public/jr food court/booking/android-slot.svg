@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="284" height="256" viewBox="0 0 284 256" font-family="Roboto, Helvetica Neue, Arial, sans-serif">
+<title>Android time dialog · proposed interaction</title>
+<rect x="0" y="0" width="284" height="256" rx="0" fill="#fff9f7" stroke="none" stroke-width="1"/>
+<text x="24" y="39" text-anchor="start" font-size="22" font-weight="500" fill="#242322">Time slot</text>
+<circle cx="36" cy="76" r="9" fill="none" stroke="#565454" stroke-width="2"/>
+<text x="64" y="82" text-anchor="start" font-size="18" font-weight="400" fill="#242322">11:15 – 12:00</text>
+<circle cx="36" cy="122" r="9" fill="none" stroke="#c64e2f" stroke-width="2"/>
+<circle cx="36" cy="122" r="5" fill="#c64e2f" stroke="none" stroke-width="1"/>
+<text x="64" y="128" text-anchor="start" font-size="18" font-weight="600" fill="#242322">12:00 – 12:45</text>
+<circle cx="36" cy="168" r="9" fill="none" stroke="#565454" stroke-width="2"/>
+<text x="64" y="174" text-anchor="start" font-size="18" font-weight="400" fill="#242322">12:45 – 13:30</text>
+<text x="166" y="229" text-anchor="middle" font-size="16" font-weight="600" fill="#ac3b21">Cancel</text>
+<text x="242" y="229" text-anchor="middle" font-size="16" font-weight="600" fill="#ac3b21">OK</text>
+</svg>

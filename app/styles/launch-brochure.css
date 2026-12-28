@@ -1,0 +1,154 @@
+.fold-reader {
+  .fold-panel {container-type:inline-size;aspect-ratio:1/2.1;position:relative;flex:none;text-align:left}
+  .fold-paper {position:absolute;inset:0;overflow:hidden;padding:8cqw;background:#fffdf5;color:#112f47;font:400 4.45cqw/1.42 Arial,sans-serif;letter-spacing:0}
+  .fold-paper::after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#060d1e18,transparent 5%,transparent 94%,#060d1e0c)}
+  .fold-paper :is(header,footer) {display:flex;align-items:center;justify-content:space-between;text-transform:uppercase;font:700 3.05cqw/1.2 Arial,sans-serif;letter-spacing:.22cqw;color:inherit}
+  .fold-paper header {border-bottom:.35cqw solid;padding-bottom:4cqw}
+  .fold-paper footer {position:absolute;bottom:7cqw;left:8cqw;right:8cqw}
+  .fold-paper h3 {font:700 12.4cqw/.96 Arial,sans-serif;letter-spacing:-.8cqw;color:inherit;margin:10cqw 0 6cqw}
+  .fold-paper h4 {display:flex;align-items:center;gap:2cqw;border-top:.32cqw solid;padding-top:4cqw;margin:7cqw 0 2cqw;font:700 5.4cqw/1.1 Arial,sans-serif;letter-spacing:-.18cqw;color:inherit}
+  .fold-paper h4 svg {width:5cqw;height:5cqw}
+  .fold-paper p {margin:0;font:inherit;letter-spacing:inherit;color:inherit}
+  .fold-paper img {display:block;width:100%;max-width:none;height:auto;max-height:none;border-radius:0;box-shadow:none}
+  .fold-0 .fold-paper,.fold-5 .fold-paper {background:#082e49;color:#fffdf5}
+  /* The empty strip of coast at the edge of the photo continues the login horizon. */
+  .fold-0 .fold-paper {
+    background:linear-gradient(180deg,#05283f 0%,#103c55 26%,#6c97a3 42%,#fff0cc 61%,#dfc196 74%,#faecd8);
+    isolation:isolate;
+  }
+  .fold-0 header {position:relative;z-index:1;font-size:2.7cqw;letter-spacing:.18cqw}
+  .fold-0 header span:first-child {display:flex;align-items:center;gap:2.5cqw}
+  .fold-mark {display:block;position:relative;overflow:hidden;width:9cqw;height:9cqw;border-radius:50%}
+  .fold-mark img {position:absolute;width:1481.48%;left:-66.67%;top:-66.67%}
+  .fold-cover-title {position:absolute;top:30cqw;left:7cqw;z-index:1}
+  .fold-cover-title b {display:block;white-space:nowrap;font:800 22.4cqw/.98 Arial,sans-serif;letter-spacing:-1.7cqw}
+  .fold-cover-title em {display:block;color:#ffcf55;font:italic 9.4cqw/1.1 Georgia,serif;letter-spacing:-.35cqw;margin:3cqw 0}
+  .fold-photo {position:absolute;inset:72cqw 0 auto;height:100cqw;overflow:hidden;mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
+  .fold-photo img {position:absolute;left:-34%;top:-186%;width:865%;height:310%;filter:blur(.35cqw)}
+  .fold-desk {position:absolute;left:3%;width:94%;bottom:44cqw;aspect-ratio:782/471}
+  .fold-desk::before,.fold-desk::after {content:"";position:absolute;left:0;right:0;bottom:-5%;height:12%;background:radial-gradient(ellipse closest-side,#361e0da6,transparent)}
+  .fold-desk::after {inset:auto 5% -1.6%;height:3%;background:#372b21aa;filter:blur(.5cqw);border-radius:50%;z-index:-1}
+  .fold-laptop {position:absolute;inset:0;overflow:hidden;clip-path:polygon(0 92.8%,8.8% 92.8%,8.8% 3%,9.3% 1.2%,10.5% 0,89.5% 0,90.7% 1%,91.2% 3%,91.2% 92.8%,100% 92.8%,100% 97.5%,98.6% 99.4%,95% 100%,5% 100%,1% 99.3%,0 97.6%)}
+  .fold-laptop img {position:absolute;width:153.453%;left:-3.069%;top:-42.675%}
+  .fold-0 footer {bottom:5cqw}
+}
+/* Reframe the original product artwork in each layout without resampling the source. */
+.fold-reader {
+  .guide-art {display:block;filter:drop-shadow(0 3px 5px #13284029)}
+  .guide-art > span {position:relative;display:block;overflow:hidden;border-radius:3px}
+  .guide-art img {display:block;position:absolute;max-width:none;max-height:none;height:auto;box-shadow:none;border-radius:0}
+  .fold-wave {position:absolute;bottom:-1px;left:0;width:100%;height:auto}
+}
+.fold-reader {
+  .fold-dashboard,.fold-records,.fold-menus {position:relative;margin:6cqw 0}
+  .fold-dashboard {height:78cqw}
+  .fold-dashboard .guide-art,.fold-records .guide-art {position:absolute}
+  .fold-dashboard .art-dark {width:55%;left:-2%;top:0}
+  .fold-dashboard .art-light {width:57%;right:-2%;bottom:0}
+  .fold-dashboard .art-mobile {width:30%;left:8%;bottom:0}
+  .fold-2 .fold-paper {background:#cfe5ea}
+  .fold-2 .art-apps {width:111%;margin:14cqw -5.5% 12cqw}
+  .fold-3 .fold-paper {background:#ffcd47}
+  :is(.fold-3,.fold-4,.fold-5) h3 {font-size:10.8cqw;letter-spacing:-.65cqw;margin-top:8cqw}
+  :is(.fold-3,.fold-4) p + p {margin-top:3.6cqw}
+  .fold-menus {display:grid;grid-template-columns:45% 51%;gap:2.5cqw 4%;align-items:start}
+  .fold-menus .art-more {grid-row:span 2}
+  .fold-3 p {font-size:4.1cqw;line-height:1.32}
+  .fold-records {height:90cqw}
+  .fold-records .art-profile,.fold-records .art-tracker {width:74%}
+  .fold-records .art-profile {left:0;top:0}
+  .fold-records .art-tracker {left:0;bottom:0}
+  .fold-records .art-phones {width:54%;right:-5%;top:24%;filter:drop-shadow(0 3cqw 2cqw #152a3b4d)}
+  .fold-form {display:block;width:100%;margin:5cqw 0}
+  .fold-form img {width:100%;box-shadow:0 1cqw 4cqw #112f4722}
+  .fold-5 h3,.fold-5 h4 {color:#ffce4a}
+  .fold-5 h4 {margin-top:4cqw}
+  .fold-paper dl {font-size:3.85cqw;line-height:1.25}
+  .fold-paper dl div {display:flex;justify-content:space-between;padding:1.8cqw 0;border-bottom:1px solid #ffffff40}
+  .fold-paper dd {margin:0;font-weight:700}
+}
+.portfolio-home .project-detail-modal #guides-enablement .fold-preview {
+  position:relative;display:block;width:100%;aspect-ratio:1.72;margin-bottom:20px;
+  background:linear-gradient(120deg,#e1d9cf,#f8f3e9 48%,#d9cfc1);border-radius:13px;overflow:hidden;isolation:isolate;
+  .guide-stack {display:block;position:absolute;inset:0;container-type:inline-size;transform:scale(.93)}
+  .guide-sheet {
+    position:absolute;display:block;width:30%;height:76%;top:13%;overflow:hidden;
+    text-align:left;transform:rotate(var(--angle));transform-origin:center 85%;
+    box-shadow:0 2px 4px #2b1b1529,0 7px 15px #35261938;letter-spacing:0;
+    color:#092c42;background:#fffdf7;border-radius:1px;
+  }
+  .guide-sheet::after {content:'';position:absolute;inset:0;background:linear-gradient(90deg,#101c2a21,transparent 4%,#fff2 6%,transparent 8%,transparent 97%,#1a120c0d);pointer-events:none}
+  .guide-sheet img {display:block;position:absolute;top:0;width:300%;max-width:none;height:100%;object-fit:fill;border-radius:0;box-shadow:none}
+  /* Preserve the printed proportions. Right-align the back panels in the exposed area. */
+  .sheet-panel {position:absolute;inset:0 0 0 auto;height:100%;aspect-ratio:1000/2121;overflow:hidden}
+  .sheet-cover .sheet-panel {right:50%;transform:translateX(50%)}
+  /* Extend only the two narrow, unprinted edges to fit the wider cover stock. */
+  .sheet-bleed {position:absolute;inset:0;overflow:hidden}
+  .sheet-bleed img {width:3000%;max-width:none}
+  .sheet-bleed img:first-child {left:-9%;clip-path:inset(0 98.9% 0 0)}
+  .sheet-bleed img:last-child {right:-2009%;clip-path:inset(0 0 0 32.2%)}
+  .sheet-cover {--angle:-10deg;left:8%;top:17%;z-index:4;background:#082e49;color:#fffdf5;width:32%}
+  .sheet-dashboard {--angle:-3deg;left:27%;top:10%;z-index:3;background:#fffdf5}
+  .sheet-menus {--angle:4deg;left:45.5%;top:9%;z-index:2;background:#ffcd47}
+  .sheet-forms {--angle:11deg;left:63%;top:17%;z-index:1}
+  @media(prefers-reduced-motion:no-preference) {
+    .guide-sheet {
+      --ease:cubic-bezier(.22,.72,.22,1);
+      transition:transform .62s var(--ease) var(--return),box-shadow .55s ease;
+    }
+    .sheet-cover {--shift:-8%;--rise:-4%;--tilt:-1deg;--delay:0ms;--return:75ms}
+    .sheet-dashboard {--shift:-3%;--rise:-2%;--tilt:-.8deg;--delay:32ms;--return:48ms}
+    .sheet-menus {--shift:3%;--rise:-2.5%;--tilt:.9deg;--delay:58ms;--return:24ms}
+    .sheet-forms {--shift:6%;--rise:-3%;--tilt:1.4deg;--delay:85ms;--return:0ms}
+    &:is(:hover,:focus-visible) .guide-sheet {
+      transition-delay:var(--delay),0s;
+      transform:translate3d(var(--shift),var(--rise),0) rotate(calc(var(--angle) + var(--tilt)));
+      box-shadow:0 3px 5px #2b1b151a,0 11px 20px #35261935;
+    }
+  }
+}
+.fold-reader {
+  position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  background:#211e1aea;backdrop-filter:blur(14px);color:white;
+  --spread:min(95vw,calc((100dvh - 138px) * 1.4143),1450px);
+  .fold-toolbar {width:min(95vw,max(310px,var(--spread)));display:flex;align-items:center;gap:10px;font-size:15px}
+  .fold-toolbar a {color:#fbead5;text-underline-offset:4px;font-size:14px;margin-left:auto;padding:10px 4px}
+  .fold-toolbar a:hover {text-decoration:underline}
+  .fold-toolbar button {display:grid;place-items:center;background:#fffaf3;color:#653f29;width:42px;height:42px;border-radius:50%;cursor:pointer;flex:none}
+  button:disabled {opacity:.4;cursor:default}
+  button:enabled:hover {background:#fae1c2}
+  :focus-visible {outline:2px solid #ffce4a;outline-offset:2px}
+  .fold-viewport {width:var(--spread);aspect-ratio:297/210;overflow:auto;overscroll-behavior:contain;box-shadow:0 14px 50px #0004;scrollbar-width:thin}
+  .fold-pages {display:grid;grid-template-columns:100%;overflow:hidden;aspect-ratio:297/210;background:#fffdf5;user-select:none}
+  .fold-pages img {grid-area:1/1;display:block;width:100%;height:100%;pointer-events:none}
+  .fold-tools {justify-content:center;font-variant-numeric:tabular-nums}
+  .fold-tools button:nth-of-type(3) {margin-left:18px}
+  .fold-tools button:nth-of-type(4) {width:52px;border-radius:12px;font-size:14px}
+  .fold-print {display:none}
+  @media(max-width:520px) {
+    .fold-toolbar {gap:7px;font-size:14px}
+    .fold-toolbar button {height:38px;width:38px}
+    .fold-tools button:nth-of-type(3) {margin-left:7px}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .fold-pages {transition:width .26s cubic-bezier(.22,.7,.28,1)}
+    .fold-pages img {transition:transform .48s cubic-bezier(.22,.66,.25,1)}
+    .fold-toolbar button {transition:background-color .2s}
+    .fold-viewport {animation:open-guide .32s cubic-bezier(.2,.75,.25,1)}
+  }
+}
+@keyframes open-guide {from {opacity:0;transform:translateY(8px) scale(.984)}}
+
+/* The PDF and both raster pages are exported from these same print spreads. */
+@media print {
+  body:has(.fold-reader) {
+    margin:0;
+    > :not(.fold-reader) {display:none!important}
+    .fold-reader {display:block;position:static;background:white;backdrop-filter:none;print-color-adjust:exact}
+    .fold-toolbar,.fold-viewport {display:none}
+    .fold-print {display:block}
+    .fold-spread {display:flex;width:297mm;height:209.9mm;overflow:hidden;break-inside:avoid}
+    .fold-spread + .fold-spread {break-before:page}
+    .fold-panel {width:33.333333%;aspect-ratio:auto}
+  }
+}

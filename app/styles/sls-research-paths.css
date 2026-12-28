@@ -1,0 +1,75 @@
+.portfolio-home :is(.project-detail-modal[data-project="slshub"] #hub-research,.project-detail-modal[data-project="surfguard"] #case-context) .research-plan {
+  --gutter:clamp(14px,2vw,30px);
+  --ease:cubic-bezier(.22,.7,.28,1);
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));isolation:isolate;
+  margin:32px 0 64px;padding:var(--gutter);background:var(--surface);border-radius:26px;color:var(--story-ink);
+  button {cursor:pointer;text-align:left}
+  button:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+  p {font-size:15px;line-height:1.5;color:var(--story-copy)}
+  .research-source {
+    position:relative;margin-inline:calc(var(--gutter) / 4);padding:clamp(14px,1.45vw,22px);
+    border:1px solid transparent;border-radius:18px;
+    button {display:flex;align-items:center;gap:12px;width:100%;font-size:clamp(17px,1.4vw,21px);line-height:1.2;font-weight:600;letter-spacing:-.025em}
+    button::after {content:"";position:absolute;inset:0;border-radius:18px}
+    svg {width:clamp(42px,3.65vw,56px);flex:none;transform-origin:center bottom}
+    small {display:block;font-size:13px;letter-spacing:0;font-weight:500;color:var(--accent);margin-top:4px}
+    p {margin-top:13px}
+    strong {display:none}
+    &[data-lit=true] {background:white;border-color:var(--toast);box-shadow:var(--lift)}
+    &[data-lit=true] svg {transform:translateY(-2px) rotate(-5deg)}
+  }
+  .research-links {
+    grid-column:1/-1;position:relative;height:clamp(46px,4.8vw,68px);color:var(--accent);margin-bottom:7px;
+    svg:first-child {display:block;width:100%;height:100%}
+    svg:last-child {position:absolute;left:50%;transform:translateX(-50%);bottom:-1px}
+    g path:first-child {stroke:var(--rule);stroke-width:1.25}
+    g path:last-child {stroke:currentColor;stroke-width:2;opacity:0}
+    g[data-lit=true] path:last-child {opacity:1}
+  }
+  .research-outcome {
+    grid-column:1/-1;display:grid;background:#fff;border-radius:18px;box-shadow:var(--lift);
+    article {grid-area:1/1;display:grid;grid-template-columns:1fr 1.12fr;align-items:center;gap:var(--gutter);padding:var(--gutter);min-width:0}
+    article[aria-hidden=true] {opacity:0;visibility:hidden;pointer-events:none}
+    article > div > span {display:block;font-size:14px;font-weight:550;color:var(--accent)}
+    b {padding-inline:3px}
+    h4 {margin:9px 0 10px;text-wrap:balance}
+    article > button {position:relative;overflow:hidden;isolation:isolate;aspect-ratio:2.35;width:100%;background:#efefef;cursor:zoom-in;border-radius:11px;border:1px solid var(--rule)}
+    img {position:absolute;display:block;max-width:none;max-height:none;height:auto;border-radius:0;box-shadow:none}
+    .preview-enlarge {width:32px;height:32px;right:9px;top:9px}
+  }
+  @media(max-width:1000px) {
+    .research-source button {flex-direction:column;gap:7px;text-align:center}
+    .research-source p {font-size:14px}
+  }
+  @media(max-width:760px) {
+    margin:24px 0 44px;border-radius:20px;padding:14px 10px;
+    .research-source {
+      display:contents;
+      button {position:relative;grid-row:1;padding:10px 1px;margin:0 auto;width:96%;font-size:clamp(13px,3.55vw,16px);border-radius:13px;border:1px solid transparent;text-wrap:balance}
+      button[aria-pressed=true] {background:white;box-shadow:var(--lift);border-color:var(--toast)}
+      svg {width:38px}
+      small {display:none}
+      p {grid-column:1/-1;margin:15px 9px 2px}
+      strong {display:block;font-weight:580;margin-bottom:3px;color:var(--cocoa)}
+    }
+    .research-links {grid-row:2;height:39px}
+    .research-outcome {grid-row:3}
+    .research-outcome article {grid-template-columns:1fr;align-content:space-between;gap:15px;padding:17px}
+    .research-outcome article > div > span {font-size:clamp(12px,3.35vw,13px)}
+    .research-outcome .preview-enlarge {width:26px;height:26px;top:4px;right:4px}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .research-source,.research-source button {transition:background-color .32s,border-color .32s,box-shadow .32s}
+    .research-source svg {transition:transform .42s var(--ease)}
+    /* Reveal each branch from its own starting edge, including the full stroke at the join. */
+    .research-links g {
+      --start:inset(-4px -4px 101% -4px);
+      &:first-child {--start:inset(-4px 101% -4px -4px)}
+      &:last-child {--start:inset(-4px -4px -4px 101%)}
+      path:last-child {clip-path:var(--start) fill-box;transition:opacity .2s,clip-path 0s .2s}
+      &[data-lit=true] path:last-child {clip-path:inset(-4px) fill-box;transition:opacity .16s,clip-path .42s cubic-bezier(.42,0,.58,1)}
+    }
+    .research-outcome article {transition:opacity .28s .09s var(--ease),transform .4s .07s var(--ease),visibility 0s .09s}
+    .research-outcome article[aria-hidden=true] {transform:translateY(5px);transition:opacity .16s,visibility 0s .16s,transform 0s .16s}
+  }
+}

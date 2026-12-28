@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="892" viewBox="0 0 412 892" font-family="Roboto, Helvetica Neue, Arial, sans-serif">
+<title>JR Food Court · Android seating</title>
+<defs>
+<g id="open"><path d="M-12 -5Q-13 2 0 4Q13 2 12 -5Q12 -11 0 -12Q-12 -11 -12 -5Z" fill="#fff" stroke="#242322" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 -5C-14 -18 14 -18 14 -5L11 -1C8 -9 -8 -9 -11 -1Z" fill="#242322" stroke="#242322" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-1" r="9" fill="white" stroke="#242322" stroke-width="1.1"/><circle cx="0" cy="-1" r="7.6" fill="#242322" stroke="none" stroke-width="1"/><path d="M-13 -6C-12 -16 12 -16 13 -6L11 -4C10 -13 -10 -13 -11 -4Z" fill="white" stroke="white" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-1" r="8" fill="white" stroke="none" stroke-width="1"/></g>
+<g id="taken"><path d="M-12 -5Q-13 2 0 4Q13 2 12 -5Q12 -11 0 -12Q-12 -11 -12 -5Z" fill="#fff" stroke="#242322" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 -5C-14 -18 14 -18 14 -5L11 -1C8 -9 -8 -9 -11 -1Z" fill="#242322" stroke="#242322" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-1" r="9" fill="white" stroke="#242322" stroke-width="1.1"/><circle cx="0" cy="-1" r="7.6" fill="#242322" stroke="none" stroke-width="1"/></g>
+<g id="chosen"><path d="M-12 -5Q-13 2 0 4Q13 2 12 -5Q12 -11 0 -12Q-12 -11 -12 -5Z" fill="#fff" stroke="#c64e2f" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-14 -5C-14 -18 14 -18 14 -5L11 -1C8 -9 -8 -9 -11 -1Z" fill="#c64e2f" stroke="#c64e2f" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-1" r="9" fill="white" stroke="#c64e2f" stroke-width="1.1"/><circle cx="0" cy="-1" r="7.6" fill="#c64e2f" stroke="none" stroke-width="1"/><g transform="translate(0 -1) scale(0.75)"><path d="M-6 0l4 4L6 -4" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</defs>
+<rect x="0" y="0" width="412" height="892" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="28" y="25" text-anchor="start" font-size="14" font-weight="600" fill="#242322">9:41</text>
+<circle cx="206" cy="19" r="7" fill="#101010" stroke="none" stroke-width="1"/>
+<circle cx="206" cy="19" r="3" fill="#222733" stroke="none" stroke-width="1"/>
+<g transform="translate(335 19) scale(1)">
+<path fill="#191919" d="M-10 -4Q0 -12 10 -4L0 7Z M13 6L26 -7V6Z M35 -6H37V-8H41V-6H43V7H35Z"/>
+</g>
+<g transform="translate(28 68) scale(1)">
+<path d="M9 0H-9M-1 -8l-8 8 8 8" fill="none" stroke="#242322" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="60" y="76" text-anchor="start" font-size="24" font-weight="600" fill="#242322">Available Seats</text>
+<text x="393" y="74" text-anchor="end" font-size="14" font-weight="500" fill="#565454">12 available</text>
+<rect x="1" y="98" width="410" height="48" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<path d="M0 146H412" fill="none" stroke="#dcd8d7" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="128" text-anchor="middle" font-size="15" font-weight="700" fill="#ac3b21">2 seats</text>
+<text x="124" y="128" text-anchor="middle" font-size="15" font-weight="500" fill="#565454">4 seats</text>
+<text x="206" y="128" text-anchor="middle" font-size="15" font-weight="500" fill="#565454">5 seats</text>
+<text x="288" y="128" text-anchor="middle" font-size="15" font-weight="500" fill="#565454">6 seats</text>
+<text x="370" y="128" text-anchor="middle" font-size="15" font-weight="500" fill="#565454">8 seats</text>
+<rect x="10" y="142" width="65" height="4" rx="2" fill="#c64e2f" stroke="none" stroke-width="1"/>
+<rect x="0" y="147" width="412" height="394" rx="0" fill="#f1f2f2" stroke="none" stroke-width="1"/>
+<g transform="translate(62 214) scale(1.13)">
+<use href="#taken" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">1</text>
+<use href="#taken" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(158 214) scale(1.13)">
+<use href="#taken" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">2</text>
+<use href="#taken" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(254 214) scale(1.13)">
+<use href="#open" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">3</text>
+<use href="#open" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(350 214) scale(1.13)">
+<use href="#taken" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">4</text>
+<use href="#open" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(62 344) scale(1.13)">
+<use href="#open" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">5</text>
+<use href="#taken" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(158 344) scale(1.13)">
+<use href="#chosen" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fff1eb" stroke="#c64e2f" stroke-width="1.85"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#ac3b21">6</text>
+<use href="#open" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(254 344) scale(1.13)">
+<use href="#taken" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">7</text>
+<use href="#taken" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(350 344) scale(1.13)">
+<use href="#open" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">8</text>
+<use href="#open" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(62 474) scale(1.13)">
+<use href="#open" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">9</text>
+<use href="#open" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(158 474) scale(1.13)">
+<use href="#open" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">10</text>
+<use href="#open" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(254 474) scale(1.13)">
+<use href="#taken" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">11</text>
+<use href="#taken" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<g transform="translate(350 474) scale(1.13)">
+<use href="#open" transform="translate(0 -25) rotate(0) scale(1)"/>
+<rect x="-17" y="-14" width="34" height="28" rx="1.7" fill="#fbfbfb" stroke="#242322" stroke-width="1.1"/>
+<text x="0" y="5" text-anchor="middle" font-size="14" font-weight="600" fill="#242322">12</text>
+<use href="#taken" transform="translate(0 25) rotate(180) scale(1)"/>
+</g>
+<rect x="18" y="560" width="180" height="55" rx="6" fill="#fff" stroke="#887874" stroke-width="1.2"/>
+<rect x="29" y="556" width="39" height="8" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="34" y="564" text-anchor="start" font-size="13" font-weight="500" fill="#565454">Date</text>
+<text x="32" y="594" text-anchor="start" font-size="16" font-weight="500" fill="#242322">20 Oct 2022</text>
+<g transform="translate(174 588) scale(1)">
+<rect x="-9" y="-8" width="18" height="17" rx="2" fill="none" stroke="#565454" stroke-width="1.8"/>
+<path d="M-8 -3H8M-5 -10v5M5 -10v5" fill="none" stroke="#565454" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="0" y="0" width="5" height="5" rx="1" fill="#565454" stroke="none" stroke-width="1"/>
+</g>
+<rect x="214" y="560" width="180" height="55" rx="6" fill="#fff" stroke="#887874" stroke-width="1.2"/>
+<rect x="225" y="556" width="39" height="8" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="230" y="564" text-anchor="start" font-size="13" font-weight="500" fill="#565454">Time</text>
+<text x="228" y="594" text-anchor="start" font-size="16" font-weight="500" fill="#242322">12:00 – 12:45</text>
+<g transform="translate(370 588) scale(1)">
+<circle cx="0" cy="0" r="9" fill="none" stroke="#565454" stroke-width="1.8"/>
+<path d="M0 -5V0l4 2.5" fill="none" stroke="#565454" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="18" y="636" width="180" height="55" rx="6" fill="#fff" stroke="#887874" stroke-width="1.2"/>
+<rect x="29" y="632" width="53" height="8" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="34" y="640" text-anchor="start" font-size="13" font-weight="500" fill="#565454">Guests</text>
+<text x="32" y="670" text-anchor="start" font-size="16" font-weight="500" fill="#242322">1</text>
+<g transform="translate(174 664) scale(1)">
+<circle cx="0" cy="-5" r="3.5" fill="none" stroke="#565454" stroke-width="1.8"/>
+<path d="M-8 8v-2Q-8 1 0 1T8 6V8Z" fill="none" stroke="#565454" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<rect x="214" y="636" width="180" height="55" rx="6" fill="#fff" stroke="#887874" stroke-width="1.2"/>
+<rect x="225" y="632" width="95" height="8" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<text x="230" y="640" text-anchor="start" font-size="13" font-weight="500" fill="#565454">Table number</text>
+<text x="228" y="670" text-anchor="start" font-size="16" font-weight="500" fill="#242322">6</text>
+<g transform="translate(370 664) scale(1)">
+<path d="M-5 -3H5L0 3Z" fill="#514a47"/>
+</g>
+<rect x="18" y="720" width="376" height="48" rx="24" fill="#c64e2f" stroke="none" stroke-width="1"/>
+<text x="206" y="750" text-anchor="middle" font-size="17" font-weight="600" fill="white">Confirm schedule</text>
+<rect x="0" y="788" width="412" height="104" rx="0" fill="#fff" stroke="none" stroke-width="1"/>
+<path d="M0 788H412" fill="none" stroke="#e6e3e1" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<g transform="translate(53 814) scale(1)">
+<g color="#61605f">
+<path d="M-11 -1L0 -10 11 -1 9 1 8 0V10H2V3H-2V10H-8V0L-9 1Z" fill="currentColor"/>
+</g>
+<text x="0" y="36" text-anchor="middle" font-size="13" font-weight="500" fill="#61605f">Home</text>
+</g>
+<g transform="translate(155 814) scale(1)">
+<rect x="-33" y="-16" width="66" height="32" rx="16" fill="#ffded2" stroke="none" stroke-width="1"/>
+<g color="#ac3b21">
+<path d="M-11 -8H11L12 -3H-12ZM-9 -1H9V1H2V7H6V9H-6V7H-2V1H-9Z" fill="currentColor"/>
+</g>
+<text x="0" y="36" text-anchor="middle" font-size="13" font-weight="700" fill="#ac3b21">Tables</text>
+</g>
+<g transform="translate(257 814) scale(1)">
+<g color="#61605f">
+<path d="M-12 -10H-9L-3 4H8M-8 -7H11L7 1H-4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+<circle cx="-3" cy="8" r="1.8" fill="currentColor" stroke="none" stroke-width="1"/>
+<circle cx="7" cy="8" r="1.8" fill="currentColor" stroke="none" stroke-width="1"/>
+</g>
+<circle cx="13" cy="-9" r="8" fill="#c64e2f" stroke="none" stroke-width="1"/>
+<text x="13" y="-5" text-anchor="middle" font-size="11" font-weight="700" fill="white">3</text>
+<text x="0" y="36" text-anchor="middle" font-size="13" font-weight="500" fill="#61605f">Carts</text>
+</g>
+<g transform="translate(359 814) scale(1)">
+<g color="#61605f">
+<circle cx="0" cy="-5" r="5" fill="currentColor" stroke="none" stroke-width="1"/>
+<path d="M-9 9V6C-9 0 9 0 9 6V9Z" fill="currentColor"/>
+</g>
+<text x="0" y="36" text-anchor="middle" font-size="13" font-weight="500" fill="#61605f">Account</text>
+</g>
+<rect x="141" y="878" width="130" height="4" rx="2" fill="#202020" stroke="none" stroke-width="1"/>
+</svg>

@@ -27,6 +27,7 @@ export const ScrollytellingBlock = ({ section }: ScrollytellingBlockProps) => {
         {section.steps.map((step, idx) => (
           <button
             key={idx}
+            aria-pressed={activeStep === idx}
             onClick={() => setActiveStep(idx)}
             className={`px-6 py-3 rounded-xl font-semibold text-sm transition-all duration-300 ${
               activeStep === idx
@@ -62,21 +63,22 @@ export const ScrollytellingBlock = ({ section }: ScrollytellingBlockProps) => {
             ))}
             
             {/* Caption Badge */}
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
+            {section.steps[activeStep]?.caption && <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20">
               <span className="bg-black/70 backdrop-blur-sm px-4 py-2 rounded-full text-white text-sm font-medium border border-white/20 shadow-lg">
                 {section.steps[activeStep]?.caption}
               </span>
-            </div>
+            </div>}
           </div>
         </div>
 
         {/* Right: Text Description */}
         <div className="w-full lg:w-1/2">
-          <div className="relative min-h-[300px]">
+          <div className="grid overflow-clip">
             {section.steps.map((step, idx) => (
               <div 
                 key={idx}
-                className={`absolute inset-0 transition-all duration-500 ${
+                aria-hidden={activeStep !== idx}
+                className={`col-start-1 row-start-1 transition-all duration-500 ${
                   activeStep === idx 
                     ? 'opacity-100 translate-x-0 z-10' 
                     : 'opacity-0 translate-x-8 z-0 pointer-events-none'

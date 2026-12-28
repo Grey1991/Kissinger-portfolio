@@ -13,14 +13,22 @@ function useBodyScrollLock(isOpen) {
 }
 
 import { PortfolioImage } from './ui/PortfolioImage';
+import { familyContactScreen } from '../data/sls-research';
 import { imageDescription } from './ui/imageDescription';
 import { useAccessibleDialog } from '../hooks/useAccessibleDialog';
+import { useCaseStudyMotion } from '../hooks/useCaseStudyMotion';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { X, Shield, Maximize2, ChevronLeft, ChevronDown, Smile, Edit, Cloud, Search, Users, Layout, WifiOff, TrendingUp, MessageCircle, Smartphone, Tablet, Check, Minus, Code, Target, Star, Eye, UserX, Zap, Activity, AlertCircle, HelpCircle, EyeOff, Sun, Home, Building2, Edit3, Grid, Info, FileText, ShoppingCart, User, Lightbulb, Plus, Archive, Mail, Database, Box, Layers, GitBranch, Play, CheckCircle, Lock, ArrowUpDown, ExternalLink } from 'lucide-react';
+import { X, Shield, ChevronDown, Smile, Edit, Cloud, Search, Users, Layout, WifiOff, TrendingUp, MessageCircle, Smartphone, Tablet, Check, Minus, Code, Target, Star, Eye, UserX, Zap, Activity, AlertCircle, HelpCircle, EyeOff, Sun, Home, Building2, Edit3, Grid, Info, FileText, ShoppingCart, User, Lightbulb, Plus, Archive, Database, Box, Layers, GitBranch, Play, CheckCircle, Lock, ArrowUpDown, ExternalLink } from 'lucide-react';
+import { LaunchBrochure } from './projects/LaunchBrochure';
+import { EnlargeIcon } from './ui/EnlargeIcon';
 
 import { ScrollytellingBlock } from './ScrollytellingBlock';
 import { Carousel3D } from './Carousel3D';
 import { TestingRefinement } from './TestingRefinement';
+import { NooteeStudy } from './projects/NooteeStudy';
+import { LunchOpening, LunchStudy } from './projects/jrfood/LunchStudy';
+import { SurfComProduct } from './projects/SurfComProduct';
+import { SurfComSketches } from './projects/SurfComSketches';
 import { IncidentScenario } from './IncidentScenario';
 import GoalsInteractive from './GoalsInteractive';
 import PatternCards from './PatternCards';
@@ -28,20 +36,28 @@ import SafetyRails from './SafetyRails';
 import Lightbox from './Lightbox';
 import { ProjectOverview } from './projects/ProjectOverview';
 import { CaseStudyContext, CaseStudyDecisions, SurfGuardResponsiveEvidence } from './projects/CaseStudyEvidence';
-import { PortfolioCaseContext, JoiningJourney } from './projects/PortfolioCaseContext';
+import { PortfolioCaseContext } from './projects/PortfolioCaseContext';
+import { HubXStudy } from './projects/HubXStudy';
+import { JoinResearch, JoinJourney, JoinProcess, JoinCheckout, JoinScreens } from './projects/MemberJoinStudy';
+import { SlsRules } from './projects/SlsRules';
+import { SlsGallery, SlsDevices } from './projects/SlsShowcase';
+import { CaseStudyPhase } from './projects/CaseStudyPhase';
+import { CourtCanvaContext } from './projects/CourtCanvaContext';
+import { SlsPhaseContent, SlsQuality } from './projects/SlsStory';
 import { CaseStudyChapter } from './projects/CaseStudyChapter';
+import { CaseStudyFooter } from './projects/CaseStudyFooter';
 import { CaseStudyOpening } from './projects/CaseStudyOpening';
 import { DeviceWalkthrough } from './projects/DeviceWalkthrough';
+import { SurfGuardWireframe } from './projects/SurfGuardWireframe';
+import { SurfGuardOverview } from './projects/SurfGuardOverview';
+import { SurfGuardOwnership } from './projects/SurfGuardOwnership';
 import { SurfGuardComparisons } from './projects/SurfGuardComparisons';
 import { CourtCanvaStructure } from './projects/CourtCanvaStructure';
 import { CaseStudyNavigation } from './projects/CaseStudyNavigation';
 import { OriginalCaseIntroduction } from './projects/OriginalCaseIntroduction';
 import { buildCaseStudyNarrative } from '../data/case-study-narratives';
 import { StrategyRoadmap } from './projects/StrategyRoadmap';
-import dynamic from 'next/dynamic';
-
-// Dynamically import CourtCanva2 component
-const CourtCanva2 = dynamic(() => import('./CourtCanva2'), { ssr: false });
+import { CourtCanvaStudy } from './projects/CourtCanvaStudy';
 
 // Add keyframes for pulse animation
 if (typeof document !== 'undefined') {
@@ -118,6 +134,7 @@ const FeaturesInteractive = ({ features }) => {
           return (
             <div
               key={idx}
+              data-case-motion="card"
               className={`p-6 rounded-2xl cursor-pointer transition-all duration-300 flex gap-5 items-start border ${
                 isActive 
                   ? 'bg-slate-800/50 border-pink-500/30 shadow-xl shadow-pink-500/5 translate-x-2' 
@@ -150,7 +167,7 @@ const FeaturesInteractive = ({ features }) => {
       </div>
 
       {/* Mobile: Image preview below feature list */}
-      <div className="lg:hidden w-full rounded-2xl overflow-hidden border border-white/10 bg-slate-900/50 shadow-xl">
+      <div data-case-motion="visual" className="lg:hidden w-full rounded-2xl overflow-hidden border border-white/10 bg-slate-900/50 shadow-xl">
         {features.map((feature, idx) => (
           <PortfolioImage
             key={idx}
@@ -165,7 +182,7 @@ const FeaturesInteractive = ({ features }) => {
 
       {/* Right: Sticky Preview */}
       <div className="flex-1 hidden lg:block lg:sticky lg:top-10">
-        <div className="relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-white/5 rounded-3xl p-3 shadow-2xl overflow-hidden">
+        <div data-case-motion="visual" className="relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-white/5 rounded-3xl p-3 shadow-2xl overflow-hidden">
           {/* Device Frame Decoration */}
           <div className="absolute top-0 left-0 right-0 h-10 bg-gradient-to-b from-white/5 to-transparent backdrop-blur-sm border-b border-white/5 flex items-center px-4 gap-2 z-10">
             <div className="w-3 h-3 rounded-full bg-pink-500/60"></div>
@@ -364,7 +381,7 @@ const InterviewImage = ({ src, alt, caption, className, hasTitle, onLightboxChan
 
   return (
     <>
-      <div 
+      <button type="button"
         className={`cursor-zoom-in group relative w-full ${hasTitle ? 'max-w-md' : ''}`}
         onClick={openLightbox}
       >
@@ -373,14 +390,8 @@ const InterviewImage = ({ src, alt, caption, className, hasTitle, onLightboxChan
           alt={alt}
           className={className || `w-full rounded-xl border border-white/10 shadow-2xl ${hasTitle ? 'max-h-48 object-contain' : ''} group-hover:border-pink-500/50 transition-all duration-300`}
         />
-        {/* Hover overlay */}
-        <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center rounded-xl">
-          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/70 backdrop-blur-sm px-4 py-2 rounded-full text-white text-sm flex items-center gap-2">
-            <Maximize2 size={16} />
-            Click to enlarge
-          </div>
-        </div>
-      </div>
+        <EnlargeIcon />
+      </button>
       {caption && (
         <p className="text-center text-slate-400 text-sm mt-4 italic">
           {caption}
@@ -437,6 +448,7 @@ const SurveyTabsComponent = ({ tabs, caption, onLightboxChange }) => {
         {tabs.map((tab, idx) => (
           <button
             key={idx}
+            aria-pressed={activeTab === idx}
             onClick={() => setActiveTab(idx)}
             className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 ${
               activeTab === idx
@@ -462,13 +474,7 @@ const SurveyTabsComponent = ({ tabs, caption, onLightboxChange }) => {
               alt={`${tabs[activeTab].label} survey ${idx + 1}`}
               className="w-full h-full object-contain"
             />
-            {/* Hover overlay */}
-            <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-full text-white text-xs flex items-center gap-1.5">
-                <Maximize2 size={14} />
-                Enlarge
-              </div>
-            </div>
+            <EnlargeIcon />
           </button>
         ))}
       </div>
@@ -597,14 +603,8 @@ const HubHighlightsTabsComponent = ({ tabs, onLightboxChange }) => {
                     className="w-full h-full object-contain"
                   />
                 </div>
-                {/* Caption Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
-                  <p className="text-white text-sm leading-tight">{item.caption}</p>
-                </div>
-                {/* Zoom Icon */}
-                <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/70 backdrop-blur-sm px-2 py-1.5 rounded-full text-white text-xs flex items-center gap-1">
-                  <Maximize2 size={12} />
-                </div>
+                <EnlargeIcon />
+                <span className="preview-caption">{item.caption}</span>
               </button>
             ))}
           </div>
@@ -640,11 +640,7 @@ const HubHighlightsTabsComponent = ({ tabs, onLightboxChange }) => {
                         alt={item.caption}
                         className="w-full h-full object-contain"
                       />
-                      <div className="absolute inset-0 bg-black/0 group-hover:bg-black/60 transition-colors duration-300 flex items-center justify-center">
-                        <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                          <Maximize2 size={16} className="text-white" />
-                        </div>
-                      </div>
+                      <EnlargeIcon />
                     </button>
                   ))}
                 </div>
@@ -696,7 +692,6 @@ const GalleryComponent = ({ images, caption, onLightboxChange }) => {
   return (
     <div className="my-12 flex justify-center">
       <div className="max-w-7xl w-full">
-        {/* Masonry Layout - Photo Wall Style with Original Aspect Ratios */}
         <div className="columns-2 sm:columns-3 lg:columns-4 xl:columns-5 gap-4">
           {images.map((imgSrc, imgIdx) => (
             <button
@@ -706,16 +701,11 @@ const GalleryComponent = ({ images, caption, onLightboxChange }) => {
             >
               <PortfolioImage
                 src={imgSrc} 
+                sizes={imgSrc.startsWith("/jr food court/") ? "(max-width: 639px) 46vw, (max-width: 1023px) 30vw, 255px" : undefined}
                 alt={imageDescription(imgSrc, caption || 'Project design gallery')}
                 className="w-full h-auto object-contain opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300"
               />
-              {/* Hover overlay */}
-              <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors duration-300 flex items-center justify-center">
-                <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-full text-white text-xs flex items-center gap-1.5">
-                  <Maximize2 size={14} />
-                  Click to enlarge
-                </div>
-              </div>
+              <EnlargeIcon />
             </button>
           ))}
         </div>
@@ -741,483 +731,9 @@ const GalleryComponent = ({ images, caption, onLightboxChange }) => {
   );
 };
 
-// Before/After Slider Component
-const BeforeAfterSlider = ({ section }) => {
-  const [sliderPosition, setSliderPosition] = useState(50);
-  const [isDragging, setIsDragging] = useState(false);
-  const [activeComparison, setActiveComparison] = useState(0);
-  const containerRef = useRef(null);
-
-  const comparisons = section.beforeAfterSlider.comparisons || [];
-
-  const handleMove = (clientX) => {
-    if (!containerRef.current) return;
-    const rect = containerRef.current.getBoundingClientRect();
-    let position = ((clientX - rect.left) / rect.width) * 100;
-    position = Math.max(0, Math.min(100, position));
-    setSliderPosition(position);
-  };
-
-  const handleMouseDown = () => setIsDragging(true);
-  const handleMouseMove = (e) => {
-    if (isDragging) handleMove(e.clientX);
-  };
-  const handleTouchMove = (e) => {
-    if (isDragging) handleMove(e.touches[0].clientX);
-  };
-  const handleClick = (e) => handleMove(e.clientX);
-
-  useEffect(() => {
-    const handleGlobalMouseUp = () => setIsDragging(false);
-    window.addEventListener('mouseup', handleGlobalMouseUp);
-    window.addEventListener('touchend', handleGlobalMouseUp);
-    return () => {
-      window.removeEventListener('mouseup', handleGlobalMouseUp);
-      window.removeEventListener('touchend', handleGlobalMouseUp);
-    };
-  }, []);
-
-  const currentComparison = comparisons[activeComparison];
-
-  if (!currentComparison) {
-    return <div className="text-white">Loading comparison images...</div>;
-  }
-
-  return (
-    <div className="w-full max-w-5xl mx-auto">
-      <div className="text-center max-w-3xl mx-auto mb-10">
-        <span className="inline-block px-4 py-1.5 bg-white/5 border border-white/10 rounded-full text-xs font-bold tracking-wider mb-4 uppercase text-cyan-400">
-          {section.beforeAfterSlider.badge}
-        </span>
-        <h3 className="case-study-heading text-4xl font-extrabold text-white mb-4 tracking-tight">
-          {section.title}
-        </h3>
-        <p className="text-lg leading-relaxed text-slate-400">
-          {section.content}
-        </p>
-      </div>
-
-      {comparisons.length > 1 && (
-        <div className="flex justify-center gap-4 mb-6">
-          {comparisons.map((comp, idx) => (
-            <button
-              key={idx}
-              onClick={() => setActiveComparison(idx)}
-              className={`px-6 py-2.5 rounded-lg font-semibold text-sm transition-all ${
-                activeComparison === idx
-                  ? 'bg-cyan-400 text-slate-900'
-                  : 'bg-white/5 text-slate-400 hover:bg-white/10 hover:text-white border border-white/10'
-              }`}
-            >
-              {comp.label}
-            </button>
-          ))}
-        </div>
-      )}
-
-      <div 
-        ref={containerRef}
-        className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 shadow-2xl cursor-col-resize select-none mb-12"
-        role="slider"
-        tabIndex={0}
-        aria-label={`${currentComparison.label || section.title}: compare before and after designs`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={Math.round(sliderPosition)}
-        aria-valuetext={`${Math.round(sliderPosition)}% before design visible; ${100 - Math.round(sliderPosition)}% after design visible`}
-        onKeyDown={(event) => {
-          const change = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, PageDown: -10, PageUp: 10 }[event.key];
-          if (change !== undefined || event.key === 'Home' || event.key === 'End') {
-            event.preventDefault();
-            setSliderPosition(position => event.key === 'Home' ? 0 : event.key === 'End' ? 100 : Math.max(0, Math.min(100, position + change)));
-          }
-        }}
-        onMouseDown={handleMouseDown}
-        onMouseMove={handleMouseMove}
-        onTouchStart={handleMouseDown}
-        onTouchMove={handleTouchMove}
-        onClick={handleClick}
-      >
-        {/* After Image (Base Layer) */}
-        <div 
-          className="absolute inset-0 bg-slate-900 bg-contain bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${currentComparison.afterImage})` }}
-        />
-        
-        {/* Before Image (Clipped Layer) */}
-        <div 
-          className="absolute inset-0 bg-no-repeat"
-          style={{ 
-            backgroundColor: '#0f172a',
-            backgroundImage: `url(${currentComparison.beforeImage})`,
-            backgroundSize: 'contain',
-            backgroundPosition: 'center',
-            clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`
-          }}
-        />
-
-        {/* Slider Handle */}
-        <div 
-          className="absolute top-1/2 w-11 h-11 -translate-x-1/2 -translate-y-1/2 bg-cyan-400 rounded-full flex items-center justify-center pointer-events-none z-20"
-          style={{ 
-            left: `${sliderPosition}%`,
-            boxShadow: '0 4px 16px rgba(198, 187, 255, 0.12)'
-          }}
-        >
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M18 16L22 12L18 8"/><path d="M6 8L2 12L6 16"/>
-          </svg>
-        </div>
-        <div 
-          className={`absolute bottom-3 left-3 max-w-[44%] px-2 py-1.5 sm:bottom-5 sm:left-5 sm:max-w-none sm:px-4 sm:py-2 bg-black/80 backdrop-blur-md rounded-lg text-xs font-bold uppercase tracking-wider text-rose-400 border border-rose-400/30 transition-opacity duration-300 pointer-events-none ${
-            sliderPosition < 20 ? 'opacity-0' : 'opacity-100'
-          }`}
-        >
-          {section.beforeAfterSlider.beforeLabel}
-        </div>
-        <div 
-          className={`absolute bottom-3 right-3 max-w-[44%] px-2 py-1.5 sm:bottom-5 sm:right-5 sm:max-w-none sm:px-4 sm:py-2 bg-black/80 backdrop-blur-md rounded-lg text-xs font-bold uppercase tracking-wider text-emerald-400 border border-emerald-400/30 transition-opacity duration-300 pointer-events-none ${
-            sliderPosition > 80 ? 'opacity-0' : 'opacity-100'
-          }`}
-        >
-          {section.beforeAfterSlider.afterLabel}
-        </div>
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-8 pt-8 border-t border-white/10">
-        {section.beforeAfterSlider.improvements.map((item, idx) => (
-          <div key={idx} className="p-6 rounded-xl bg-white/[0.02] border border-transparent hover:border-white/10 hover:bg-white/[0.04] transition-all hover:-translate-y-0.5">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
-                {item.icon}
-              </div>
-              <h4 className="text-lg font-bold text-white">{item.title}</h4>
-            </div>
-            <p className="text-[15px] leading-relaxed text-slate-400 pl-11">{item.description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
-
-// Console Navigation Component  
-const ConsoleNavigation = ({ section }) => {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const navRefs = useRef([]);
-  const indicatorRef = useRef(null);
-
-  useEffect(() => {
-    const updateIndicator = () => {
-      if (indicatorRef.current) {
-        indicatorRef.current.style.top = `${navRefs.current[activeIndex]?.offsetTop || 0}px`;
-      }
-    };
-    updateIndicator();
-    const observer = new ResizeObserver(updateIndicator);
-    navRefs.current.forEach((element) => element && observer.observe(element));
-    return () => observer.disconnect();
-  }, [activeIndex]);
-
-  return (
-    <div className="w-full max-w-5xl mx-auto">
-      <h3 className="case-study-heading text-2xl font-bold text-white mb-8 flex items-center gap-3">
-        <span className="w-8 h-[2px] bg-purple-500 inline-block"/> {section.title}
-      </h3>
-      <p className="text-slate-400 mb-12 text-lg">{section.intro}</p>
-
-      <div className="grid md:grid-cols-[350px_1fr] gap-10 md:gap-20 border-t border-b border-white/10 py-12 relative">
-        <div className="relative flex flex-col gap-6">
-          <div className="hidden md:block absolute right-[-2.5rem] top-0 bottom-0 w-px bg-white/10" />
-          <div 
-            ref={indicatorRef}
-            className="hidden md:block absolute right-[-2.5rem] w-0.5 h-6 bg-cyan-400 transition-all duration-300 ease-out"
-            style={{ boxShadow: '0 0 10px rgb(34 211 238)' }}
-          />
-          {section.consoleNav.items.map((item, idx) => (
-            <div
-              key={idx}
-              ref={el => { navRefs.current[idx] = el; }}
-              className={`flex items-center justify-between text-base font-semibold cursor-pointer transition-colors duration-300 ${
-                idx === activeIndex ? 'text-white' : 'text-slate-500'
-              } hover:text-slate-300`}
-              onMouseEnter={() => setActiveIndex(idx)}
-            >
-              <span>{item.navTitle}</span>
-            </div>
-          ))}
-        </div>
-        <div className="relative min-h-[220px] flex items-center">
-          {section.consoleNav.items.map((item, idx) => (
-            <div
-              key={idx}
-              className={`absolute top-1/2 left-0 w-full transition-all duration-400 ease-out ${
-                idx === activeIndex ? 'opacity-100 -translate-y-1/2 translate-x-0' : 'opacity-0 -translate-y-1/2 translate-x-5 pointer-events-none'
-              }`}
-            >
-              <div className="inline-block font-mono text-[11px] text-cyan-400 border border-cyan-400/30 px-2 py-1 rounded mb-3 uppercase tracking-wider">
-                {item.tag}
-              </div>
-              <h3 className="text-3xl font-extrabold text-white mb-5 bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent leading-tight">
-                {item.displayTitle}
-              </h3>
-              <p className="text-base leading-relaxed text-slate-400 max-w-lg">
-                {item.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-// Responsive & Dark Mode Interactive Section
-const ResponsiveDarkModeSection = () => {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  return (
-    <div className="max-w-full">
-      <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
-        
-        {/* LEFT: Narrative & Controls */}
-        <div className="flex-1 lg:sticky lg:top-10 space-y-8">
-          
-          {/* Description */}
-          <div>
-            <p className="text-slate-400 text-base leading-relaxed mb-4">
-              I designed for real-world constraints, ensuring key workflows (Forms, Rosters) remain usable on mobile devices. I also implemented a full Dark Mode system to align with modern platform expectations.
-            </p>
-            
-            {/* Coverage Badges */}
-            <div className="flex flex-wrap gap-2 mt-4">
-              <span className="font-mono text-[10px] text-green-400 bg-green-400/10 px-3 py-1.5 rounded-md border border-green-400/20">
-                Breakpoints: Desktop/Tablet/Mobile
-              </span>
-              <span className="font-mono text-[10px] text-green-400 bg-green-400/10 px-3 py-1.5 rounded-md border border-green-400/20">
-                Patterns: Forms · Tables · Modals
-              </span>
-              <span className="font-mono text-[10px] text-green-400 bg-green-400/10 px-3 py-1.5 rounded-md border border-green-400/20">
-                WCAG AA Contrast
-              </span>
-            </div>
-          </div>
-
-          {/* Toggle Switch */}
-          <div className="bg-white/5 border border-white/10 p-5 rounded-2xl flex items-center justify-between">
-            <div className="font-semibold text-sm text-white">Try Dark Mode Preview</div>
-            <button
-              onClick={() => setIsDarkMode(!isDarkMode)}
-              className={`relative w-[60px] h-[32px] rounded-full transition-all duration-300 ${
-                isDarkMode ? 'bg-indigo-500' : 'bg-slate-600'
-              }`}
-            >
-              <div
-                className={`absolute top-1 left-1 w-[24px] h-[24px] bg-white rounded-full flex items-center justify-center text-sm transition-transform duration-300 ${
-                  isDarkMode ? 'translate-x-[28px]' : 'translate-x-0'
-                }`}
-              >
-                {isDarkMode ? '🌙' : '☀️'}
-              </div>
-            </button>
-          </div>
-
-          {/* Hint */}
-          <div className="text-xs text-slate-500 leading-relaxed">
-            *Click the switch above to toggle the device mockups between Light and Dark mode designs.
-          </div>
-
-        </div>
-
-        {/* RIGHT: Device Simulation Grid */}
-        <div className="flex-[1.6] space-y-10">
-
-          {/* Device Row 1 */}
-          <div>
-            <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-end">
-              
-              {/* Phone Frame */}
-              <div className="mx-auto md:mx-0">
-                <div className="relative w-[200px] h-[400px] bg-[#111] border-[8px] border-[#333] rounded-[24px] overflow-hidden shadow-2xl">
-                  {/* Notch */}
-                  <div className="absolute top-2 left-1/2 -translate-x-1/2 w-[60px] h-[16px] bg-black rounded-[10px] z-10" />
-                  
-                  {/* Screen Content */}
-                  <div className="w-full h-full transition-all duration-500 flex items-start justify-center">
-                    {isDarkMode ? (
-                      <PortfolioImage
-                        src="/slshub/Mobile Flow (Dark).png" 
-                        alt="Mobile Flow Dark Mode"
-                        className="w-full h-full object-contain"
-                      />
-                    ) : (
-                      <PortfolioImage
-                        src="/slshub/Mobile Flow (Light).png" 
-                        alt="Mobile Flow Light Mode"
-                        className="w-full h-full object-contain"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Laptop Frame */}
-              <div className="flex-1 min-w-0">
-                <div className="relative w-full h-[300px] bg-[#111] border-[12px] border-[#333] border-b-[24px] rounded-t-[16px] rounded-b-[4px] overflow-hidden shadow-2xl">
-                  {/* Camera Dot */}
-                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#555] rounded-full" />
-                  
-                  {/* Screen Content */}
-                  <div className="w-full h-full transition-all duration-500">
-                    {isDarkMode ? (
-                      <PortfolioImage
-                        src="/slshub/Desktop Dashboard(Dark).png" 
-                        alt="Desktop Dashboard Dark Mode"
-                        className="w-full h-full object-contain"
-                      />
-                    ) : (
-                      <PortfolioImage
-                        src="/slshub/Desktop Dashboard(Light).png" 
-                        alt="Desktop Dashboard Light Mode"
-                        className="w-full h-full object-contain"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-
-            </div>
-            <div className="mt-4 text-xs text-center text-slate-500 border-t border-white/10 pt-3">
-              Same workflow across breakpoints: layout reflows without losing critical actions.
-            </div>
-          </div>
-
-          {/* Device Row 2 */}
-          <div>
-            <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-end">
-              
-              {/* Phone Frame - Smaller */}
-              <div className="mx-auto md:mx-0">
-                <div className="relative w-[200px] h-[350px] bg-[#111] border-[6px] border-[#333] rounded-[24px] overflow-hidden shadow-2xl">
-                  <div className="absolute top-2 left-1/2 -translate-x-1/2 w-[60px] h-[16px] bg-black rounded-[10px] z-10" />
-                  
-                  <div className="w-full h-full transition-all duration-500">
-                    {isDarkMode ? (
-                      <PortfolioImage
-                        src="/slshub/Mobile Modal (Dark).png" 
-                        alt="Mobile Modal Dark Mode"
-                        className="w-full h-full object-contain"
-                      />
-                    ) : (
-                      <PortfolioImage
-                        src="/slshub/Mobile Modal (Light).png" 
-                        alt="Mobile Modal Light Mode"
-                        className="w-full h-full object-contain"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Laptop Frame - Smaller */}
-              <div className="flex-1 min-w-0">
-                <div className="relative w-full bg-[#111] border-[8px] border-[#333] border-b-[20px] rounded-t-[16px] rounded-b-[4px] overflow-hidden shadow-2xl">
-                  <div className="absolute -top-1.5 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#555] rounded-full" />
-                  
-                  <div className="w-full transition-all duration-500 flex items-start justify-center">
-                    {isDarkMode ? (
-                      <PortfolioImage
-                        src="/slshub/Desktop Table (Dark).png" 
-                        alt="Desktop Table Dark Mode"
-                        className="w-full h-auto object-contain"
-                      />
-                    ) : (
-                      <PortfolioImage
-                        src="/slshub/Desktop Table (Light).png" 
-                        alt="Desktop Table Light Mode"
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-
-            </div>
-            <div className="mt-4 text-xs text-center text-slate-500 border-t border-white/10 pt-3">
-              Modal behaviour on small screens & consistent contrast in data tables.
-            </div>
-          </div>
-
-          {/* Device Row 3 - Forms */}
-          <div>
-            <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-end">
-              
-              {/* Phone Frame */}
-              <div className="mx-auto md:mx-0">
-                <div className="relative w-[200px] h-[400px] bg-[#111] border-[8px] border-[#333] rounded-[24px] overflow-hidden shadow-2xl">
-                  {/* Notch */}
-                  <div className="absolute top-2 left-1/2 -translate-x-1/2 w-[60px] h-[16px] bg-black rounded-[10px] z-10" />
-                  
-                  {/* Screen Content */}
-                  <div className="w-full h-full transition-all duration-500">
-                    {isDarkMode ? (
-                      <PortfolioImage
-                        src="/slshub/Mobile Form (Dark).png" 
-                        alt="Mobile Form Dark Mode"
-                        className="w-full h-full object-contain"
-                      />
-                    ) : (
-                      <PortfolioImage
-                        src="/slshub/Mobile Form (Light).png" 
-                        alt="Mobile Form Light Mode"
-                        className="w-full h-full object-contain"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Laptop Frame */}
-              <div className="flex-1 min-w-0">
-                <div className="relative w-full bg-[#111] border-[12px] border-[#333] border-b-[24px] rounded-t-[16px] rounded-b-[4px] overflow-hidden shadow-2xl">
-                  {/* Camera Dot */}
-                  <div className="absolute -top-2 left-1/2 -translate-x-1/2 w-1 h-1 bg-[#555] rounded-full" />
-                  
-                  {/* Screen Content */}
-                  <div className="w-full transition-all duration-500 flex items-start justify-center">
-                    {isDarkMode ? (
-                      <PortfolioImage
-                        src="/slshub/Desktop Form (Dark).png" 
-                        alt="Desktop Form Dark Mode"
-                        className="w-full h-auto object-contain"
-                      />
-                    ) : (
-                      <PortfolioImage
-                        src="/slshub/Desktop Form (Light).png" 
-                        alt="Desktop Form Light Mode"
-                        className="w-full h-auto object-contain"
-                      />
-                    )}
-                  </div>
-                </div>
-              </div>
-
-            </div>
-            <div className="mt-4 text-xs text-center text-slate-500 border-t border-white/10 pt-3">
-              Form layouts adapt across viewports while maintaining field hierarchy and validation clarity.
-            </div>
-          </div>
-
-        </div>
-
-      </div>
-    </div>
-  );
-};
-
-// ─── HubX Role Flip Card ──────────────────────────────────────────────────────
+// ─── Role Flip Card ──────────────────────────────────────────────────────
 // Hover on desktop (hover:hover) · Tap to toggle on touch devices (hover:none)
-const HubXFlipCard = ({
+const RoleFlipCard = ({
   card,
   ProblemIcon,
   GoalIcon,
@@ -1335,19 +851,19 @@ const FlipCardItem = ({
           className="absolute w-full h-full rounded-xl p-4 flex flex-col border shadow-lg"
           style={{
             backfaceVisibility: 'hidden',
-            backgroundColor: '#0f172a',
-            borderColor: 'rgba(255,255,255,0.1)',
+            backgroundColor: 'white',
+            borderColor: 'var(--rule)',
             borderTopColor: accentColor,
             borderTopWidth: '3px',
           }}
         >
           <div className="flex items-start gap-2.5 mb-4">
-            <div className="mt-0.5" style={{ color: accentColor }}>{iconElement}</div>
+            <div className="mt-0.5" style={{ color: 'var(--accent)' }}>{iconElement}</div>
             <div className="flex flex-col gap-0.5">
               <div className="text-lg font-bold text-white leading-tight">{card.system}</div>
               <div
                 className="text-[9px] font-bold uppercase tracking-wide px-1.5 py-0.5 rounded w-fit font-mono"
-                style={{ color: accentColor, backgroundColor: 'rgba(255,255,255,0.05)' }}
+                style={{ color: 'var(--accent)', backgroundColor: 'rgba(255,255,255,0.05)' }}
               >
                 {card.tag}
               </div>
@@ -1376,11 +892,11 @@ const FlipCardItem = ({
           style={{
             backfaceVisibility: 'hidden',
             transform: 'rotateY(180deg)',
-            backgroundColor: '#1e293b',
-            borderColor: 'rgba(255,255,255,0.1)',
+            backgroundColor: 'var(--cream)',
+            borderColor: 'var(--rule)',
             borderTopColor: accentColor,
             borderTopWidth: '3px',
-            backgroundImage: 'radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px)',
+            backgroundImage: 'radial-gradient(rgba(144, 95, 50, 0.05) 1px, transparent 1px)',
             backgroundSize: '12px 12px',
           }}
         >
@@ -1391,7 +907,7 @@ const FlipCardItem = ({
           )}
           <span
             className="text-[11px] uppercase tracking-wider font-bold mb-2.5 block border-b border-white/10 pb-1.5"
-            style={{ color: accentColor }}
+            style={{ color: 'var(--accent)' }}
           >
             {card.logic.title}
           </span>
@@ -1423,9 +939,9 @@ const FlipCardItem = ({
                     <div
                       className="border rounded px-2 py-1 text-[11px] text-center relative"
                       style={{
-                        borderColor: isHighlighted ? accentColor : 'rgba(255,255,255,0.1)',
-                        backgroundColor: 'rgba(0,0,0,0.3)',
-                        color: '#e2e8f0',
+                        borderColor: isHighlighted ? accentColor : 'var(--rule)',
+                        backgroundColor: 'white',
+                        color: 'var(--cocoa)',
                       }}
                     >
                       <strong>{mainText}</strong>
@@ -1496,24 +1012,33 @@ const HighlightSection = ({ section }) => {
                 );
               }
 
-export const ProjectModal = ({ project, onClose }) => {
+export const ProjectModal = ({ project, onClose, onSelect }) => {
   const dialogRef = useRef(null);
   const scrollContainerRef = useRef(null);
   const [activeSection, setActiveSection] = useState("case-overview");
   const [isAnyLightboxOpen, setIsAnyLightboxOpen] = useState(false);
-  const [selectedScreensTab, setSelectedScreensTab] = useState('account-access');
   const [screenshotLightboxOpen, setScreenshotLightboxOpen] = useState(false);
   const [currentScreenshotImage, setCurrentScreenshotImage] = useState('');
   const narrative = useMemo(() => project ? buildCaseStudyNarrative(project.id, project.details.contentSections ?? []) : null, [project]);
   const contents = narrative?.toc ?? project?.details.toc;
   const contentSections = narrative?.sections ?? project?.details.contentSections;
-  const openingWalkthrough = project?.id === 'memberjoin'
-    ? contentSections?.find((section) => section.id === 'demo-video') : null;
+  useCaseStudyMotion(scrollContainerRef, narrative ? project.id : null);
+  const [inspectWidth, setInspectWidth] = useState();
+  const inspectJoinScreen = (src) => {
+    setInspectWidth(1856);
+    inspectScreenshot(src);
+  };
   const inspectScreenshot = (src) => {
+    if (project?.id === 'courtcanva' || project?.id === 'surfcom') setInspectWidth(1620);
+    if (project?.id === 'jrfood') setInspectWidth(src.includes('/process/') ? 1040 : 540);
+    if (project?.id === 'nootee') setInspectWidth(src.includes('/nootee survey/') ? 800 : 1520);
+    if (project?.id === 'hubx' && src.startsWith('/hubx/')) setInspectWidth(src.startsWith('/hubx/range/') ? 1920 : 1440);
     setCurrentScreenshotImage(src);
     setScreenshotLightboxOpen(true);
     setIsAnyLightboxOpen(true);
   };
+  const pendingJump = useRef(null);
+  useEffect(() => () => pendingJump.current?.abort(), []);
   const navigateToSection = (id) => {
     const container = scrollContainerRef.current;
     const section = dialogRef.current?.querySelector(`#${CSS.escape(id)}`);
@@ -1524,7 +1049,34 @@ export const ProjectModal = ({ project, onClose }) => {
     for (let ancestor = section.parentElement; ancestor && ancestor !== container; ancestor = ancestor.parentElement) {
       if (ancestor.tagName === 'DETAILS') ancestor.open = true;
     }
-    const offset = window.matchMedia('(max-width: 1023px)').matches ? 88 : 24;
+    const offset = 90;
+    // Lazy media above a chapter can change its position during a long jump.
+    if (narrative) {
+      pendingJump.current?.abort();
+      const jump = new AbortController();
+      pendingJump.current = jump;
+      const cancel = () => jump.abort();
+      for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown']) {
+        container.addEventListener(type, cancel, { signal: jump.signal, passive: true });
+      }
+      const align = () => {
+        const drift = section.getBoundingClientRect().top - container.getBoundingClientRect().top - offset;
+        if (Math.abs(drift) > 2) container.scrollBy({ top: drift, behavior: 'instant' });
+      };
+      container.addEventListener('scrollend', () => {
+        align();
+        // Some long galleries finish decoding after the smooth scroll ends.
+        // Keep this anchor steady only while images above it are settling.
+        const realign = ({ target }) => {
+          if (target.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING) align();
+        };
+        for (const type of ['load', 'loadedmetadata']) {
+          container.addEventListener(type, realign, { capture: true, signal: jump.signal });
+        }
+        const timer = window.setTimeout(cancel, 2500);
+        jump.signal.addEventListener('abort', () => window.clearTimeout(timer), { once: true });
+      }, { once: true, signal: jump.signal });
+    }
     container.scrollTo({
       top: section.getBoundingClientRect().top - container.getBoundingClientRect().top + container.scrollTop - offset,
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
@@ -1542,11 +1094,17 @@ export const ProjectModal = ({ project, onClose }) => {
     const handleScroll = () => {
       if (!scrollContainerRef.current || !contents) return;
       
-      const scrollPos = scrollContainerRef.current.scrollTop + 200;
+      // On tall screens the last chapter may never reach the reading threshold.
+      const { scrollTop, clientHeight, scrollHeight } = scrollContainerRef.current;
+      if (['surfcom', 'nootee', 'jrfood'].includes(project.id) && scrollTop > 0 && scrollHeight - clientHeight - scrollTop <= 1) {
+        setActiveSection(contents[contents.length - 1].id);
+        return;
+      }
+      const scrollPos = scrollTop + 200;
       
       let currentSection = contents[0].id;
       for (const item of contents) {
-        const element = document.getElementById(item.id);
+        const element = scrollContainerRef.current.querySelector(`#${CSS.escape(item.id)}`);
         const sectionTop = element && (narrative
           ? element.getBoundingClientRect().top - scrollContainerRef.current.getBoundingClientRect().top + scrollContainerRef.current.scrollTop
           : element.offsetTop);
@@ -1594,7 +1152,7 @@ export const ProjectModal = ({ project, onClose }) => {
   if (!project) return null;
 
   return (
-    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={`${project.title} project details`} tabIndex={-1} className="project-detail-modal fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-6 overflow-hidden">
+    <div ref={dialogRef} data-project={project.id} role="dialog" aria-modal="true" aria-label={`${project.title} project details`} tabIndex={-1} className="project-detail-modal fixed inset-0 z-[100] flex items-center justify-center p-0 sm:p-6 overflow-hidden">
       {/* Backdrop */}
       <div 
         className="project-detail-backdrop absolute inset-0 bg-slate-950/90 backdrop-blur-md animate-fade-in"
@@ -1618,29 +1176,48 @@ export const ProjectModal = ({ project, onClose }) => {
           <X size={24} />
         </button>
 
+        {contents && <CaseStudyNavigation customPicker={Boolean(narrative)} items={contents} active={activeSection} onNavigate={navigateToSection} />}
         {/* Scrollable Area */}
         <div ref={scrollContainerRef} className="project-detail-scroll overflow-y-auto overflow-x-hidden h-full scrollbar-thin scrollbar-thumb-slate-500/30 scrollbar-track-transparent">
           
-          {narrative && <CaseStudyOpening key={project.id} project={project} onInspect={inspectScreenshot} onNavigate={navigateToSection}
-            leadingMedia={openingWalkthrough ? <div id="demo-video" tabIndex={-1}><DeviceWalkthrough section={openingWalkthrough} opening poster={project.image} /></div> : undefined} />}
+          {project.id === 'jrfood' ? <LunchOpening project={project} inspect={inspectScreenshot}
+            navigate={navigateToSection} /> : narrative && <CaseStudyOpening key={project.id} project={project} highlightId={narrative.highlightId}
+            onInspect={inspectScreenshot} onNavigate={navigateToSection} />}
 
           <div className="project-detail-layout flex flex-col lg:flex-row bg-slate-950 relative">
-            {contents && <CaseStudyNavigation items={contents} active={activeSection} onNavigate={navigateToSection} />}
             <div className="project-detail-content flex-grow space-y-16">
-              <OriginalCaseIntroduction project={project} />
+              {project.id !== 'jrfood' && <>
+                {narrative && <CaseStudyPhase id="case-overview" phases={contents} projectId={project.id} />}
+                <OriginalCaseIntroduction project={project} />
+              </>}
 
               {!narrative && <ProjectOverview projectId={project.id} />}
 
               {/* CONDITIONAL RENDERING: FULL CASE STUDY OR STANDARD LAYOUT */}
               {project.isCaseStudy && contentSections ? (
                 <div className="flex flex-col max-w-6xl mx-auto">
-                  {contentSections.filter((section) => section !== openingWalkthrough).map((section) => (
-                    <CaseStudyChapter key={section.id} section={section}>
+                  {contentSections.map((section, index) => (
+                    section.type === 'hub-phase' ?
+                      <CaseStudyPhase key={section.id} id={section.id} phases={contents} projectId={project.id} conclusion={section.conclusion}>
+                        {project.id === 'slshub' && <SlsPhaseContent id={section.id} onInspect={inspectScreenshot} />}
+                        {project.id === 'surfguard' && section.id === 'hub-development' && <SurfGuardWireframe />}
+                      </CaseStudyPhase> :
+                    <CaseStudyChapter key={section.id} section={section} readingIndex={narrative ? index + 1 : undefined}>
+                      {section.type === 'lunch-study' && <LunchStudy section={section} inspect={inspectScreenshot}
+                        navigate={navigateToSection} onLightboxChange={setIsAnyLightboxOpen} />}
+                      {section.type === 'nootee-study' && <NooteeStudy section={section} onInspect={inspectScreenshot} />}
+                      {section.type === 'surfcom-product' && <SurfComProduct section={section} onInspect={inspectScreenshot} />}
                       {section.type === 'portfolio-context' && <PortfolioCaseContext project={project} onInspect={inspectScreenshot} />}
-                      {section.type === 'joining-journey' && <JoiningJourney onInspect={inspectScreenshot} />}
+                      {section.type === 'join-research' && <JoinResearch onInspect={inspectJoinScreen} onNavigate={navigateToSection} />}
+                      {section.type === 'join-map' && <JoinJourney onInspect={inspectJoinScreen} />}
+                      {section.type === 'joining-journey' && <JoinProcess onInspect={inspectJoinScreen} />}
+                      {section.type === 'join-checkout' && <JoinCheckout onInspect={inspectJoinScreen} />}
+                      {section.type === 'join-screens' && <JoinScreens section={section} onInspect={inspectJoinScreen} />}
                       {section.type === 'case-context' && <CaseStudyContext projectId={project.id} onInspect={inspectScreenshot} />}
+                      {section.type === 'surfguard-overview' && <SurfGuardOverview section={section} onInspect={inspectScreenshot} />}
+                      {section.type === 'surfguard-ownership' && <SurfGuardOwnership title={section.title} onInspect={inspectScreenshot} onNavigate={navigateToSection} />}
                       {section.type === 'surfguard-comparison' && <SurfGuardComparisons kind={section.id} onInspect={inspectScreenshot} />}
-                      {section.type === 'case-evidence' && <CaseStudyDecisions projectId={project.id} onInspect={inspectScreenshot} />}
+                      {section.type === 'case-evidence' && <CaseStudyDecisions projectId={project.id} onInspect={inspectScreenshot} onNavigate={navigateToSection} />}
                       {project.id === 'surfguard' && section.id === 'responsive' && <SurfGuardResponsiveEvidence onInspect={inspectScreenshot} notes={section.content} checkItems={section.checkItems} />}
 
                       {/* Flip Cards - Problem & Goals */}
@@ -1648,7 +1225,7 @@ export const ProjectModal = ({ project, onClose }) => {
                         <div className="w-full max-w-6xl mx-auto">
                           {/* Header */}
                           <div className="text-center mb-16">
-                            <h3 className="case-study-heading text-4xl font-bold text-white mb-4">{section.title}</h3>
+                            {section.title && <h3 className="case-study-heading text-4xl font-bold text-white mb-4">{section.title}</h3>}
                             {section.content && (
                               <p className="text-slate-400 text-lg">{section.content}</p>
                             )}
@@ -1660,7 +1237,7 @@ export const ProjectModal = ({ project, onClose }) => {
                               const ProblemIcon = iconMap[card.problemIcon] || UserX;
                               const GoalIcon = iconMap[card.goalIcon] || Check;
                               return (
-                                <HubXFlipCard
+                                <RoleFlipCard
                                   key={idx}
                                   card={card}
                                   ProblemIcon={ProblemIcon}
@@ -1802,149 +1379,12 @@ export const ProjectModal = ({ project, onClose }) => {
                 </div>
               )}
 
-              {/* HUD Ribbon */}
-              {section.type === 'hud-ribbon' && section.stats && (
-                <div className="w-full my-12">
-                  {section.title && (
-                    <h3 className="case-study-heading text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                      <span className="w-8 h-[2px] bg-gradient-to-r from-pink-500 to-purple-500 inline-block"/> 
-                      {section.title}
-                    </h3>
-                  )}
-                  
-                  {/* Horizontal HUD Ribbon */}
-                  <div className="relative w-full max-w-5xl mx-auto bg-slate-900/60 border border-white/[0.08] rounded-2xl backdrop-blur-xl overflow-hidden">
-                    {/* Top highlight line */}
-                    <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-                    
-                    <div className="flex flex-col lg:flex-row items-stretch justify-between h-auto lg:h-28">
-                      {section.stats.map((stat, idx) => {
-                        const IconComponent = stat.icon ? iconMap[stat.icon] : null;
-                        
-                        return (
-                          <div
-                            key={idx}
-                            className="group relative flex-1 flex flex-col justify-center px-6 py-5 lg:py-0 transition-all duration-300 hover:bg-white/[0.03] cursor-default border-b lg:border-b-0 lg:border-r border-white/[0.08] last:border-0"
-                          >
-                            {/* Label with icon */}
-                            <div className="flex items-center gap-2 mb-2">
-                              {IconComponent && (
-                                <IconComponent size={14} className="text-pink-500 opacity-80" />
-                              )}
-                              <span className="text-[11px] uppercase tracking-[1.5px] text-slate-400 font-semibold">
-                                {stat.label}
-                              </span>
-                            </div>
-                            
-                            {/* Value */}
-                            <span className="text-lg font-bold bg-gradient-to-r from-white to-slate-300 bg-clip-text text-transparent transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-pink-500 group-hover:to-purple-500 group-hover:translate-x-1">
-                              {stat.value}
-                            </span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Before/After Slider - Interactive comparison */}
-              {section.type === 'before-after-slider' && section.beforeAfterSlider && (
-                <BeforeAfterSlider section={section} />
-              )}
-
-              {/* Console Navigation - Interactive decision showcase */}
-              {section.type === 'console-nav' && section.consoleNav && (
-                <ConsoleNavigation section={section} />
-              )}
-
-              {/* Hotspot Doc - Interactive requirements documentation */}
-              {section.type === 'hotspot-doc' && section.hotspotDoc && (
-                <div className="w-full my-8">
-                  {/* Header */}
-                  {section.title && (
-                    <h3 className="case-study-heading text-3xl font-bold text-white mb-4 flex items-center gap-3">
-                      <span className="w-8 h-[2px] bg-gradient-to-r from-pink-500 to-purple-500 inline-block"/> 
-                      {section.title}
-                    </h3>
-                  )}
-                  {section.content && (
-                    <p className="text-slate-300 leading-relaxed mb-6">{section.content}</p>
-                  )}
-
-                  {/* Interactive Document with Hotspots */}
-                  <div className="relative w-full rounded-2xl bg-slate-900 border border-white/10 shadow-2xl overflow-hidden group">
-                    {/* Background Image */}
-                    <PortfolioImage
-                      src={section.hotspotDoc.imageSrc}
-                      alt="HubX requirements specification linking interface fields, component references and validation rules for engineering and QA"
-                      className="w-full h-auto transition-all duration-500"
-                      style={{
-                        filter: 'brightness(0.4) grayscale(0.3)'
-                      }}
-                    />
-
-                    {/* Hover enhancement overlay */}
-                    <PortfolioImage
-                      src={section.hotspotDoc.imageSrc}
-                      alt=""
-                      className="absolute inset-0 w-full h-full object-contain transition-all duration-500 opacity-0 group-hover:opacity-100 pointer-events-none"
-                      style={{
-                        filter: 'brightness(0.6) grayscale(0.1)',
-                        transform: 'scale(1.02)'
-                      }}
-                    />
-
-                    {/* Hotspots */}
-                    {section.hotspotDoc.hotspots.map((hotspot, index) => (
-                      <div
-                        key={index}
-                        className="absolute w-4 h-4 rounded-full bg-cyan-400 cursor-pointer z-10 flex items-center justify-center transition-all duration-300 hover:scale-125 hover:bg-white group/hotspot"
-                        style={{
-                          top: hotspot.position.top,
-                          left: hotspot.position.left,
-                          animation: 'pulse 2s infinite',
-                          boxShadow: '0 0 0 0 rgba(56, 189, 248, 0.4)'
-                        }}
-                      >
-                        {/* Plus icon */}
-                        <span className="text-black font-bold text-[10px]">+</span>
-
-                        {/* Tooltip */}
-                        <div 
-                          className={`absolute top-1/2 -translate-y-1/2 w-48 bg-slate-900/90 backdrop-blur-xl border border-white/20 border-l-[2px] border-l-cyan-400 p-2.5 rounded-md opacity-0 pointer-events-none transition-all duration-300 group-hover/hotspot:opacity-100 z-20 shadow-xl ${
-                            hotspot.tooltipAlign === 'right' 
-                              ? 'right-6 translate-x-2 group-hover/hotspot:translate-x-0' 
-                              : 'left-6 -translate-x-2 group-hover/hotspot:translate-x-0'
-                          }`}
-                        >
-                          <h4 className="text-cyan-400 text-[10px] font-bold uppercase tracking-wide mb-1">
-                            {hotspot.title}
-                          </h4>
-                          <p className="text-slate-200 text-[10px] leading-relaxed">
-                            {hotspot.description}
-                          </p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Bottom hint */}
-                  <div className="flex items-center justify-center gap-2 mt-5 text-slate-500 text-sm opacity-60">
-                    <div className="w-2 h-2 rounded-full bg-cyan-400" />
-                    Interactive Spec Preview
-                  </div>
-                </div>
-              )}
-
-              {/* Ecosystem Diagram - Now integrated into hero, this section can be removed from data */}
-              {section.type === 'ecosystem-diagram' && (
-                <p className="text-sm leading-relaxed text-slate-400">The trading roles and their relationship to the HubX platform are illustrated in the project overview above.</p>
-              )}
+              {section.type === 'courtcanva-study' && <CourtCanvaStudy section={section} onInspect={inspectScreenshot} />}
+              {section.type === 'hubx-study' && <HubXStudy id={section.id} title={section.title} onInspect={inspectScreenshot} />}
 
               {/* Incident Scenario - Interactive multi-agency response simulation */}
               {section.type === 'incident-scenario' && (
-                <IncidentScenario />
+                <IncidentScenario onInspect={inspectScreenshot} />
               )}
 
               {/* Chat Interview Block */}
@@ -2402,7 +1842,7 @@ export const ProjectModal = ({ project, onClose }) => {
                       )}
                     </div>
                     {/* Right: Console Panel */}
-                    <div className="flex-[1.1] rounded-2xl border border-white/10 bg-slate-900/80 overflow-hidden shadow-2xl">
+                    <div className="sg-checklist flex-[1.1] overflow-hidden">
                       {/* Console header */}
                       <div className="flex items-center justify-between px-5 py-3 bg-black/20 border-b border-white/10">
                         <div className="flex gap-1.5">
@@ -2410,7 +1850,7 @@ export const ProjectModal = ({ project, onClose }) => {
                           <span className="w-2.5 h-2.5 rounded-full bg-yellow-400"/>
                           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500"/>
                         </div>
-                        <span className="font-mono text-xs text-slate-500 tracking-widest uppercase">Continuous_Validation.sh</span>
+                        <span className="font-mono text-xs text-slate-500 tracking-widest uppercase">Implementation checks</span>
                         <div className="w-10"/>
                       </div>
                       {/* QA list */}
@@ -2606,7 +2046,7 @@ export const ProjectModal = ({ project, onClose }) => {
 
                   {/* Future Roadmap */}
                   <div className="mb-16">
-                    <div className="flex items-center gap-3 mb-8">
+                    <div data-case-motion="title" className="flex items-center gap-3 mb-8">
                       <div className="w-6 h-[2px] bg-gradient-to-r from-blue-500 to-blue-400"></div>
                       <h4 className="text-sm font-bold text-slate-400 uppercase tracking-wider">Future Roadmap</h4>
                     </div>
@@ -2692,8 +2132,9 @@ export const ProjectModal = ({ project, onClose }) => {
               {/* Context Panel - Background & Target Users */}
               {section.type === 'context-panel' && (
                 <div className="w-full max-w-6xl mx-auto">
+                  <CourtCanvaContext />
                   <div className="grid gap-10 items-stretch">
-                    {/* Right: Target Users */}
+                    {/* Target Users */}
                     <div className="flex flex-col gap-5">
                       <div className="mb-3">
                         <span className="text-sm text-slate-400 font-semibold uppercase tracking-wide">Target Audience</span>
@@ -2807,8 +2248,8 @@ export const ProjectModal = ({ project, onClose }) => {
 
               {/* Text Block */}
                       {section.type === 'text-block' && (
-                        <div className={project.id === 'slshub' && (section.id === 'selected-screens' || section.id === 'interactive-prototype' || section.id === 'module-coverage' || section.id === 'rules-governance' || section.id === 'design-system' || section.id === 'responsive-dark' || section.id === 'guides-enablement' || section.id === 'quality-readiness' || section.id === 'summary') ? 'max-w-full' : 'max-w-3xl'}>
-                          {section.title && (
+                        <div className={project.id === 'slshub' && (section.id === 'selected-screens' || section.id === 'module-coverage' || section.id === 'rules-governance' || section.id === 'design-system' || section.id === 'responsive-dark' || section.id === 'guides-enablement' || section.id === 'quality-readiness' || section.id === 'summary') ? 'max-w-full' : 'max-w-3xl'}>
+                          {section.title && !(project.id === 'slshub' && section.disclosure) && (
                             <h3 className="case-study-heading text-3xl font-bold text-white mb-6 flex items-center gap-3">
                               <span className={`inline-block ${project.id === 'slshub' ? 'h-0.5 w-6 bg-fuchsia-500' : 'w-8 h-[2px] bg-gradient-to-r from-pink-500 to-purple-500'}`}/> 
                               {section.title}
@@ -2820,161 +2261,8 @@ export const ProjectModal = ({ project, onClose }) => {
                             </div>
                           )}
                           
-                          {/* Special rendering for SLS Hub Selected Screens - Tabbed Gallery */}
                           {project.id === 'slshub' && section.id === 'selected-screens' ? (
-                            <div className="space-y-8 max-w-full">
-                              {(() => {
-                                const screenshotTabs = [
-                                  {
-                                    id: 'account-access',
-                                    label: 'Account & Access',
-                                    screenshots: [
-                                      { src: '/slshub/Selected Screens /2FA Verification. png.png', caption: '2FA Verification' },
-                                      { src: '/slshub/Selected Screens /Change Password.png', caption: 'Change Password' },
-                                      { src: '/slshub/Selected Screens /My Details(Member).png', caption: 'My Details (Member)' },
-                                      { src: '/slshub/Selected Screens /My Details(Non-Member).png', caption: 'My Details (Non-member)' }
-                                    ]
-                                  },
-                                  {
-                                    id: 'membership-transactions',
-                                    label: 'Membership Transactions',
-                                    screenshots: [
-                                      { src: '/slshub/Selected Screens /Manage Family Group.png', caption: 'Manage Family Group' },
-                                      { src: '/slshub/Selected Screens /Manage Organisation.png', caption: 'Manage Organisation' }
-                                    ]
-                                  },
-                                  {
-                                    id: 'forms-submissions',
-                                    label: 'Forms & Submissions',
-                                    screenshots: [
-                                      { src: '/slshub/Selected Screens /Submit a Form.png', caption: 'Submit a Form' },
-                                      { src: '/slshub/Selected Screens /TAF Re-Endorsement.png', caption: 'TAF Re-endorsement' },
-                                      { src: '/slshub/Selected Screens /National Medal.png', caption: 'National Medal' },
-                                      { src: '/slshub/Selected Screens /TAF Long Service Award.png', caption: 'TAF Long Service Award' }
-                                    ]
-                                  },
-                                  {
-                                    id: 'patrols-tracker',
-                                    label: 'Patrols & Nipper Tracker',
-                                    screenshots: [
-                                      { src: '/slshub/Selected Screens /Nipper Award Approval.png', caption: 'Nipper Award Approval' },
-                                      { src: '/slshub/Selected Screens /Session Check-in.png', caption: 'Session Check-in' },
-                                      { src: '/slshub/Selected Screens /RFID:NFC Check-in:out.png', caption: 'RFID/NFC Check-in/out' },
-                                      { src: '/slshub/Selected Screens /Upcoming Patrols.png', caption: 'Upcoming Patrols' },
-                                      { src: '/slshub/Selected Screens /Patrol Substitutes Needed.png', caption: 'Patrol Substitutes Needed' }
-                                    ]
-                                  },
-                                  {
-                                    id: 'records-history',
-                                    label: 'Records & History',
-                                    screenshots: [
-                                      { src: '/slshub/Selected Screens /Requests Log.png', caption: 'Requests Log' },
-                                      { src: '/slshub/Selected Screens /Status Change Log.png', caption: 'Status Change Log' }
-                                    ]
-                                  },
-                                  {
-                                    id: 'admin-governance',
-                                    label: 'Admin & Governance',
-                                    screenshots: [
-                                      { src: '/slshub/Selected Screens /Find User.png', caption: 'Find User' },
-                                      { src: '/slshub/Selected Screens /User Permissions.png', caption: 'User Permissions' },
-                                      { src: '/slshub/Selected Screens /Process Forms.png', caption: 'Process Forms' },
-                                      { src: '/slshub/Selected Screens /TAF Setting.png', caption: 'TAF Settings' },
-                                      { src: '/slshub/Selected Screens /SEMS Report.png', caption: 'SEMS Report' }
-                                    ]
-                                  }
-                                ];
-
-                                const currentTabData = screenshotTabs.find(tab => tab.id === selectedScreensTab);
-
-                                return (
-                                  <>
-                                    <p className="text-slate-300 leading-relaxed text-lg">
-                                      Below are grouped examples showing how rules, transactions, and operational workflows were handled in the UI.
-                                    </p>
-                                    
-                                    {/* Tab Navigation - Auto Wrap Layout */}
-                                    <div className="flex flex-wrap gap-2 justify-center">
-                                      {screenshotTabs.map((tab) => (
-                                        <button
-                                          key={tab.id}
-                                          onClick={() => setSelectedScreensTab(tab.id)}
-                                          className={`px-4 py-2.5 rounded-lg font-medium text-sm transition-all border ${
-                                            selectedScreensTab === tab.id
-                                              ? 'bg-gradient-to-r from-fuchsia-500/20 to-fuchsia-600/10 border-fuchsia-500 text-white shadow-lg shadow-fuchsia-500/20'
-                                              : 'bg-[#0F111A] border-white/10 text-slate-400 hover:text-white hover:border-fuchsia-500/50'
-                                          }`}
-                                        >
-                                          {tab.label}
-                                        </button>
-                                      ))}
-                                    </div>
-
-                                    {/* Screenshot Gallery */}
-                                    {currentTabData && (
-                                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6">
-                                        {currentTabData.screenshots.map((screenshot, idx) => (
-                                          <div
-                                            key={idx}
-                                            className="group relative bg-[#0F111A] border border-white/10 hover:border-fuchsia-500 rounded-lg overflow-hidden cursor-pointer transition-all hover:scale-[1.02] hover:shadow-xl hover:shadow-fuchsia-500/10"
-                                            onClick={() => {
-                                              setScreenshotLightboxOpen(true);
-                                              setCurrentScreenshotImage(screenshot.src);
-                                              setIsAnyLightboxOpen(true);
-                                            }}
-                                          >
-                                            <div className="aspect-video bg-slate-900/50 flex items-center justify-center relative">
-                                              <PortfolioImage
-                                                src={screenshot.src}
-                                                alt={screenshot.caption}
-                                                className="w-full h-full object-contain"
-                                                onError={(e) => {
-                                                  // Fallback for missing images
-                                                  e.currentTarget.style.display = 'none';
-                                                  const parent = e.currentTarget.parentElement;
-                                                  if (parent && !parent.querySelector('.placeholder-created')) {
-                                                    const placeholder = document.createElement('div');
-                                                    placeholder.className = 'absolute inset-0 flex items-center justify-center placeholder-created';
-                                                    placeholder.innerHTML = `<div class="text-center"><div class="w-16 h-16 rounded-full bg-fuchsia-500/10 flex items-center justify-center text-fuchsia-500 mx-auto mb-3"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg></div><p class="text-slate-500 text-sm">Screenshot placeholder</p></div>`;
-                                                    parent.appendChild(placeholder);
-                                                  }
-                                                }}
-                                              />
-                                              {/* Expand Icon */}
-                                              <div className="absolute top-2 right-2 w-8 h-8 rounded-full bg-black/50 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                                <Maximize2 size={16} className="text-white" />
-                                              </div>
-                                            </div>
-                                            <div className="p-3 border-t border-white/5">
-                                              <p className="text-slate-300 text-sm font-medium">{screenshot.caption}</p>
-                                            </div>
-                                          </div>
-                                        ))}
-                                      </div>
-                                    )}
-                                  </>
-                                );
-                              })()}
-                            </div>
-                          ) : project.id === 'slshub' && section.id === 'interactive-prototype' ? (
-                            /* Special rendering for SLS Hub Interactive Prototype */
-                            <div className="space-y-6 max-w-full">
-                              <p className="text-slate-300 leading-relaxed text-lg">
-                                {section.content}
-                              </p>
-                              
-                              {section.figmaPrototype && (
-                                <div className="mt-8">
-                                  <div className="relative w-full bg-slate-900/50 border border-white/10 rounded-xl overflow-hidden" style={{ height: 'clamp(360px, 60vh, 600px)' }}>
-                                    <iframe
-                                      src={section.figmaPrototype.url}
-                                      className="w-full h-full"
-                                      allowFullScreen
-                                    />
-                                  </div>
-                                </div>
-                              )}
-                            </div>
+                            <SlsGallery onInspect={inspectScreenshot} />
                           ) : project.id === 'slshub' && section.id === 'module-coverage' ? (
                             /* Special rendering for SLS Hub Module Coverage - Sidebar + Main Area Layout */
                             <div className="space-y-6 max-w-full">
@@ -3170,7 +2458,7 @@ export const ProjectModal = ({ project, onClose }) => {
                               </div>
 
                               {/* Right Column: Evidence Viewer (Scrollable) */}
-                              <div className="flex-[1.5] bg-slate-900 border border-white/10 rounded-2xl shadow-2xl flex flex-col h-[560px] lg:h-[800px] overflow-hidden">
+                              <div className="hub-rules bg-slate-900 border border-white/10 rounded-2xl">
                                 
                                 {/* Browser-like Header */}
                                 <div className="px-6 py-4 border-b border-white/10 bg-black/20 flex justify-between items-center">
@@ -3183,186 +2471,7 @@ export const ProjectModal = ({ project, onClose }) => {
                                   <div className="w-10"></div>
                                 </div>
 
-                                {/* Scrollable Content */}
-                                <div className="overflow-y-auto p-8 flex flex-col gap-10 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
-                                  
-                                  {/* Screenshot 1 - Admin Access Criteria */}
-                                  <div className="flex flex-col gap-3">
-                                    <div 
-                                      className="w-full aspect-[16/10] bg-slate-800 border border-white/10 rounded-lg overflow-hidden hover:border-cyan-400 transition-colors duration-300 cursor-pointer group relative"
-                                      onClick={() => {
-                                        setScreenshotLightboxOpen(true);
-                                        setCurrentScreenshotImage('/slshub/Admin Access Criteria.png');
-                                        setIsAnyLightboxOpen(true);
-                                      }}
-                                    >
-                                      <PortfolioImage
-                                        src="/slshub/Admin Access Criteria.png" 
-                                        alt="Admin Access Criteria" 
-                                        className="w-full h-full object-contain"
-                                      />
-                                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                        <Maximize2 size={32} className="text-white" />
-                                      </div>
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                      <div className="self-start font-mono text-[10px] text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded border border-cyan-400/20 uppercase">Rule type: Eligibility gating</div>
-                                      <div className="text-sm text-slate-200 leading-relaxed">Eligibility-gated access: Admin modules and actions appear only when specific role prerequisites are met.</div>
-                                    </div>
-                                  </div>
-
-                                  {/* Screenshot 2 - Award Gating */}
-                                  <div className="flex flex-col gap-3">
-                                    <div 
-                                      className="w-full aspect-[16/10] bg-slate-800 border border-white/10 rounded-lg overflow-hidden hover:border-cyan-400 transition-colors duration-300 cursor-pointer group relative"
-                                      onClick={() => {
-                                        setScreenshotLightboxOpen(true);
-                                        setCurrentScreenshotImage('/slshub/Award Gating.png');
-                                        setIsAnyLightboxOpen(true);
-                                      }}
-                                    >
-                                      <PortfolioImage
-                                        src="/slshub/Award Gating.png" 
-                                        alt="Award Gating" 
-                                        className="w-full h-full object-contain"
-                                      />
-                                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                        <Maximize2 size={32} className="text-white" />
-                                      </div>
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                      <div className="self-start font-mono text-[10px] text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded border border-cyan-400/20 uppercase">Rule type: Eligibility gating</div>
-                                      <div className="text-sm text-slate-200 leading-relaxed">Award-driven access: Attendance modules require specific awards to be held by the user.</div>
-                                    </div>
-                                  </div>
-
-                                  {/* Video 1 - Approve Action */}
-                                  <div className="flex flex-col gap-3">
-                                    <div className="w-full aspect-[16/10] bg-slate-800 border border-white/10 rounded-lg overflow-hidden hover:border-cyan-400 transition-colors duration-300">
-                                      <video 
-                                        src="/slshub/Approve Action.mp4"
-                                        loop
-                                        muted
-                                        playsInline
-                                        className="w-full h-full object-contain video-autoplay"
-                                      />
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                      <div className="self-start font-mono text-[10px] text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded border border-cyan-400/20 uppercase">Rule type: Status-driven CTA</div>
-                                      <div className="text-sm text-slate-200 leading-relaxed">Status-driven actions: CTAs change dynamically with clear system feedback (Success Toast).</div>
-                                    </div>
-                                  </div>
-
-                                  {/* Video 2 - Reversible Action */}
-                                  <div className="flex flex-col gap-3">
-                                    <div className="w-full aspect-[16/10] bg-slate-800 border border-white/10 rounded-lg overflow-hidden hover:border-cyan-400 transition-colors duration-300">
-                                      <video 
-                                        src="/slshub/Reversible Action.mp4"
-                                        loop
-                                        muted
-                                        playsInline
-                                        className="w-full h-full object-contain video-autoplay"
-                                      />
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                      <div className="self-start font-mono text-[10px] text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded border border-cyan-400/20 uppercase">Rule type: Status-driven CTA</div>
-                                      <div className="text-sm text-slate-200 leading-relaxed">Reverse workflows: Approved items allow for &apos;Unapprove&apos; actions to correct administrative errors.</div>
-                                    </div>
-                                  </div>
-
-                                  {/* Video 3 - Multi-step Approval */}
-                                  <div className="flex flex-col gap-3">
-                                    <div className="w-full aspect-[16/10] bg-slate-800 border border-white/10 rounded-lg overflow-hidden hover:border-cyan-400 transition-colors duration-300">
-                                      <video 
-                                        src="/slshub/Multi-step Approval.mp4"
-                                        loop
-                                        muted
-                                        playsInline
-                                        className="w-full h-full object-contain video-autoplay"
-                                      />
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                      <div className="self-start font-mono text-[10px] text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded border border-cyan-400/20 uppercase">Rule type: Multi-step approval + confirmation</div>
-                                      <div className="text-sm text-slate-200 leading-relaxed">Guided progression: Complex approvals are broken into steps with final state outcomes.</div>
-                                    </div>
-                                  </div>
-
-                                  {/* Screenshot 3 - Submission Confirmation */}
-                                  <div className="flex flex-col gap-3">
-                                    <div 
-                                      className="w-full aspect-[16/10] bg-slate-800 border border-white/10 rounded-lg overflow-hidden hover:border-cyan-400 transition-colors duration-300 cursor-pointer group relative"
-                                      onClick={() => {
-                                        setScreenshotLightboxOpen(true);
-                                        setCurrentScreenshotImage('/slshub/Submission Confirmation.png');
-                                        setIsAnyLightboxOpen(true);
-                                      }}
-                                    >
-                                      <PortfolioImage
-                                        src="/slshub/Submission Confirmation.png" 
-                                        alt="Confirmation before cancelling an application"
-                                        className="w-full h-full object-contain"
-                                      />
-                                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                        <Maximize2 size={32} className="text-white" />
-                                      </div>
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                      <div className="self-start font-mono text-[10px] text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded border border-cyan-400/20 uppercase">Rule type: Multi-step approval + confirmation</div>
-                                      <div className="text-sm text-slate-200 leading-relaxed">Confirm irreversible actions: the cancellation dialog explains the consequence before an application is cancelled.</div>
-                                    </div>
-                                  </div>
-
-                                  {/* Screenshot 4 - Deactivate Confirm */}
-                                  <div className="flex flex-col gap-3">
-                                    <div 
-                                      className="w-full aspect-[16/10] bg-slate-800 border border-white/10 rounded-lg overflow-hidden hover:border-cyan-400 transition-colors duration-300 cursor-pointer group relative"
-                                      onClick={() => {
-                                        setScreenshotLightboxOpen(true);
-                                        setCurrentScreenshotImage('/slshub/Deactivate Confirm.png');
-                                        setIsAnyLightboxOpen(true);
-                                      }}
-                                    >
-                                      <PortfolioImage
-                                        src="/slshub/Deactivate Confirm.png" 
-                                        alt="Deactivate Confirm" 
-                                        className="w-full h-full object-contain"
-                                      />
-                                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                        <Maximize2 size={32} className="text-white" />
-                                      </div>
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                      <div className="self-start font-mono text-[10px] text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded border border-cyan-400/20 uppercase">Rule type: Admin reversibility + constrained action</div>
-                                      <div className="text-sm text-slate-200 leading-relaxed">Admin operations: Confirmation gates prevent accidental deactivation of user accounts.</div>
-                                    </div>
-                                  </div>
-
-                                  {/* Screenshot 5 - Audit Log / Permissions */}
-                                  <div className="flex flex-col gap-3">
-                                    <div 
-                                      className="w-full aspect-[16/10] bg-slate-800 border border-white/10 rounded-lg overflow-hidden hover:border-cyan-400 transition-colors duration-300 cursor-pointer group relative"
-                                      onClick={() => {
-                                        setScreenshotLightboxOpen(true);
-                                        setCurrentScreenshotImage('/slshub/Audit Log:Permissions.png');
-                                        setIsAnyLightboxOpen(true);
-                                      }}
-                                    >
-                                      <PortfolioImage
-                                        src="/slshub/Audit Log:Permissions.png" 
-                                        alt="Audit Log and Permissions" 
-                                        className="w-full h-full object-contain"
-                                      />
-                                      <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                                        <Maximize2 size={32} className="text-white" />
-                                      </div>
-                                    </div>
-                                    <div className="flex flex-col gap-1.5">
-                                      <div className="self-start font-mono text-[10px] text-cyan-400 bg-cyan-400/10 px-2 py-1 rounded border border-cyan-400/20 uppercase">Rule type: Audit Traceability</div>
-                                      <div className="text-sm text-slate-200 leading-relaxed">Operational traceability: Permission changes and status updates are logged for governance.</div>
-                                    </div>
-                                  </div>
-
-                                </div>
+                                <SlsRules onInspect={inspectScreenshot} />
 
                               </div>
 
@@ -3433,8 +2542,8 @@ export const ProjectModal = ({ project, onClose }) => {
                                     <span className="font-mono text-[11px] uppercase tracking-wider text-cyan-400">Component architecture</span>
                                     <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded">Figma Variables</span>
                                   </div>
-                                  <div 
-                                    className="bg-black/10 cursor-pointer group/img relative"
+                                  <button type="button"
+                                    className="block w-full relative bg-[#f4f0eb]"
                                     onClick={() => {
                                       setScreenshotLightboxOpen(true);
                                       setCurrentScreenshotImage('/slshub/Component Matrix : Library.png');
@@ -3442,14 +2551,13 @@ export const ProjectModal = ({ project, onClose }) => {
                                     }}
                                   >
                                     <PortfolioImage
-                                      src="/slshub/Component Matrix : Library.png" 
+                                      src="/slshub/Component Matrix : Library.png"
+                                      width={3254} height={1832}
                                       alt="Component Matrix Library"
                                       className="w-full h-auto block"
                                     />
-                                    <div className="absolute top-4 right-4 p-2 bg-black/60 rounded-lg opacity-0 group-hover/img:opacity-100 transition-opacity duration-200">
-                                      <Maximize2 size={32} className="text-white" />
-                                    </div>
-                                  </div>
+                                    <EnlargeIcon />
+                                  </button>
                                 </div>
 
                                 {/* Card 2 */}
@@ -3459,8 +2567,8 @@ export const ProjectModal = ({ project, onClose }) => {
                                     <span className="font-mono text-[11px] uppercase tracking-wider text-purple-400">Developer handoff specs</span>
                                     <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded">Dev Mode</span>
                                   </div>
-                                  <div 
-                                    className="bg-black/10 cursor-pointer group/img relative"
+                                  <button type="button"
+                                    className="block w-full relative bg-[#f4f0eb]"
                                     onClick={() => {
                                       setScreenshotLightboxOpen(true);
                                       setCurrentScreenshotImage('/slshub/Measurements : Breakpoints.png');
@@ -3468,14 +2576,13 @@ export const ProjectModal = ({ project, onClose }) => {
                                     }}
                                   >
                                     <PortfolioImage
-                                      src="/slshub/Measurements : Breakpoints.png" 
+                                      src="/slshub/Measurements : Breakpoints.png"
+                                      width={3342} height={1724}
                                       alt="Measurements and Breakpoints"
                                       className="w-full h-auto block"
                                     />
-                                    <div className="absolute top-4 right-4 p-2 bg-black/60 rounded-lg opacity-0 group-hover/img:opacity-100 transition-opacity duration-200">
-                                      <Maximize2 size={32} className="text-white" />
-                                    </div>
-                                  </div>
+                                    <EnlargeIcon />
+                                  </button>
                                 </div>
 
                                 {/* Card 3 */}
@@ -3485,8 +2592,8 @@ export const ProjectModal = ({ project, onClose }) => {
                                     <span className="font-mono text-[11px] uppercase tracking-wider text-amber-400">03_Requirements_Map</span>
                                     <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded">Confluence</span>
                                   </div>
-                                  <div 
-                                    className="bg-black/10 cursor-pointer group/img relative"
+                                  <button type="button"
+                                    className="block w-full relative bg-[#f4f0eb]"
                                     onClick={() => {
                                       setScreenshotLightboxOpen(true);
                                       setCurrentScreenshotImage('/slshub/Table Screenshot.png');
@@ -3494,14 +2601,13 @@ export const ProjectModal = ({ project, onClose }) => {
                                     }}
                                   >
                                     <PortfolioImage
-                                      src="/slshub/Table Screenshot.png" 
+                                      src="/slshub/Table Screenshot.png"
+                                      width={3796} height={1770}
                                       alt="Shared table design reference used to document data layout and interface consistency"
                                       className="w-full h-auto block"
                                     />
-                                    <div className="absolute top-4 right-4 p-2 bg-black/60 rounded-lg opacity-0 group-hover/img:opacity-100 transition-opacity duration-200">
-                                      <Maximize2 size={32} className="text-white" />
-                                    </div>
-                                  </div>
+                                    <EnlargeIcon />
+                                  </button>
                                 </div>
 
                                 {/* Card 4 */}
@@ -3511,8 +2617,8 @@ export const ProjectModal = ({ project, onClose }) => {
                                     <span className="font-mono text-[11px] uppercase tracking-wider text-cyan-400">04_Interaction_Flows</span>
                                     <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded">Prototyping</span>
                                   </div>
-                                  <div 
-                                    className="bg-black/10 cursor-pointer group/img relative"
+                                  <button type="button"
+                                    className="block w-full relative bg-[#f4f0eb]"
                                     onClick={() => {
                                       setScreenshotLightboxOpen(true);
                                       setCurrentScreenshotImage('/slshub/Flow Map.png');
@@ -3520,48 +2626,22 @@ export const ProjectModal = ({ project, onClose }) => {
                                     }}
                                   >
                                     <PortfolioImage
-                                      src="/slshub/Flow Map.png" 
+                                      src="/slshub/Flow Map.png"
+                                      width={3816} height={1946}
                                       alt="User flow map documenting task progression and transitions between screens"
                                       className="w-full h-auto block"
                                     />
-                                    <div className="absolute top-4 right-4 p-2 bg-black/60 rounded-lg opacity-0 group-hover/img:opacity-100 transition-opacity duration-200">
-                                      <Maximize2 size={32} className="text-white" />
-                                    </div>
-                                  </div>
+                                    <EnlargeIcon />
+                                  </button>
                                 </div>
 
-                                {/* Card 5 */}
-                                <div className="md:col-span-2 bg-slate-900/60 backdrop-blur-sm border border-white/10 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-white/20 before:absolute before:top-0 before:left-0 before:w-2.5 before:h-2.5 before:border-t-2 before:border-l-2 before:border-green-400 after:absolute after:bottom-0 after:right-0 after:w-2.5 after:h-2.5 after:border-b-2 after:border-r-2 after:border-green-400">
-                                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                                  <div className="px-4 py-3 border-b border-white/10 flex justify-between items-center bg-black/20">
-                                    <span className="font-mono text-[11px] uppercase tracking-wider text-green-400">05_QA_Validation</span>
-                                    <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded">Browser Stack</span>
-                                  </div>
-                                  <div 
-                                    className="bg-black/10 cursor-pointer group/img relative"
-                                    onClick={() => {
-                                      setScreenshotLightboxOpen(true);
-                                      setCurrentScreenshotImage('/slshub/Bug Fix:QA Table2.png');
-                                      setIsAnyLightboxOpen(true);
-                                    }}
-                                  >
-                                    <PortfolioImage
-                                      src="/slshub/Bug Fix:QA Table2.png" 
-                                      alt="Design QA issue log tracking implementation discrepancies and their resolution"
-                                      className="w-full h-auto block"
-                                    />
-                                    <div className="absolute top-4 right-4 p-2 bg-black/60 rounded-lg opacity-0 group-hover/img:opacity-100 transition-opacity duration-200">
-                                      <Maximize2 size={32} className="text-white" />
-                                    </div>
-                                  </div>
-                                </div>
 
                               </div>
 
                             </div>
                           ) : project.id === 'slshub' && section.id === 'responsive-dark' ? (
                             /* Special rendering for SLS Hub Responsive & Dark Mode */
-                            <ResponsiveDarkModeSection />
+                            <SlsDevices onInspect={inspectScreenshot} />
                           ) : project.id === 'slshub' && section.id === 'guides-enablement' ? (
                             /* Special rendering for SLS Hub Guides & Enablement */
                             <div className="max-w-full">
@@ -3601,26 +2681,9 @@ export const ProjectModal = ({ project, onClose }) => {
                                 </div>
 
                                 {/* Card 2: Brochure */}
-                                <div className="bg-slate-900/60 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-1 hover:border-white/20 group">
+                                <div className="bg-slate-900/60 backdrop-blur-sm border border-white/10 rounded-2xl p-6 flex flex-col items-center text-center transition-all duration-300 hover:border-white/20 group">
                                   
-                                  {/* Preview Box - Brochure */}
-                                  <div 
-                                    className="w-full h-[180px] bg-black/30 rounded-xl mb-5 flex items-center justify-center overflow-hidden p-4 cursor-pointer relative group/brochure"
-                                    onClick={() => {
-                                      setScreenshotLightboxOpen(true);
-                                      setCurrentScreenshotImage('/slshub/Launch Brochure.png');
-                                      setIsAnyLightboxOpen(true);
-                                    }}
-                                  >
-                                    <PortfolioImage
-                                      src="/slshub/Launch Brochure.png" 
-                                      alt="Launch Brochure"
-                                      className="max-w-full max-h-full object-contain transition-transform duration-300 group-hover:scale-105"
-                                    />
-                                    <div className="absolute top-4 right-4 p-2 bg-black/60 rounded-lg opacity-0 group-hover/brochure:opacity-100 transition-opacity duration-200">
-                                      <Maximize2 size={24} className="text-white" />
-                                    </div>
-                                  </div>
+                                  <LaunchBrochure />
 
                                   {/* Text Info */}
                                   <div className="font-mono text-[10px] text-amber-400 bg-amber-400/10 px-2 py-1 rounded mb-2 uppercase tracking-wider border border-amber-400/20">
@@ -3630,7 +2693,7 @@ export const ProjectModal = ({ project, onClose }) => {
                                     Launch Brochure
                                   </div>
                                   <div className="text-sm text-slate-400">
-                                    Physical guide for club admin onboarding.
+                                    A fold-out guide to SLS Hub for members and club admins.
                                   </div>
 
                                 </div>
@@ -3648,83 +2711,31 @@ export const ProjectModal = ({ project, onClose }) => {
                                 </p>
                               </div>
 
-                              {/* Section Label */}
-                              <div className="text-xs uppercase tracking-widest text-slate-500 mb-4 font-semibold">
-                                Release Quality Monitor
-                              </div>
-
-                              {/* HUD Container */}
-                              <div className="bg-green-500/5 border border-green-500/20 rounded-2xl overflow-hidden backdrop-blur-sm shadow-[0_0_40px_-10px_rgba(16,185,129,0.15)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_60px_-10px_rgba(16,185,129,0.25)] hover:border-green-500/50">
-                                
-                                <div className="flex flex-col lg:flex-row">
-                                  
-                                  {/* LEFT: Status Block */}
-                                  <div className="bg-green-500/10 p-8 lg:min-w-[200px] border-b lg:border-b-0 lg:border-r border-green-500/20 flex flex-col justify-center gap-2">
-                                    
-                                    {/* Pulse Row */}
-                                    <div className="flex items-center gap-2.5 mb-1">
-                                      <div className="w-2.5 h-2.5 bg-green-400 rounded-full animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.7)]"></div>
-                                      <span className="font-mono text-[11px] text-green-400 uppercase tracking-wider font-bold">
-                                        Implementation Review
-                                      </span>
-                                    </div>
-
-                                    {/* Big Stat */}
-                                    <div className="text-[28px] font-extrabold text-white leading-none">
-                                      Review & refine
-                                    </div>
-
-                                    {/* Sub Stat */}
-                                    <div className="text-sm text-white/60">
-                                      Implementation QA
-                                    </div>
-
+                              <SlsQuality />
+                              <p className="mt-10 mb-4">A compatibility test run shows how issues were tracked by task, browser and device. The failed cases here flag work for follow-up.</p>
+                                <div className="bg-slate-900/60 backdrop-blur-sm border border-white/10 relative overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-white/20 before:absolute before:top-0 before:left-0 before:w-2.5 before:h-2.5 before:border-t-2 before:border-l-2 before:border-green-400 after:absolute after:bottom-0 after:right-0 after:w-2.5 after:h-2.5 after:border-b-2 after:border-r-2 after:border-green-400">
+                                  <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+                                  <div className="px-4 py-3 border-b border-white/10 flex justify-between items-center bg-black/20">
+                                    <span className="font-mono text-[11px] uppercase tracking-wider text-green-400">05_QA_Validation</span>
+                                    <span className="text-[10px] bg-white/10 px-2 py-0.5 rounded">Browser Stack</span>
                                   </div>
-
-                                  {/* RIGHT: Metrics Grid */}
-                                  <div className="flex-1 grid grid-cols-1 sm:grid-cols-2">
-                                    
-                                    {/* Metric 1 */}
-                                    <div className="p-6 border-b sm:border-r border-white/5 flex flex-col gap-1.5 transition-colors hover:bg-green-500/5">
-                                      <div className="text-xl mb-1">🌐</div>
-                                      <div className="text-xs text-slate-400 font-medium">Browser Matrix</div>
-                                      <div className="text-sm text-white font-bold flex items-center gap-1.5">
-                                        <span className="text-green-400 text-base">✔</span> Chrome / Safari / Edge
-                                      </div>
-                                    </div>
-
-                                    {/* Metric 2 */}
-                                    <div className="p-6 border-b border-white/5 flex flex-col gap-1.5 transition-colors hover:bg-green-500/5">
-                                      <div className="text-xl mb-1">📱</div>
-                                      <div className="text-xs text-slate-400 font-medium">Responsive Behaviours</div>
-                                      <div className="text-sm text-white font-bold flex items-center gap-1.5">
-                                        <span className="text-green-400 text-base">✔</span> Desktop / Tablet / Mobile
-                                      </div>
-                                    </div>
-
-                                    {/* Metric 3 */}
-                                    <div className="p-6 sm:border-r border-white/5 flex flex-col gap-1.5 transition-colors hover:bg-green-500/5">
-                                      <div className="text-xl mb-1">🔒</div>
-                                      <div className="text-xs text-slate-400 font-medium">Permission Logic</div>
-                                      <div className="text-sm text-white font-bold flex items-center gap-1.5">
-                                        <span className="text-green-400 text-base">✔</span> Role Gating Validated
-                                      </div>
-                                    </div>
-
-                                    {/* Metric 4 */}
-                                    <div className="p-6 flex flex-col gap-1.5 transition-colors hover:bg-green-500/5">
-                                      <div className="text-xl mb-1">✨</div>
-                                      <div className="text-xs text-slate-400 font-medium">Design Fidelity</div>
-                                      <div className="text-sm text-white font-bold flex items-center gap-1.5">
-                                        <span className="text-green-400 text-base">✔</span> Documented Handoff
-                                      </div>
-                                    </div>
-
-                                  </div>
-
+                                  <button type="button"
+                                    className="block w-full relative bg-[#f4f0eb]"
+                                    onClick={() => {
+                                      setScreenshotLightboxOpen(true);
+                                      setCurrentScreenshotImage('/slshub/Bug Fix:QA Table2.png');
+                                      setIsAnyLightboxOpen(true);
+                                    }}
+                                  >
+                                    <PortfolioImage
+                                      src="/slshub/Bug Fix:QA Table2.png"
+                                      width={3278} height={1822}
+                                      alt="Design QA issue log tracking implementation discrepancies and their resolution"
+                                      className="w-full h-auto block"
+                                    />
+                                    <EnlargeIcon />
+                                  </button>
                                 </div>
-
-                              </div>
 
                             </div>
                           ) : project.id === 'slshub' && section.id === 'summary' ? (
@@ -3816,13 +2827,6 @@ export const ProjectModal = ({ project, onClose }) => {
                                 </div>
 
                               </div>
-                            </div>
-                          ) : section.id === 'courtcanva2-cta' ? (
-                            <div className="flex items-center justify-center my-8 py-6 px-8 bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/20 rounded-2xl backdrop-blur-sm">
-                              <div 
-                                className="text-slate-200 text-lg leading-relaxed text-center whitespace-pre-line"
-                                dangerouslySetInnerHTML={{ __html: section.content || '' }}
-                              />
                             </div>
                           ) : (
                             <div 
@@ -4172,16 +3176,7 @@ export const ProjectModal = ({ project, onClose }) => {
                       )}
 
                       {/* Video Multi Block */}
-                      {section.type === 'video-multi' && section.videoItems && <DeviceWalkthrough section={section} />}
-
-                      {/* React Component */}
-                      {section.type === 'react-component' && section.component === 'CourtCanva2' && (
-                        <div className="w-full max-w-3xl my-12">
-                          <div className="case-product-preview rounded-2xl overflow-hidden ring-1 ring-white/20">
-                            <CourtCanva2 />
-                          </div>
-                        </div>
-                      )}
+                      {section.type === 'video-multi' && section.videoItems && <DeviceWalkthrough section={section} opening poster={project.image} />}
 
                       {/* Gallery Grid */}
                       {section.type === 'gallery' && section.images && (
@@ -4199,12 +3194,15 @@ export const ProjectModal = ({ project, onClose }) => {
 
                       {/* Pattern Cards */}
                       {section.type === 'pattern-cards' && (
-                        <PatternCards onLightboxChange={setIsAnyLightboxOpen} />
+                        <>
+                          <SurfComSketches onInspect={inspectScreenshot} />
+                          <PatternCards onLightboxChange={setIsAnyLightboxOpen} />
+                        </>
                       )}
 
                       {/* Safety Rails */}
-                      {section.type === 'safety-rails' && section.safetyRails && (
-                        <SafetyRails cards={section.safetyRails} onLightboxChange={setIsAnyLightboxOpen} />
+                      {section.type === 'safety-rails' && (
+                        <SafetyRails onLightboxChange={setIsAnyLightboxOpen} />
                       )}
 
                       {/* Feature List */}
@@ -4375,110 +3373,9 @@ export const ProjectModal = ({ project, onClose }) => {
                         </div>
                       )}
 
-                      {/* Wrap-up Section */}
-                      {section.type === 'wrapup-section' && (
-                        <div className="w-full max-w-5xl mx-auto">
-                          {/* Title */}
-                          <h3 className="case-study-heading text-3xl font-bold text-white mb-8 flex items-center gap-3">
-                            <span className="w-8 h-[2px] bg-gradient-to-r from-pink-500 to-purple-500 inline-block"/> 
-                            {section.title || 'Wrap-up'}
-                          </h3>
-
-                          {/* Hero Card with Overview */}
-                          {section.heroText && (
-                            <div className="relative bg-slate-900/40 border border-white/10 rounded-2xl p-8 mb-6 overflow-hidden">
-                              <p className="text-base text-slate-200 leading-relaxed max-w-4xl">
-                                {section.heroText}
-                              </p>
-                            </div>
-                          )}
-
-                          {/* Outcomes Grid */}
-                          {section.outcomes && (
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                              {section.outcomes.map((outcome, idx) => {
-                                const iconMap = {
-                                  'link': <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>,
-                                  'shield': <Shield size={16} />,
-                                  'credit-card': <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>,
-                                  'package': <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
-                                };
-                                const colorMap = {
-                                  'blue': { border: 'border-blue-500/30', text: 'text-blue-400', bg: 'bg-blue-500/5' },
-                                  'orange': { border: 'border-orange-500/30', text: 'text-orange-400', bg: 'bg-orange-500/5' },
-                                  'green': { border: 'border-green-500/30', text: 'text-green-400', bg: 'bg-green-500/5' },
-                                  'purple': { border: 'border-purple-500/30', text: 'text-purple-400', bg: 'bg-purple-500/5' }
-                                };
-                                const colors = colorMap[outcome.color] || colorMap.blue;
-                                
-                                return (
-                                  <div key={idx} className="group bg-slate-900/40 border border-white/10 rounded-2xl p-4 transition-all duration-300 hover:-translate-y-1 hover:border-white/20 flex flex-col gap-1">
-                                    <div className={`w-8 h-8 rounded-lg ${colors.bg} border ${colors.border} flex items-center justify-center ${colors.text} mb-1`}>
-                                      {iconMap[outcome.icon]}
-                                    </div>
-                                    <h4 className="text-sm font-bold text-white leading-tight">{outcome.title}</h4>
-                                    <p className="text-xs text-slate-400 leading-relaxed">{outcome.desc}</p>
-                                  </div>
-                                );
-                              })}
-                            </div>
-                          )}
-
-                          {/* Status Bar */}
-                          {section.statusBar && (
-                            <div className="bg-slate-900/40 border border-white/10 rounded-2xl p-5 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                              <div className="flex flex-col gap-0.5">
-                                <span className="text-[9px] uppercase tracking-wider text-slate-400 font-semibold">{section.statusBar.label}</span>
-                                <span className="text-xs font-mono text-white">{section.statusBar.value}</span>
-                              </div>
-                              <div className="flex items-center gap-2">
-                                {section.statusBar.badges.map((badge, idx) => (
-                                  <div 
-                                    key={idx}
-                                    className={`px-3 py-1 rounded-md text-[10px] font-semibold border ${
-                                      badge.type === 'done' 
-                                        ? 'bg-green-500/10 text-green-400 border-green-500/30' 
-                                        : 'bg-slate-500/10 text-slate-400 border-slate-500/30'
-                                    }`}
-                                  >
-                                    {badge.text}
-                                  </div>
-                                ))}
-                              </div>
-                            </div>
-                          )}
-
-                          {/* CTA Footer */}
-                          <div className="flex flex-col items-center text-center gap-8 pt-8 border-t border-white/10">
-                            {section.content && (
-                              <p className="text-base text-slate-300 max-w-2xl">
-                                {section.content}
-                              </p>
-                            )}
-                            
-                            <div className="flex flex-col sm:flex-row gap-4 w-full justify-center">
-                              <a 
-                                href="mailto:huweina98@gmail.com"
-                                className="flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-pink-600 to-purple-600 hover:from-pink-500 hover:to-purple-500 text-white rounded-lg font-semibold transition-all shadow-lg shadow-pink-900/40 hover:shadow-pink-900/60 hover:-translate-y-0.5"
-                              >
-                                <Mail size={18} />
-                                Contact Me
-                              </a>
-                              <button 
-                                onClick={() => {
-                                  scrollContainerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
-                                }}
-                                className="flex items-center justify-center gap-2 px-8 py-4 bg-transparent border border-white/20 hover:border-white hover:bg-white/5 text-white rounded-lg font-semibold transition-all"
-                              >
-                                <ChevronLeft size={18} className="rotate-90" />
-                                Back to Top
-                              </button>
-                            </div>
-                          </div>
-                        </div>
-                      )}
                     </CaseStudyChapter>
                   ))}
+                  <CaseStudyFooter projectId={project.id} onSelect={onSelect} onClose={onClose} />
                 </div>
               ) : (
                 // STANDARD LAYOUT FOR OTHER PROJECTS
@@ -4564,8 +3461,10 @@ export const ProjectModal = ({ project, onClose }) => {
         <Lightbox
           isOpen={screenshotLightboxOpen}
           images={[currentScreenshotImage]}
+          inspectWidth={project.id === 'slshub' && (currentScreenshotImage.startsWith('/slshub/my-details-') || currentScreenshotImage === familyContactScreen) ? 1512 : inspectWidth}
           currentIndex={0}
           onClose={() => {
+            setInspectWidth(undefined);
             setScreenshotLightboxOpen(false);
             setIsAnyLightboxOpen(false);
           }}

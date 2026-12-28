@@ -43,7 +43,6 @@
 .case-comparison-grid figcaption { color: #c9c3d6; font-size: 12px; line-height: 1.6; margin-bottom: 12px; }
 .case-comparison-grid button { display: block; width: 100%; border-radius: 7px; overflow: hidden; border: 1px solid #ffffff20; background: #151d2b; cursor: zoom-in; }
 .case-comparison-grid img { display: block; width: 100%; height: auto; object-fit: contain; }
-.case-image-inspect { display: flex; justify-content: flex-end; align-items: center; gap: 7px; padding: 10px 12px; font-size: 11px; color: #c9c3d6; }
 .case-comparison-grid button:focus-visible { outline: 2px solid #c6bbff; outline-offset: 4px; }
 .case-comparison-caption { margin-top: 12px; color: #a5aebe; font-size: 11px; line-height: 1.6; }
 .case-structure-image { display: block; width: 100%; overflow: hidden; border-radius: 7px; border: 1px solid #ffffff20; background: #151d2b; cursor: zoom-in; }

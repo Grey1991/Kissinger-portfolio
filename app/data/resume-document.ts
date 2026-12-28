@@ -1,4 +1,4 @@
 export const RESUME_DOCUMENT = {
-  href: '/cv/KissingerHu-Resume.pdf',
-  filename: 'KissingerHu-Resume.pdf',
+  href: '/cv/KissingerHu-CV.pdf',
+  filename: 'KissingerHu-CV.pdf',
 } as const;

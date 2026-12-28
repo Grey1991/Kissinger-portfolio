@@ -1,5 +1,7 @@
 import React from 'react';
-import { Users, Shield, Clock, Layers, PenTool, Utensils, Search, MousePointer, CheckSquare, Monitor, Layout, Activity, Target, Eye, TrendingUp, Zap, UserPlus } from 'lucide-react';
+import { jrScreenImages } from './jrfood';
+import { practice, toolkit } from './studio-practice';
+import { Users, Shield, Clock, Layers, PenTool, Utensils, Search, MousePointer, CheckSquare, Monitor, UserPlus } from 'lucide-react';
 
 
 export const RESUME_DATA = {
@@ -13,16 +15,8 @@ export const RESUME_DATA = {
     website: "https://www.kissingerhu.com"
   },
   summary: "I'm a product and UI/UX designer with five years of experience across enterprise, fintech and client products. Most recently, I set UX/UI direction as the sole designer across Surf Life Saving Australia's national platforms, simplifying complex rules and data through considered interaction design, reusable systems and close engineering collaboration.",
-  skills: [
-    "Complex Workflows & Information Architecture",
-    "User Research & Usability Evaluation",
-    "Interaction Design & Prototyping",
-    "Responsive UI & Accessibility",
-    "Design Systems & Component Libraries",
-    "Data Visualisation",
-    "Stakeholder Alignment & Implementation QA"
-  ],
-  tools: ["Figma", "Jira", "Confluence", "Adobe Photoshop", "Adobe Illustrator", "Claude", "ChatGPT", "Codex", "Gemini"],
+  skills: practice.map(item => item.skill),
+  tools: toolkit.map(tool => tool.name),
   experience: [
     {
       company: "Surf Life Saving Australia (SLSA)",
@@ -42,9 +36,9 @@ export const RESUME_DATA = {
       company: "Life Byte System",
       role: "UI/UX Designer | Full-time",
       period: "01/2023 - 05/2023",
-      description: "Independently owned UX/UI for HubX, a desktop B2B financial trading and portfolio platform for fund managers and clients.",
+      description: "Led UX/UI design for HubX, a desktop platform for brokerage risk teams to manage multiple trading servers.",
       achievements: [
-        "Organised complex forms, data-ingestion workflows, dashboards and charts around the needs of fund managers and clients.",
+        "Designed forms for bulk updates and dashboards for reviewing trading activity across MetaTrader servers.",
         "Established information architecture and reusable table, form and card patterns, using precise numeric formatting and visual hierarchy to keep dense financial data readable.",
         "Defined field rules and interaction behaviour for engineering and QA. Reviewed front-end builds with developers to resolve visual and functional discrepancies."
       ]
@@ -56,7 +50,7 @@ export const RESUME_DATA = {
       description: "Project contract designing CourtCanva, a client court-customisation and commerce platform.",
       achievements: [
         "Owned court configuration, visual previews, quoting and purchase UX/UI, extending the existing direction into responsive flows and upgraded typography, layout and reusable styles.",
-        "Reorganised design tools and clarified preview access using feedback. Improved toolbar contrast and adapted client requirements with BAs and developers; project pre-release at contract end."
+        "Reorganised design tools and clarified preview access using feedback. Improved toolbar contrast and adapted client requirements with BAs and developers."
       ]
     },
     {
@@ -113,91 +107,27 @@ export const RESUME_DATA = {
         contentSections: [
           {
             id: "summary",
-            type: "bento-cards",
-            title: "Summary",
-
-            cards: [
-
-              {
-                icon: "database",
-                iconColor: "#60a5fa",
-                title: "The Platform",
-                description: "SurfGuard is a national core operational platform supporting Surf Life Saving Australia's network of 200,000+ members across 316 clubs, including member records, awards, patrols and organisational operations."
-              },
-              {
-                icon: "box",
-                iconColor: "#4ade80",
-                title: "The Mission",
-                description: "A complete rewrite and modernisation of a legacy PHP system. The objective: bring the platform in-house and transition it to a robust, modern cloud architecture and security model."
-              },
-              {
-                icon: "layout",
-                iconColor: "#d946ef",
-                title: "My Role: UI/UX Designer",
-                description: "Led product design from discovery and workflow definition through UI, prototyping, validation, handoff and implementation QA. Worked with 1–2 BAs, an architect, 7–9 developers, 2 QA specialists and senior stakeholders."
-              }
-            ],
-            badges: [
-              { icon: "activity", label: "Enterprise Workflow Modernisation" },
-              { icon: "shield", label: "Rule-Rich UX & Permissions" },
-              { icon: "layers", label: "Shared Design System Delivery" },
-              { icon: "git-branch", label: "Cross-Functional Collaboration" }
+            type: "surfguard-overview",
+            title: "Redesigning SurfGuard.",
+            context: "Surf Life Saving Australia was rebuilding its legacy PHP system in-house for the cloud, with a new security model.",
+            contribution: "I brought pending requests onto the dashboard and added Quick View so club administrators could check a member’s details without leaving search results.",
+            role: "SurfGuard modules",
+            tasks: [
+              { icon: "members", label: "Members", detail: "Find and edit records, manage family groups, review applications and process transfers." },
+              { icon: "education", label: "Education", detail: "Check candidate qualifications, submit assessments and allocate awards." },
+              { icon: "patrols", label: "Patrols", detail: "Roster patrol teams, authorise requests, manage substitutes and log hours." },
+              { icon: "reports", label: "Reports", detail: "Check award and membership history, compare patrol hours and run custom reports." },
+              { icon: "club", label: "Org Management", detail: "Update club details, officers, committees, fees and equipment." },
+              { icon: "nippers", label: "Nippers", detail: "Coordinate age managers and sessions, allocate awards and issue certificates." },
+              { icon: "admin", label: "System Admin", detail: "Manage user accounts, groups, special access and email templates." },
+              { icon: "maintenance", label: "Maintenance", detail: "Maintain award and assessor settings, SMS notifications and equipment options." },
+              { icon: "absamp", label: "ABSAMP", detail: "Access beach information through the Australian Beach Safety and Management Program." }
             ]
           },
           {
             id: "what-i-owned",
-            type: "spotlight-grid",
-            title: "What I Owned",
-            cards: [
-              {
-                number: "01",
-                icon: "edit3",
-                title: "End-to-end UI/UX Design",
-                description: "Owned discovery, workflow definition, UI, prototyping, validation, handoff and implementation QA across core modules."
-              },
-              {
-                number: "02",
-                icon: "grid",
-                title: "Shared SG UI Design System",
-                description: "Built and maintained components library and design guidelines."
-              },
-              {
-                number: "03",
-                icon: "code",
-                title: "Developer Handoff",
-                description: "Dev Mode-ready specs with detailed interaction notes."
-              },
-              {
-                number: "04",
-                icon: "play",
-                title: "Clickable Prototypes",
-                description: "Full-flow prototypes for validation with dev teams and stakeholders."
-              },
-              {
-                number: "05",
-                icon: "smartphone",
-                title: "Multi-device Designs",
-                description: "Mobile and tablet designs covering responsive behaviours and interaction density."
-              },
-              {
-                number: "06",
-                icon: "users",
-                title: "Cross-team Collaboration",
-                description: "Aligned 1–2 BAs, an architect, 7–9 developers, 2 QA specialists and senior stakeholders around complex rules and delivery constraints."
-              },
-              {
-                number: "07",
-                icon: "check-circle",
-                title: "UI QA & Testing",
-                description: "Ongoing UI QA per ticket across browsers/devices with tracked feedback loops."
-              },
-              {
-                number: "08",
-                icon: "star",
-                title: "Brand Assets",
-                description: "Supporting brand asset: SurfGuard favicon."
-              }
-            ]
+            type: "surfguard-ownership",
+            title: "What I Owned"
           },
           {
             id: "design-system",
@@ -319,9 +249,7 @@ export const RESUME_DATA = {
           { id: "responsive-dark", label: "Responsive & Dark Mode" },
           { id: "guides-enablement", label: "Guides & Enablement" },
           { id: "quality-readiness", label: "Quality & Release Readiness" },
-          { id: "selected-screens", label: "Selected Screens" },
-          { id: "interactive-prototype", label: "Interactive Prototype" },
-          { id: "wrap-up", label: "Wrap-up" }
+          { id: "selected-screens", label: "Selected Screens" }
         ],
 
         contentSections: [
@@ -335,6 +263,7 @@ export const RESUME_DATA = {
             id: "module-coverage",
             type: "text-block",
             title: "Module Coverage",
+            disclosureHint: "4 areas · 13 feature groups",
             content: "SLS Hub spans a wide set of member and admin capabilities, organised into a clear navigation model (Dashboard, Applications, Account, More modules, and Admin). This coverage map reflects the scope I designed and standardised across the platform.\n\nCoverage includes:\n• Dashboard & Applications (portal entry, task widgets, quick actions)\n• Account Management (profile, verification, password recovery)\n• Memberships (renewals, transfers, family groups, payments)\n• Awards & Training (proficiency tracking, submissions, approvals)\n• Patrols & Operations (scheduling, hours, substitutions, calendar exports)\n• Submissions & Forms (apply, multi-step workflows, admin processing)\n• Resources & Documents (library, sharing, access controls)\n• Admin Tools (user management, permissions, reports, bulk actions)\n• Nipper Tracker (sessions, attendance, RFID/NFC, awards)"
           },
           {
@@ -372,33 +301,6 @@ export const RESUME_DATA = {
             type: "text-block",
             title: "Selected Screens",
             content: "Below are grouped examples showing how rules, transactions, and operational workflows were handled in the UI."
-          },
-          {
-            id: "interactive-prototype",
-            type: "text-block",
-            title: "Interactive Prototype",
-            content: "Explore the clickable prototype to experience the full user flows and interactions.",
-            figmaPrototype: {
-              url: "https://embed.figma.com/proto/B0IlwtwutamxC08o2Zph3B/SLS-HUB-Clickable-Prototype--Copy-?page-id=0%3A1&node-id=1652-284737&p=f&viewport=1700%2C1346%2C0.02&t=7tsiTSA7G5HURs50-1&scaling=scale-down&content-scaling=fixed&starting-point-node-id=1652%3A284737&show-proto-sidebar=1&embed-host=share",
-              title: "Interactive Prototype",
-              description: "Explore the clickable prototype to experience the full user flows and interactions."
-            }
-          },
-          {
-            id: "wrap-up",
-            type: "wrapup-section",
-            title: "",
-            heroText: "",
-            outcomes: [],
-            statusBar: {
-              label: "Project Status",
-              value: "Live Product",
-              badges: [
-                { text: "✓ Live", type: "done" },
-                { text: "🌐 National Portal", type: "done" }
-              ]
-            },
-            content: ""
           }
         ]
       }
@@ -408,7 +310,7 @@ export const RESUME_DATA = {
       title: "Member Join (SLSA)",
       subtitle: "Member Join Process Rewrite",
       category: "Web App",
-      summary: "Redesigned the end-to-end join, rejoin and renewal journey across the public website, SLS Hub and SurfGuard—turning fragmented guidance, eligibility logic, payments and administration into one clearer cross-platform flow.",
+      summary: "I redesigned how members join, renew or rejoin, from checking eligibility and fees on the public website to completing payment in SLS Hub.",
       shortSummary: "Redesigned joining and renewal across the public website, SLS Hub and SurfGuard, clarifying eligibility, payments and the steps users needed to take.",
       tags: ["Form UX", "System Integration", "Compliance", "Working Project"],
       gradient: "from-slate-700 to-slate-800",
@@ -463,7 +365,7 @@ export const RESUME_DATA = {
             id: "overview",
             type: "text-block",
             title: "Project Overview",
-            content: "Unifying join, renewal and re-joining journeys that previously depended on fragmented state portals. The proposed experience connects national guidance on the SLSA Website with member transactions in SLS Hub and reporting and reconciliation in SurfGuard.\n\nThe work spans three distinct systems with different users, rules and operational responsibilities: SLSA Website (public), SLS Hub (member portal), and SurfGuard (admin/CRM)."
+            content: "Members previously had to navigate separate state portals. I designed a shared starting point on the SLSA website that carries their club choice into SLS Hub.\n\nMembers finish at the payment confirmation page. Club administrators then use SurfGuard to review applications and reconcile payments."
           },
           {
             id: "problem-goal",
@@ -558,31 +460,30 @@ export const RESUME_DATA = {
           },
           {
             id: "website-flow",
-            type: "image-masonry",
-            title: "SLSA Website — Guided Logic Flow",
-            content: "Users are guided through key decision points before being redirected to the Hub:",
+            type: "join-screens",
+            title: "SLSA Website · Choosing a club",
             images: [
-              { src: "/member join slsa/Website Landing Page v2.png", caption: "Website Landing Page" },
-              { src: "/member%20join%20slsa/Logic%20Flow%20Step%201.%20Choose%20the%20type%20of%20membership.png", caption: "Step 1: Membership Type" },
-              { src: "/member%20join%20slsa/Logic%20Flow%20Step%202.%20Choose%20Type%20of%20Action.png", caption: "Step 2: Action" },
-              { src: "/member%20join%20slsa/Logic%20Flow%20Step%203.%20Select%20a%20club.png", caption: "Step 3: Select Club" },
-              { src: "/member%20join%20slsa/Logic%20Flow%20Step%204.%20Review%20fees%20and%20costs%20and%20redirect%20to%20SLS%20Hub.png", caption: "Step 4: Review Fees and Redirect to Hub" }
+              { src: "/member join slsa/Website Landing Page v2.png", caption: "Landing page" },
+              { src: "/member%20join%20slsa/Logic%20Flow%20Step%201.%20Choose%20the%20type%20of%20membership.png", caption: "Membership type" },
+              { src: "/member%20join%20slsa/Logic%20Flow%20Step%202.%20Choose%20Type%20of%20Action.png", caption: "Join, renew or transfer" },
+              { src: "/member%20join%20slsa/Logic%20Flow%20Step%203.%20Select%20a%20club.png", caption: "Club search" },
+              { src: "/member%20join%20slsa/Logic%20Flow%20Step%204.%20Review%20fees%20and%20costs%20and%20redirect%20to%20SLS%20Hub.png", caption: "Fee estimate" }
             ]
           },
           {
             id: "hub-journey",
-            type: "image-masonry",
-            title: "SLS Hub — Join/Renew Form Journey",
-            content: "Once redirected to the Hub, users complete the transactional process:",
+            type: "join-screens",
+            title: "SLS Hub · Joining as a family",
             images: [
-              { src: "/member%20join%20slsa/Redirected%20to%20SLS%20Hub%20-%20start%20by%20creating%20an%20account%20(check%20for%20existing%20account%20done).png", caption: "Redirected to SLS Hub — Start by creating an account (check for existing account done)" },
-              { src: "/member%20join%20slsa/Complete%20the%20Hub%20account%20creation%20(welcome%20email%20sent).png", caption: "Complete the Hub account creation (welcome email sent)" },
-              { src: "/member%20join%20slsa/Overview%20of%20what%20will%20be%20required%20to%20complete%20the%20process.png", caption: "Overview of what will be required to complete the process" },
-              { src: "/member join slsa/Family Group Name and Member Details.png", caption: "Family Group Name and Member Details" },
-              { src: "/member join slsa/Membership and Guardian (where req.) Declarations.png", caption: "Membership and Guardian (where req.) Declarations" },
-              { src: "/member join slsa/Payment Summary.png", caption: "Payment Summary" },
-              { src: "/member join slsa/Complete Payment.png", caption: "Complete Payment" },
-              { src: "/member join slsa/Confirmation.png", caption: "Confirmation" }
+              { src: "/member%20join%20slsa/Redirected%20to%20SLS%20Hub%20-%20start%20by%20creating%20an%20account%20(check%20for%20existing%20account%20done).png", caption: "Email check" },
+              { src: "/member%20join%20slsa/Complete%20the%20Hub%20account%20creation%20(welcome%20email%20sent).png", caption: "Create account" },
+              { src: "/member%20join%20slsa/Overview%20of%20what%20will%20be%20required%20to%20complete%20the%20process.png", caption: "What to prepare" },
+              { src: "/member join slsa/Family Group Name and Member Details.png", caption: "Family details" },
+              { src: "/member join slsa/Membership and Guardian (where req.) Declarations.png", caption: "Declarations" },
+              { src: "/member join slsa/Payment Summary.png", caption: "Payment summary" },
+              { src: "/member join slsa/Complete Payment.png", caption: "Payment" },
+              { src: "/member join slsa/Added promo code and:or sports vouchers.png", caption: "Voucher applied" },
+              { src: "/member join slsa/Confirmation.png", caption: "Receipt & next steps" }
             ]
           },
           {
@@ -594,7 +495,7 @@ export const RESUME_DATA = {
               {
                 icon: "link",
                 title: "System-Level UX",
-                desc: "Holistic design thinking across Website → Hub → SurfGuard, ensuring data integrity at every handover.",
+                desc: "I mapped which club and payment details need to reach SurfGuard after a member submits an application.",
                 color: "blue"
               },
               {
@@ -634,7 +535,7 @@ export const RESUME_DATA = {
       title: "SurfCom ICEMS — Incident Logging & Manager Refresh",
       subtitle: "Emergency / Incident Mgmt",
       category: "Regulated",
-      summary: "Redesigned time-critical incident logging and coordination workflows so operators can capture structured information, understand the latest confirmed state and hand over active incidents with less ambiguity.",
+      summary: "SurfCom operators log incidents and coordinate with responders by radio and through ICEMS. I redesigned the desktop workspace so operators and supervisors could check a location, follow agency replies and hand over an open incident.",
       tags: ["Emergency Ops", "Incident Logging", "Messaging", "Maps & Location", "Prototype", "QA"],
       gradient: "from-red-600 to-rose-600",
       icon: <Clock />,
@@ -648,19 +549,19 @@ export const RESUME_DATA = {
         type: "Mission Critical",
         
         toc: [
-          { id: "demo-video", label: "Demo Walkthrough" },
           { id: "overview", label: "Overview" },
           { id: "incident-scenario", label: "Incident Response Scenario" },
           { id: "journey", label: "End-to-End Service Journey" },
           { id: "goals", label: "Goals" },
           { id: "design-highlights", label: "Design Highlights" },
           { id: "safety-rails", label: "Risk Scenarios & Solutions" },
-          { id: "wrapup", label: "Wrap-up" }
+          { id: "wrapup", label: "Final Product" },
+          { id: "demo-video", label: "Prototype walkthrough" }
         ],
 
         overview: "SurfCom ICEMS is an incident management system supporting operators, supervisors, and responders during live emergency operations. The system handles incident logging, real-time messaging, location tracking, and coordination workflows where speed and clarity directly impact safety outcomes.\n\nSurfCom is part of Surf Life Saving's operational communications ecosystem and is described as a radio communications centre supporting coordination and operational data collection. It also provides communication and coordination support across lifesaving services and can liaise with external emergency services as required—making clear status visibility and message traceability critical in practice.",
-        myRole: "Interaction design, prototyping, design specifications, and continuous UX optimisation.",
-        constraints: "High-contrast requirements for operational environments, information density, zero-latency interaction expectations, and strict data capture consistency for compliance.",
+        myRole: "I mapped the operator’s workflow, prototyped the incident form and message log, then refined the interactions and specs after usability testing.",
+        constraints: "Operators need to act on updates immediately while keeping an accurate record. I designed for a dense, high-contrast desktop screen and keyboard entry.",
         approach: "Focused on reducing friction in time-critical workflows through keyboard-first patterns, clear status hierarchy, and consolidated message-centre design that keeps incident context and communications unified.",
         keyDecisions: [
           "Adopted keyboard-first navigation and high-contrast UI for operational speed and accessibility.",
@@ -671,7 +572,8 @@ export const RESUME_DATA = {
         contentSections: [
           {
             id: "demo-video",
-            type: "video",
+            type: "surfcom-product",
+            title: "Prototype walkthrough",
             src: "/surfcom%20icems/ICEMS%20draft%20demo%201.mp4",
             alt: "SurfCom ICEMS Demo Walkthrough",
             caption: "System walkthrough showing incident logging, message centre, and coordination workflows"
@@ -679,8 +581,8 @@ export const RESUME_DATA = {
           {
             id: "overview",
             type: "text-block",
-            title: "Overview",
-            content: "SurfCom ICEMS is an incident management system supporting operators, supervisors, and responders during live emergency operations. The system handles incident logging, real-time messaging, location tracking, and coordination workflows where speed and clarity directly impact safety outcomes.\n\nSurfCom is part of Surf Life Saving's operational communications ecosystem and is described as a radio communications centre supporting coordination and operational data collection. It also provides communication and coordination support across lifesaving services and can liaise with external emergency services as required—making clear status visibility and message traceability critical in practice."
+            title: "User story · Shift handover",
+            content: "As the operator taking over the Bondi Beach incident, I need to see what Ambulance has confirmed and when, so I can tell the team whether a unit is on its way."
           },
           {
             id: "incident-scenario",
@@ -691,7 +593,7 @@ export const RESUME_DATA = {
             type: "image",
             src: "/surfcom%20icems/Service%20journey.png",
             alt: "End-to-End Service Journey",
-            caption: "Incident lifecycle: log → manage/orchestrate → close/report. Journey mapping informed prioritisation and interaction patterns."
+            caption: "From logging to closure, the same incident can pass from an operator to a supervisor. I used this map to decide what each person needs to see at handover."
           },
           {
             id: "goals",
@@ -703,387 +605,43 @@ export const RESUME_DATA = {
           },
           {
             id: "safety-rails",
-            type: "safety-rails",
-            safetyRails: [
-              {
-                risk: "Acknowledgement is delayed or missing, leading to false assumptions.",
-                guardrail: "Persist \"awaiting acknowledgement\" state and keep the last confirmed update visibly pinned.",
-                image: "/surfcom%20icems/last%20confirmed%20update.png",
-                caption: "Pinned 'last confirmed update' and recency cues make acknowledgement uncertainty explicit.",
-                chips: ["Clarity", "Status tracking"]
-              },
-              {
-                risk: "Updates arrive out of order, causing confusion about what's current.",
-                guardrail: "Chronological log with latest-state emphasis to prevent stale decisions.",
-                image: "/surfcom%20icems/Key%20events%20+%20latest%20status.png",
-                caption: "Key events + latest status reduce reliance on reading the full message history.",
-                chips: ["Clarity", "Handover"]
-              },
-              {
-                risk: "Non-standard callers or channels create inconsistent data capture.",
-                guardrail: "Provide fast structured entry paths and prevent \"free text everywhere\" drift.",
-                image: "/surfcom%20icems/Caller%20modes.png",
-                caption: "Caller modes (Radio/Public/Agency) guide structured capture while keeping entry fast.",
-                chips: ["Data consistency", "Speed"]
-              },
-              {
-                risk: "High-stress actions lead to accidental clicks (ack/close).",
-                guardrail: "Single primary action + clear confirmation hierarchy for critical moments.",
-                image: "/surfcom%20icems/Close%20Incident%20Confirm.png",
-                caption: "Destructive action separated and confirmed to reduce accidental closure.",
-                chips: ["Error prevention", "Safety"]
-              },
-              {
-                risk: "Context switching between incident details and comms causes missed information.",
-                guardrail: "Keep coordination history attached to the incident context, with clear recency cues.",
-                image: "/surfcom%20icems/Split%20view.png",
-                caption: "Split view keeps incident context and communication trail visible together.",
-                chips: ["Context preservation", "Coordination"]
-              },
-              {
-                risk: "Handovers happen mid-incident; missing context slows continuity.",
-                guardrail: "Preserve an audit-like trail of key actions and messages for rapid re-orientation.",
-                image: "/surfcom%20icems/Incident%20recap.png",
-                caption: "Incident recap + key events support rapid re-orientation during handover.",
-                chips: ["Handover", "Continuity"]
-              }
-            ]
+            type: "safety-rails"
           },
           {
             id: "wrapup",
             type: "wrapup-section",
-            title: "Wrap-up",
-            content: "This refresh focuses on making operational coordination faster to scan, safer to act on, and easier to hand over—especially when updates are incomplete or time-critical. The UI patterns prioritise explicit status, traceable communication, and structured capture to reduce ambiguity under pressure.\n\nPrototype status: The designs shown include post-testing iterations and are not yet implemented.\n\nWant a walkthrough? I'm happy to share a short demo of the interaction flow and design rationale in a confidential conversation."
+            title: "Final Product",
+            content: "I designed the ICEMS queue, agency chat and split workspace for the operators handling each call."
           }
         ]
       }
     },
     {
       id: "hubx",
-      title: "HubX — Trading Management Platform",
-      subtitle: "B2B Trading & Portfolio Platform · Enterprise Fintech",
+      title: "HubX — Brokerage Risk Management",
+      subtitle: "Trading Server Administration · Enterprise Fintech",
       category: "Desktop",
-      summary: "Independently designed HubX, a desktop B2B financial trading and portfolio platform for fund managers and clients, structuring complex forms, data-ingestion workflows, dashboards and high-density data views.",
-      tags: ["Trading Platform", "Fintech", "Data-heavy UI"],
+      summary: "At Life Byte System, I designed HubX so brokerage risk teams could set a trading rule once and choose exactly which servers it affected.",
+      tags: ["Risk Management", "Fintech", "Data-heavy UI"],
       gradient: "from-slate-700 to-indigo-900",
       image: "/hubx/Hero.png",
       icon: <Layers />,
       isCaseStudy: true,
       details: {
-        role: "UI/UX Designer",
-        year: "2023",
-        platform: "Desktop",
+        role: "UI/UX designer · Full-time",
+        year: "Jan–May 2023",
+        platform: "Desktop web",
         tools: "Figma, Ant Design",
-        type: "Trading Platform",
-        
-        toc: [
-          { id: "overview", label: "Overview" },
-          { id: "context", label: "Context & Constraints" },
-          { id: "role", label: "My Role" },
-          { id: "decisions", label: "Key Design Decisions" },
-          { id: "before-after", label: "Before → After" },
-          { id: "requirements", label: "Requirements & Specifications" },
-          { id: "outcome", label: "Outcome" },
-          { id: "reflection", label: "Reflection" }
-        ],
-
-        overview: "HubX is a portfolio management system for fund managers and clients, consolidating features from multiple forex trading platforms (MetaTrader 4/5) into a unified web-based platform. It supports managed funds, asset management, and forex copy trading, enabling centralized risk allocation and portfolio management.",
-        myRole: "Led end-to-end UX research, interface design, requirements documentation, and quality assurance across the product lifecycle.",
-        constraints: "Enterprise-grade data density, accuracy requirements, complex multi-user workflows, and integration with legacy trading systems.",
-        approach: "",
-        keyDecisions: [],
-        outcome: "Defined a unified information architecture, reusable Ant Design patterns and implementation-ready requirements for complex trading and portfolio workflows.",
-        
+        type: "Brokerage risk management",
+        overview: "HubX lets brokerage risk teams make bulk changes across trading servers in a single back office for MetaTrader 4 and 5.",
+        myRole: "Independent UX and UI design, requirements documentation and implementation QA.",
+        constraints: "Make the affected servers clear while preserving precise values and familiar MT4 and MT5 terminology.",
         contentSections: [
-          {
-            id: "overview",
-            type: "hud-ribbon",
-            title: "Project Overview",
-            stats: [
-              {
-                label: "Purpose",
-                value: "Unified Platform",
-                icon: "archive"
-              },
-              {
-                label: "Target Users",
-                value: "Fund Managers",
-                icon: "users"
-              },
-              {
-                label: "Core Goals",
-                value: "Risk & Portfolio",
-                icon: "trending-up"
-              },
-              {
-                label: "Tools",
-                value: "Figma + Ant Design",
-                icon: "layout"
-              }
-            ]
-          },
-          {
-            id: "ecosystem",
-            type: "ecosystem-diagram"
-          },
-          {
-            id: "context",
-            type: "feature-list",
-            title: "Context & Constraints",
-            intro: "Operating within the realities of enterprise fintech:",
-            features: [
-              {
-                title: "Data-Dense Interface Requirements",
-                desc: "Users need to monitor hundreds of positions, transactions, and risk metrics simultaneously without losing clarity.",
-                icon: <Layout size={20} />
-              },
-              {
-                title: "Complex Multi-Step Workflows",
-                desc: "Trading operations span multiple screens and states, so users need to understand their position in a task and what will happen next.",
-                icon: <Activity size={20} />
-              },
-              {
-                title: "Accuracy & Precision",
-                desc: "Financial data requires consistent formatting, precise alignment and explicit labels so values and actions are not misread.",
-                icon: <Target size={20} />
-              },
-              {
-                title: "Cross-Platform Consistency",
-                desc: "Migrating users from legacy systems (MT4/MT5) requires familiar patterns while introducing modern improvements.",
-                icon: <Layers size={20} />
-              }
-            ]
-          },
-          {
-            id: "role",
-            type: "flip-cards",
-            title: "My Role & Responsibilities",
-            flipCards: [
-              {
-                problemIcon: "search",
-                problemTitle: "Research & Analysis",
-                problemDesc: "Understanding the existing landscape",
-                goalIcon: "target",
-                goalTitle: "Discovery Process",
-                goals: [
-                  "Examined previous platform versions to identify feature gaps",
-                  "Analyzed user experience issues in legacy MetaTrader interfaces",
-                  "Documented improvement opportunities across core workflows"
-                ]
-              },
-              {
-                problemIcon: "edit",
-                problemTitle: "UX/UI Design",
-                problemDesc: "Translating requirements into interfaces",
-                goalIcon: "layout",
-                goalTitle: "Design Execution",
-                goals: [
-                  "Created high-fidelity mockups using Ant Design components",
-                  "Developed clickable prototypes for stakeholder validation",
-                  "Maintained visual consistency across 40+ screens"
-                ]
-              },
-              {
-                problemIcon: "users",
-                problemTitle: "Collaboration",
-                problemDesc: "Aligning cross-functional teams",
-                goalIcon: "check",
-                goalTitle: "Stakeholder Alignment",
-                goals: [
-                  "Partnered with PM to define objectives and functional requirements",
-                  "Collaborated with developers on implementation specifications",
-                  "Facilitated design reviews to maintain project momentum"
-                ]
-              },
-              {
-                problemIcon: "file-text",
-                problemTitle: "Documentation & QA",
-                problemDesc: "Ensuring implementation accuracy",
-                goalIcon: "shield",
-                goalTitle: "Quality Assurance",
-                goals: [
-                  "Authored requirements documents combining product decisions, field rules and prototype behaviour",
-                  "Tested front-end builds, documenting discrepancies for resolution",
-                  "Iterated designs based on feedback, constraints, and testing results"
-                ]
-              },
-              {
-                problemIcon: "activity",
-                problemTitle: "Usability Testing",
-                problemDesc: "Validating design decisions",
-                goalIcon: "trending-up",
-                goalTitle: "User Validation",
-                goals: [
-                  "Identified behavioral patterns revealing confusion or inefficiency",
-                  "Applied testing insights to refine interactions and resolve pain points",
-                  "Conducted iterative testing cycles to validate improvements"
-                ]
-              }
-            ]
-          },
-          {
-            id: "decisions",
-            type: "console-nav",
-            title: "Key Design Decisions",
-            intro: "Strategic choices that shaped the platform:",
-            consoleNav: {
-              items: [
-                {
-                  navTitle: "Ant Design as Foundation",
-                  tag: "LIBRARY",
-                  displayTitle: "Enterprise-Grade Consistency",
-                  description: "Used Ant Design as a shared implementation foundation, then defined product-specific patterns for dense data, forms and multi-step workflows."
-                },
-                {
-                  navTitle: "Component-Driven Arch",
-                  tag: "MODULARITY",
-                  displayTitle: "Rapid Page Assembly",
-                  description: "Defined reusable data-grid, form and card patterns so recurring screens could be assembled consistently without redesigning common behaviour."
-                },
-                {
-                  navTitle: "Documentation Standards",
-                  tag: "HANDOFF",
-                  displayTitle: "Reducing Ambiguity",
-                  description: "Documented field rules, component references and interaction behaviour so engineering and QA could work from the same criteria."
-                },
-                {
-                  navTitle: "Iterative QA Integration",
-                  tag: "QUALITY",
-                  displayTitle: "Design Fidelity Assurance",
-                  description: "Reviewed front-end builds throughout delivery, documenting visual and interaction discrepancies before they accumulated."
-                },
-                {
-                  navTitle: "Workflow Simplification",
-                  tag: "UX OPTIMIZATION",
-                  displayTitle: "Clearer task progression",
-                  description: "Analysed user journeys to identify and eliminate friction points, streamlining multi-step processes without sacrificing functionality."
-                }
-              ]
-            }
-          },
-          {
-            id: "before-after",
-            type: "before-after-slider",
-            title: "Platform Evolution",
-            content: "Migrating from legacy interfaces to a unified modern platform required balancing familiarity with innovation.",
-            beforeAfterSlider: {
-              badge: "TRANSFORMATION",
-              beforeImages: ["/hubx/MetaTrader%204%20before.png", "/hubx/MetaTrader%205%20before.png"],
-              afterImages: ["/hubx/MetaTrader%204%20After.png", "/hubx/MetaTrader%205%20after.png"],
-              beforeLabel: "Before: Tool-Centric",
-              afterLabel: "After: Task-Focused",
-              comparisons: [
-                {
-                  label: "MetaTrader 4",
-                  beforeImage: "/hubx/MetaTrader%204%20before.png",
-                  afterImage: "/hubx/MetaTrader%204%20After.png"
-                },
-                {
-                  label: "MetaTrader 5",
-                  beforeImage: "/hubx/MetaTrader%205%20before.png",
-                  afterImage: "/hubx/MetaTrader%205%20after.png"
-                }
-              ],
-              improvements: [
-                {
-                  title: "Unified Information Architecture",
-                  description: "Consolidated scattered features from multiple platforms into a coherent navigation structure, reducing cognitive load.",
-                  icon: <Layout size={18} />
-                },
-                {
-                  title: "Consistent Visual Language",
-                  description: "Replaced fragmented UI patterns with standardised Ant Design components, improving scanability and reducing the learning curve.",
-                  icon: <Eye size={18} />
-                },
-                {
-                  title: "Enhanced Data Clarity",
-                  description: "Redesigned tables, charts, and dashboards with improved typography, spacing, and colour coding for faster comprehension.",
-                  icon: <TrendingUp size={18} />
-                },
-                {
-                  title: "Streamlined Workflows",
-                  description: "Simplified multi-step operations by removing unnecessary screens and optimising task sequences based on user testing.",
-                  icon: <Zap size={18} />
-                }
-              ]
-            }
-          },
-          {
-            id: "requirements",
-            type: "hotspot-doc",
-            title: "Requirements & Specifications",
-            content: "Hover over the interactive markers to see how documentation bridges design and engineering.",
-            hotspotDoc: {
-              imageSrc: "/hubx/BA%20Document.png",
-              hotspots: [
-                {
-                  position: { top: "35%", left: "55%" },
-                  title: "Reduced Ambiguity",
-                  description: "Explicitly linking Ant Design components (e.g., Input, Select) ensures developers use the exact library assets, eliminating UI inconsistencies."
-                },
-                {
-                  position: { top: "60%", left: "70%" },
-                  title: "QA Foundation",
-                  description: "Defining field-level logic (e.g., \"Digits set to 2 for fiat currency\") provides QA with testable criteria for automated validation.",
-                  tooltipAlign: "right"
-                },
-                {
-                  position: { top: "80%", left: "90%" },
-                  title: "Stakeholder Alignment",
-                  description: "Documenting data structures (JSON values) acts as a contract between Backend and Frontend, preventing API mismatches.",
-                  tooltipAlign: "right"
-                }
-              ]
-            }
-          },
           {
             id: "outcome",
             type: "text-block",
-            title: "Outcome",
-            content: "HubX's design combines a unified information architecture, reusable Ant Design patterns and implementation-ready requirements. The interface makes dense trading information easier to scan and complex workflows clearer; commercial and adoption metrics are not included in this case study."
+            content: "HubX launched with a shared workspace for brokerage risk teams. Operators could trace orders to a server, set holiday hours once across selected servers and review changes to live schedules before applying them."
           },
-          {
-            id: "design-outcome-video",
-            type: "video",
-            src: "/hubx/hubx demo video.mp4",
-            alt: "HubX Final Design Outcome",
-            caption: "Final platform design demonstrating unified interface and consistent component usage"
-          },
-          {
-            id: "reflection",
-            type: "reflection-dual",
-            title: "Reflection",
-            reflectionData: {
-              successes: [
-                {
-                  title: "Documentation-First Approach",
-                  description: "Detailed requirements gave product, engineering and QA a shared reference for field logic and interaction behaviour."
-                },
-                {
-                  title: "Component Library Foundation",
-                  description: "Building on Ant Design provided immediate consistency and enabled focus on complex workflow problems rather than basic UI patterns."
-                },
-                {
-                  title: "Continuous QA Integration",
-                  description: "Embedded testing throughout development caught discrepancies early, maintaining design fidelity and reducing last-minute fixes."
-                }
-              ],
-              improvements: [
-                {
-                  title: "Earlier User Testing",
-                  description: "Conducting usability sessions during wireframe phase would have surfaced workflow issues before high-fidelity design investment."
-                },
-                {
-                  title: "Design System Governance",
-                  description: "Formalized contribution guidelines and version control for component library would improve scalability as the team grows."
-                },
-                {
-                  title: "Accessibility Audit Process",
-                  description: "Integrating WCAG compliance checks earlier in design would prevent retrofitting accessibility features post-development."
-                }
-              ]
-            }
-          }
         ]
       }
     },
@@ -1092,7 +650,7 @@ export const RESUME_DATA = {
       title: "CourtCanva",
       subtitle: "Client Project · Design & Developer Handoff",
       category: "Desktop",
-      summary: "Owned responsive UX/UI for a client sports-court platform, including court configuration, quoting, purchasing and the wider visual style. The project was still progressing toward release when my contract ended.",
+      summary: "I carried the existing visual style through the first ordering flow. After usability testing, I redesigned the editor for Version 2 and documented the controls with the business analyst and developers.",
       tags: ["Redesign", "Design System", "Stakeholder Collaboration"],
       gradient: "from-pink-600 to-purple-600",
       image: "/courtcanva/hero2.0-clean.png",
@@ -1101,81 +659,16 @@ export const RESUME_DATA = {
       details: {
         role: "UI/UX Designer",
         year: "2022",
-        platform: "Desktop",
+        platform: "Desktop, iPad & iPhone",
         tools: "Figma",
         type: "E-commerce Platform",
-        
-        toc: [
-          { id: "overview", label: "Overview" },
-          { id: "responsibilities", label: "My Responsibilities" },
-          { id: "requirements", label: "User Requirements" },
-          { id: "product-structure", label: "Product Structure" },
-          { id: "prototypes", label: "Prototype Outcomes" },
-          { id: "testing", label: "Testing & Iterative Improvements" },
-          { id: "courtcanva2-intro", label: "CourtCanva 2.0 — Redesigned Experience" },
-          { id: "reflection", label: "Reflection" }
-        ],
-
-        overview: "CourtCanva is a client platform for creating custom court designs, visualising options and receiving supplier quotes. I owned the design work while the product was in development; it had not been delivered when my contract ended.",
+        overview: "CourtCanva is a client platform for creating custom court designs, visualising options and receiving supplier quotes. I redesigned the editor and prepared the design handoff.",
         myRole: "Led responsive product design across core journeys, developed style guidelines with BAs and developers, integrated stakeholder feedback and prepared implementation-ready designs across desktop, iPad and iPhone.",
         constraints: "Maintaining understandable court-building and ordering workflows across desktop, iPad and iPhone while preserving consistency and accessible interaction states.",
-        approach: "",
-        keyDecisions: [],
-        outcome: "",
-        
         contentSections: [
           {
-            id: "overview",
-            type: "context-panel",
-            title: "Background & Target Users",
-          },
-          {
-            id: "responsibilities",
-            type: "feature-list",
-            title: "My Responsibilities",
-            intro: "Four core pillars guided my work on CourtCanva:",
-            features: [
-              {
-                title: "Style Guidelines Development",
-                desc: "Worked with the BA and developers to document colour, typography, icon and reusable interface decisions.",
-                icon: <PenTool size={20} />
-              },
-              {
-                title: "Responsive Layout Design",
-                desc: "Designed core pages and landing experiences across desktop and iPad, adapting controls and content hierarchy for each viewport.",
-                icon: <Layers size={20} />
-              },
-              {
-                title: "Stakeholder Feedback Integration",
-                desc: "Participated in fortnightly showcases to collect and incorporate feedback from stakeholders.",
-                icon: <Users size={20} />
-              },
-              {
-                title: "Continuous Design Refinement",
-                desc: "Refined workflows and interface details with the project team as requirements, feedback and implementation constraints changed.",
-                icon: <CheckSquare size={20} />
-              }
-            ]
-          },
-          {
-            id: "requirements",
-            type: "requirements-list",
-            title: "User Requirements",
-          },
-          {
-            id: "product-structure",
-            type: "structure-cards",
-            title: "Product Structure",
-          },
-          {
-            id: "prototypes",
-            type: "text-block",
-            title: "Prototype Outcomes",
-            content: "Version 1.0 high-fidelity prototypes completed by continuing the design style established by the previous designer who had left the company. The prototypes showcase the complete user journey from landing to order placement, maintaining visual consistency with the original design direction."
-          },
-          {
-            id: "prototypes-gallery",
-            type: "gallery",
+            id: "originals",
+            type: "courtcanva-study",
             images: [
               "/courtcanva/landing webpage.png",
               "/courtcanva/ProTennis Court.png",
@@ -1196,141 +689,6 @@ export const RESUME_DATA = {
               "/courtcanva/Edit Profile Image Popup.png"
             ],
             caption: "Complete interface designs across all user flows"
-          },
-          {
-            id: "testing",
-            type: "text-block",
-            title: "Testing & Iterative Improvements",
-            content: "Through user testing, we identified three critical areas for refinement:"
-          },
-          {
-            id: "testing-improvements",
-            type: "flip-cards",
-            flipCards: [
-              {
-                problemIcon: "alert-circle",
-                problemTitle: "Fragmented Course Design Tools",
-                problemDesc: "Users found it difficult to locate tools in the design interface, causing frustration during creation.",
-                goalIcon: "layout",
-                goalTitle: "Reorganised Tool Palette",
-                goals: [
-                  "Grouped related tools logically",
-                  "Added clear labels to all tools",
-                  "Improved visual hierarchy"
-                ]
-              },
-              {
-                problemIcon: "help-circle",
-                problemTitle: "3D Preview Button Enhancement",
-                problemDesc: "Confusion about 3D preview quality and access point. Users weren't confident the preview represented final output.",
-                goalIcon: "eye",
-                goalTitle: "Improved Clarity & Affordance",
-                goals: [
-                  "Enhanced button visibility and labeling",
-                  "Added preview quality indicator",
-                  "Improved interaction feedback"
-                ]
-              },
-              {
-                problemIcon: "eye-off",
-                problemTitle: "Toolbar Background & Contrast",
-                problemDesc: "Low contrast between toolbar and canvas caused visual fatigue during extended design sessions.",
-                goalIcon: "sun",
-                goalTitle: "Accessibility Compliance",
-                goals: [
-                  "Increased contrast ratios",
-                  "Met WCAG accessibility guidelines",
-                  "Reduced eye strain for users"
-                ]
-              }
-            ]
-          },
-          {
-            id: "courtcanva2-intro",
-            type: "feature-showcase",
-            title: "CourtCanva 2.0 — Redesigned Experience",
-            featureShowcase: {
-              badge: "Version 2.0",
-              heroTitle: "A clearer configuration and quoting journey",
-              description: "The second design direction reorganised the core court-building workflow, improved visualisation controls and connected customisation more clearly to quoting and checkout.",
-              features: [
-                {
-                  index: "01",
-                  title: "Intelligent Design Studio",
-                  icon: "lightbulb",
-                  description: "Enhanced with a collapsible property panel, dynamic dimension sliders, and a real-time pricing engine that instantly calculates costs based on surface area."
-                },
-                {
-                  index: "02",
-                  title: "Responsive visualisation",
-                  icon: "eye",
-                  description: "SVG-based rendering supporting multi-sport layouts (Tennis, Basketball, Pickleball) with instant, lightweight 2D-to-3D perspective switching."
-                },
-                {
-                  index: "03",
-                  title: "Structured customisation",
-                  icon: "edit",
-                  description: "Granular control over surface textures, custom text branding, and a suite of 3D accessories including LED lighting, fencing, and scoreboards."
-                },
-                {
-                  index: "04",
-                  title: "Quote and order journey",
-                  icon: "shopping-cart",
-                  description: "Connected template selection and court customisation to cart management, quote details and the checkout flow."
-                },
-                {
-                  index: "05",
-                  title: "Design and order management",
-                  icon: "user",
-                  description: "A dashboard for saved designs and orders, supported by profile, security and help settings."
-                }
-              ]
-            }
-          },
-          {
-            id: "courtcanva2-cta",
-            type: "text-block",
-            content: "💡 <strong>Try the interactive prototype below</strong> to explore the complete user journey."
-          },
-          {
-            id: "courtcanva2",
-            type: "react-component",
-            component: "CourtCanva2"
-          },
-          {
-            id: "reflection",
-            type: "reflection-dual",
-            title: "Reflection",
-            reflectionData: {
-              successes: [
-                {
-                  title: "Stakeholder Showcases",
-                  description: "Regular showcases surfaced stakeholder feedback while design decisions were still practical to adjust."
-                },
-                {
-                  title: "Style Guide Sync",
-                  description: "Co-creating the library with developers prevented implementation inconsistencies during handoff."
-                }
-              ],
-              improvements: [
-                {
-                  title: "Earlier User Testing",
-                  description: "Testing low-fi wireframes would have surfaced the tool palette navigation issues much sooner."
-                },
-                {
-                  title: "Structured A11y",
-                  description: "Integrating accessibility checks (contrast, focus states) throughout the process, not just at the end."
-                },
-                {
-                  title: "Mobile-First Strategy",
-                  description: "Starting with smaller viewports to ensure core features are prioritised before scaling up."
-                },
-                {
-                  title: "iPad Gestures",
-                  description: "Exploring advanced interactions like pinch-to-zoom to utilize the canvas fully."
-                }
-              ]
-            }
           }
         ]
       }
@@ -1340,7 +698,7 @@ export const RESUME_DATA = {
       title: "NooTee — Note-Taking App",
       subtitle: "Client Project · End-to-End Product Design",
       category: "Desktop",
-      summary: "Designed a collaborative note-taking product around the gaps users experienced with shared organisation, media-rich notes and keeping team knowledge easy to retrieve.",
+      summary: "I led research, mapped the journey and designed the wireframes and desktop editor. I also explored how a phone draft could carry over to a laptop.",
       tags: ["Product Design", "UX Research", "Desktop App"],
       gradient: "from-violet-600 to-fuchsia-600",
       backgroundImage: "/nootee/NooTee Hero BG.png",
@@ -1350,7 +708,7 @@ export const RESUME_DATA = {
       details: {
         role: "Product Designer",
         year: "2021",
-        platform: "Desktop App",
+        platform: "Laptop & mobile",
         tools: "Adobe XD, Miro",
         type: "Client-Commissioned Product Design",
         
@@ -1367,13 +725,14 @@ export const RESUME_DATA = {
           { id: "user-needs", label: "User Needs" },
           { id: "flow", label: "Flow & IA" },
           { id: "features", label: "Features & Functionalities" },
-          { id: "final-ui", label: "Final UI" },
-          { id: "whats-next", label: "Next Steps & Learnings" }
+          { id: "note-mvp", label: "MVP exploration" },
+          { id: "note-tasks", label: "Testing" },
+          { id: "final-ui", label: "Final screens" }
         ],
 
         overview: "The research focused on three recurring gaps in note-taking tools: collaborating within a note, working with mixed media, and retrieving information as the number of notes grows.",
-        myRole: "Led end-to-end product design—research, personas, journey mapping, competitive analysis, wireframes, and high-fidelity UI.",
-        constraints: "A crowded category with established interaction patterns. The design needed a clear reason to switch without making organisation unfamiliar.",
+        myRole: "I led research, mapped the note-taking journey and designed the wireframes and desktop UI.",
+        constraints: "Keep familiar folders and shortcuts while making room for media and sharing.",
         approach: "",
         keyDecisions: [],
         outcome: "",
@@ -1501,7 +860,7 @@ export const RESUME_DATA = {
             type: "stats-grid",
             title: "Key Observations",
             stats: [
-              { value: "50%", label: "Regularly review their notes", icon: "📊" },
+              { value: "50%", label: "Rated review frequency 3 out of 5", icon: "📊" },
               { value: "37.5%", label: "Take notes a few times a week", icon: "✍️" },
               { value: "50%", label: "Use notes primarily to manage knowledge", icon: "🧠" },
               { value: "62.5%", label: "Target users aged 25-34", icon: "👥" },
@@ -1594,7 +953,7 @@ export const RESUME_DATA = {
               {
                 number: "03",
                 title: "Cross-device Continuity",
-                description: "Users needed current notes to remain available across desktop, laptop, tablet and mobile."
+                description: "Users needed to pick up the same note on a phone or laptop."
               },
               {
                 number: "04",
@@ -1691,86 +1050,8 @@ export const RESUME_DATA = {
           {
             id: "final-ui",
             type: "text-block",
-            title: "Final UI",
-            content: "The final direction uses a dark-first workspace with clear typography and restrained controls around the note canvas. Media and collaboration actions remain available without occupying the primary writing area, while navigation supports folders, tags and retrieval."
-          },
-          {
-            id: "final-gallery",
-            type: "gallery",
-            images: [
-              "/nootee/nootee hi-fi/HomePage.png",
-              "/nootee/nootee hi-fi/Dashboard.png",
-              "/nootee/nootee hi-fi/Sign in.png",
-              "/nootee/nootee hi-fi/Sign up.png",
-              "/nootee/nootee hi-fi/Lecture Notes.png",
-              "/nootee/nootee hi-fi/Lecture Notes--Profile.png",
-              "/nootee/nootee hi-fi/Lecture Notes--Setting.png",
-              "/nootee/nootee hi-fi/Lecture Notes--Save.png",
-              "/nootee/nootee hi-fi/Lecture Notes--Share.png",
-              "/nootee/nootee hi-fi/Lecture Notes--Invite User.png",
-              "/nootee/nootee hi-fi/Lecture Notes--Templet List.png",
-              "/nootee/nootee hi-fi/Quick Notes.png",
-              "/nootee/nootee hi-fi/To do List.png",
-              "/nootee/nootee hi-fi/Search.png",
-              "/nootee/nootee hi-fi/filter.png",
-              "/nootee/nootee hi-fi/Study.png",
-              "/nootee/nootee hi-fi/Study--Selected.png",
-              "/nootee/nootee hi-fi/Study-- Deselected.png"
-            ]
-          },
-          {
-            id: "whats-next",
-            type: "next-steps",
-            title: "Next Steps & Learnings",
-            content: "A roadmap for future iterations and reflections on the design process.",
-            nextSteps: {
-              roadmap: [
-                { icon: "users", title: "Conduct Usability Testing" },
-                { icon: "edit", title: "Refine Collaboration Features" },
-                { icon: "trending-up", title: "Explore AI Auto-tagging" },
-                { icon: "smartphone", title: "Build Mobile & Tablet Versions" }
-              ],
-              learnings: [
-                {
-                  icon: "check",
-                  title: "Research Validates Assumptions",
-                  description: "Survey data confirmed that search and organisation were top pain points, validating my initial intuition."
-                },
-                {
-                  icon: "minus",
-                  title: "Less is More",
-                  description: "Users clearly preferred minimal interfaces over feature-heavy designs, emphasizing clarity."
-                },
-                {
-                  icon: "users",
-                  title: "Context Matters",
-                  description: "Students vs. Professionals have distinct needs; one solution doesn't fit all segments perfectly."
-                }
-              ],
-              improvements: [
-                {
-                  icon: "code",
-                  title: "Workflows Exploration",
-                  description: "Deeper dive into real-time editing and commenting systems for better collaboration."
-                },
-                {
-                  icon: "shield",
-                  title: "Robust Testing",
-                  description: "Testing the tagging system with more diverse content types to ensure scalability."
-                },
-                {
-                  icon: "target",
-                  title: "Accessibility",
-                  description: "Refining color-based tags to ensure they are accessible to color-blind users."
-                }
-              ]
-            }
-          },
-          {
-            id: "nda-note",
-            type: "text-block",
-            title: "",
-            content: "<small style='opacity: 0.6;'>Note: Screens shown are simplified for portfolio sharing.</small>"
+            title: "Mobile & laptop",
+            content: "Swipe or use the arrow keys to browse the mobile and laptop designs."
           }
         ]
       }
@@ -1784,7 +1065,7 @@ export const RESUME_DATA = {
       tags: ["Mobile UX", "O2O Service", "Efficiency", "Full Project"],
       gradient: "from-orange-500 to-amber-600",
       backgroundImage: "/jr food court/JR Food Court Hero BG.png",
-      image: "https://i.postimg.cc/x1Hz6yTM/JR-Landing-img-mv2.avif",
+      image: "/jr food court/process/JR-Landing-img-mv2.avif",
       icon: <Utensils />,
       isCaseStudy: true,
       details: {
@@ -1832,17 +1113,17 @@ export const RESUME_DATA = {
             features: [
               {
                 title: "User Research",
-                desc: "Conducted interviews & surveys to understand dining habits.",
+                desc: "Interviewed staff about buying lunch and bringing their own.",
                 icon: <Search size={20} />
               },
               {
                 title: "Interaction Design",
-                desc: "Created user flows, wireframes, and prototypes (Lo-fi to Hi-fi).",
+                desc: "Designed separate routes for ordering food and booking a table.",
                 icon: <MousePointer size={20} />
               },
               {
                 title: "Validation",
-                desc: "Ran usability testing sessions and iterated on feedback.",
+                desc: "Tested seat selection and revised the booking screen.",
                 icon: <CheckSquare size={20} />
               }
             ]
@@ -1859,12 +1140,12 @@ export const RESUME_DATA = {
             images: [
               {
                 title: "Zoe - HR Manager",
-                src: "https://i.postimg.cc/D0MXMxXg/Persona-Zoe.avif",
+                src: "/jr food court/process/Persona-Zoe.avif",
                 caption: "User Persona: Zoe focuses on efficiency and team coordination"
               },
               {
                 title: "Adam - Product Manager",
-                src: "https://i.postimg.cc/1XtFBk47/Persona-Adam.avif",
+                src: "/jr food court/process/Persona-Adam.avif",
                 caption: "User Persona: Adam values speed and certainty in his lunch routine"
               }
             ]
@@ -1884,27 +1165,27 @@ export const RESUME_DATA = {
               {
                 step: "01",
                 title: "Streamline Ordering",
-                description: "Creating a user flow to streamline the ordering process and reduce wait times."
+                description: "Show the last purchase on Home for a faster repeat order."
               },
               {
                 step: "02",
                 title: "Seat Reservation",
-                description: "Implementing a reservation system so employees can secure seating in advance."
+                description: "Let staff book from Tables or a dine-in cart."
               },
               {
                 step: "03",
                 title: "Smart Notification",
-                description: "Developing a notification system to alert employees when orders are ready."
+                description: "Notify staff when a meal is ready for collection."
               },
               {
                 step: "04",
                 title: "Wayfinding System",
-                description: "Use clear signage and matching in-app references so employees can identify collection and seating areas quickly."
+                description: "Match table numbers and collection points to signs in the room."
               },
               {
                 step: "05",
                 title: "Feedback Loop",
-                description: "Analysing user feedback to continuously improve the solution."
+                description: "Use reviews to spot problems after collection."
               }
             ]
           },
@@ -1955,7 +1236,7 @@ export const RESUME_DATA = {
           {
             id: "logo-img",
             type: "image",
-            src: "https://i.postimg.cc/SNH9LtqF/Logo-Design-Process.avif",
+            src: "/jr food court/process/Logo-Design-Process.avif",
             alt: "Logo Design Process",
             caption: "Iterative process of creating the JR Food Court logo.",
             imageClass: "w-full block max-w-[500px] mx-auto rounded-xl border border-white/10 shadow-2xl"
@@ -1970,22 +1251,22 @@ export const RESUME_DATA = {
             id: "lowfi-carousel",
             type: "carousel-3d",
             steps: [
-                { title: "Low-Fi 1: Log in Page", text: "Initial design for the login screen, focusing on quick access for busy employees.", image: "https://i.postimg.cc/pX3jQ1xM/Low-Fi1.avif", caption: "Wireframe 1/16" },
-                { title: "Low-Fi 2: Initial page", text: "Entry point options for Delivery or Pickup modes.", image: "https://i.postimg.cc/Hsr5y1q6/Low-Fi2.avif", caption: "Wireframe 2/16" },
-                { title: "Low-Fi 3: Home Page", text: "Drafting the main feed with food categories and search.", image: "https://i.postimg.cc/rFDWr2BN/Low-Fi3.avif", caption: "Wireframe 3/16" },
-                { title: "Low-Fi 4: Search Page", text: "Search functionality for finding specific food items or stores.", image: "https://i.postimg.cc/VsGnvkVq/Low-Fi4.avif", caption: "Wireframe 4/16" },
-                { title: "Low-Fi 5: Searched Places", text: "Displaying results for specific food court vendors.", image: "https://i.postimg.cc/mDVMQL2x/Low-Fi5.avif", caption: "Wireframe 5/16" },
-                { title: "Low-Fi 6: Searched Items", text: "Showing individual food item results with pricing.", image: "https://i.postimg.cc/1zQN2nf0/Low-Fi6.avif", caption: "Wireframe 6/16" },
-                { title: "Low-Fi 7: Store's Order Page", text: "Vendor menu layout allowing item selection.", image: "https://i.postimg.cc/kXLSNh9g/Low-Fi7.avif", caption: "Wireframe 7/16" },
-                { title: "Low-Fi 8: Store's Review Page", text: "Social proof through user ratings and comments.", image: "https://i.postimg.cc/CMPk5xQK/Low-Fi8.avif", caption: "Wireframe 8/16" },
-                { title: "Low-Fi 9: Item Detail Select page", text: "Detailed view for customising food orders (e.g., toppings).", image: "https://i.postimg.cc/HnxMzqV7/Low-Fi9.avif", caption: "Wireframe 9/16" },
-                { title: "Low-Fi 10: My Shopping Cart - Take away", text: "Cart overview specific to Take Away flow.", image: "https://i.postimg.cc/cCH3hprg/Low-Fi10.avif", caption: "Wireframe 10/16" },
-                { title: "Low-Fi 11: My Shopping Cart - Dine in", text: "Cart overview with table selection integration for Dine In.", image: "https://i.postimg.cc/jqgP2SFK/Low-Fi11.avif", caption: "Wireframe 11/16" },
-                { title: "Low-Fi 12: Order Overview", text: "Final summary before payment confirmation.", image: "https://i.postimg.cc/W1rk56b4/Low-Fi12.avif", caption: "Wireframe 12/16" },
-                { title: "Low-Fi 13: My Orders Page", text: "Tracking active orders and viewing history.", image: "https://i.postimg.cc/T3mDtqYm/Low-Fi13.avif", caption: "Wireframe 13/16" },
-                { title: "Low-Fi 14: Book a table Page", text: "Standalone flow for booking a table without ordering food.", image: "https://i.postimg.cc/CL98C60v/Low-Fi14.avif", caption: "Wireframe 14/16" },
-                { title: "Low-Fi 15: Select Seats Page", text: "Visual seat map for choosing specific tables.", image: "https://i.postimg.cc/HsFM0PHg/Low-Fi15.avif", caption: "Wireframe 15/16" },
-                { title: "Low-Fi 16: My Account Page", text: "User profile, payment methods, and settings.", image: "https://i.postimg.cc/yYD9ZCM9/Low-Fi16.avif", caption: "Wireframe 16/16" }
+                { title: "Low-Fi 1: Log in Page", text: "Initial design for the login screen, focusing on quick access for busy employees.", image: "/jr food court/process/Low-Fi1.avif", caption: "Wireframe 1/16" },
+                { title: "Low-Fi 2: Initial page", text: "Entry point options for Delivery or Pickup modes.", image: "/jr food court/process/Low-Fi2.avif", caption: "Wireframe 2/16" },
+                { title: "Low-Fi 3: Home Page", text: "Drafting the main feed with food categories and search.", image: "/jr food court/process/Low-Fi3.avif", caption: "Wireframe 3/16" },
+                { title: "Low-Fi 4: Search Page", text: "Search functionality for finding specific food items or stores.", image: "/jr food court/process/Low-Fi4.avif", caption: "Wireframe 4/16" },
+                { title: "Low-Fi 5: Searched Places", text: "Displaying results for specific food court vendors.", image: "/jr food court/process/Low-Fi5.avif", caption: "Wireframe 5/16" },
+                { title: "Low-Fi 6: Searched Items", text: "Showing individual food item results with pricing.", image: "/jr food court/process/Low-Fi6.avif", caption: "Wireframe 6/16" },
+                { title: "Low-Fi 7: Store's Order Page", text: "Vendor menu layout allowing item selection.", image: "/jr food court/process/Low-Fi7.avif", caption: "Wireframe 7/16" },
+                { title: "Low-Fi 8: Store's Review Page", text: "Social proof through user ratings and comments.", image: "/jr food court/process/Low-Fi8.avif", caption: "Wireframe 8/16" },
+                { title: "Low-Fi 9: Item Detail Select page", text: "Detailed view for customising food orders (e.g., toppings).", image: "/jr food court/process/Low-Fi9.avif", caption: "Wireframe 9/16" },
+                { title: "Low-Fi 10: My Shopping Cart - Take away", text: "Cart overview specific to Take Away flow.", image: "/jr food court/process/Low-Fi10.avif", caption: "Wireframe 10/16" },
+                { title: "Low-Fi 11: My Shopping Cart - Dine in", text: "Cart overview with table selection integration for Dine In.", image: "/jr food court/process/Low-Fi11.avif", caption: "Wireframe 11/16" },
+                { title: "Low-Fi 12: Order Overview", text: "Final summary before payment confirmation.", image: "/jr food court/process/Low-Fi12.avif", caption: "Wireframe 12/16" },
+                { title: "Low-Fi 13: My Orders Page", text: "Tracking active orders and viewing history.", image: "/jr food court/process/Low-Fi13.avif", caption: "Wireframe 13/16" },
+                { title: "Low-Fi 14: Book a table Page", text: "Standalone flow for booking a table without ordering food.", image: "/jr food court/process/Low-Fi14.avif", caption: "Wireframe 14/16" },
+                { title: "Low-Fi 15: Select Seats Page", text: "Visual seat map for choosing specific tables.", image: "/jr food court/process/Low-Fi15.avif", caption: "Wireframe 15/16" },
+                { title: "Low-Fi 16: My Account Page", text: "User profile, payment methods, and settings.", image: "/jr food court/process/Low-Fi16.avif", caption: "Wireframe 16/16" }
             ]
           },
           {
@@ -1997,30 +1278,7 @@ export const RESUME_DATA = {
           {
             id: "final-polish-gallery",
             type: "gallery",
-            images: [
-              "/jr food court/jr hi-fis/Log in Page.png",
-              "/jr food court/jr hi-fis/Log in Page-1.png",
-              "/jr food court/jr hi-fis/Initial page.png",
-              "/jr food court/jr hi-fis/Home Page.png",
-              "/jr food court/jr hi-fis/Search Page.png",
-              "/jr food court/jr hi-fis/Searched Places.png",
-              "/jr food court/jr hi-fis/Searched Places-1.png",
-              "/jr food court/jr hi-fis/Searched Items.png",
-              "/jr food court/jr hi-fis/Store's Review Page.png",
-              "/jr food court/jr hi-fis/Item Detail Select page.png",
-              "/jr food court/jr hi-fis/Item Detail Select page (Dropdown).png",
-              "/jr food court/jr hi-fis/Item Detail Select page (Dropdown)-1.png",
-              "/jr food court/jr hi-fis/Item Detail Select page (Dropdown)-2.png",
-              "/jr food court/jr hi-fis/Item Detail Select page (Dropdown)-3.png",
-              "/jr food court/jr hi-fis/My Shopping Cart Page -- Take away.png",
-              "/jr food court/jr hi-fis/My Shopping Cart Page -- Dine in.png",
-              "/jr food court/jr hi-fis/My Shopping Cart Page -- Dine in 3.png",
-              "/jr food court/jr hi-fis/Check Out page.png",
-              "/jr food court/jr hi-fis/Choose a Payment.png",
-              "/jr food court/jr hi-fis/Order Placed.png",
-              "/jr food court/jr hi-fis/My Orders.png",
-              "/jr food court/jr hi-fis/My Account Page.png"
-            ],
+            images: jrScreenImages,
             caption: "Complete High-Fidelity UI Screens (Ordered by User Flow)"
           },
           {
@@ -2031,12 +1289,12 @@ export const RESUME_DATA = {
                 {
                     title: "High Fidelity Design",
                     text: "Applying the visual identity. We used a clean, appetizing color palette (Warm Orange & Deep Blue) to stimulate appetite while maintaining readability.",
-                    image: "https://i.postimg.cc/jSN7MQdv/Low-Hi-Fi.avif"
+                    image: "/jr food court/process/Low-Hi-Fi.avif"
                 },
                 {
                     title: "Deliver",
                     text: "Real-world application and final handoff deliverables.",
-                    image: "https://i.postimg.cc/28gWdXmf/Real-life-use.avif"
+                    image: "/jr food court/process/Real-life-use.avif"
                 }
             ]
           },
@@ -2053,7 +1311,7 @@ export const RESUME_DATA = {
           {
             id: "outcomes-video",
             type: "video",
-            src: "/jr food court/video/JR Demo.mp4",
+            src: "/jr food court/video/Lunch-order.mp4",
             caption: "High Fidelity Prototype Walkthrough"
           }
         ]

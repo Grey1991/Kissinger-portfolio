@@ -1,0 +1,54 @@
+.portfolio-home .project-detail-modal[data-project="hubx"] .project-detail-content {
+  .hx-spec h4 {
+    margin:0 0 18px;
+    font-size:clamp(21px,2vw,27px);
+    line-height:1.25;
+    letter-spacing:-.03em;
+    font-weight:600;
+  }
+  .hx-report-check, .hx-close .hx-split {
+    border-top:1px solid var(--hx-line);
+    margin-top:clamp(30px,4vw,52px);
+    padding-top:clamp(26px,3vw,40px);
+  }
+  .hx-report-check h4 {margin-bottom:8px}
+  .hx-report-check p {margin:0 0 22px}
+  .hx-report-check ol, .hx-delivered {
+    margin:0;
+    padding:0;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(16px,2vw,26px);
+    list-style:none;
+  }
+  .hx-delivered {grid-template-columns:repeat(2,minmax(0,1fr))}
+  :is(.hx-report-check,.hx-delivered) {
+    figure {margin:0}
+    figure > button {position:relative;display:block;width:100%;padding:0;overflow:hidden;cursor:zoom-in;border:0}
+    figcaption {margin-top:14px;font-size:15px;line-height:1.5}
+    figcaption strong {display:flex;align-items:baseline;gap:10px;color:var(--hx-ink);font-weight:600;font-size:17px;margin-bottom:4px}
+    figcaption span {font:italic 24px/1 "Instrument Serif",Georgia,serif;color:var(--accent)}
+    .preview-enlarge {top:auto;bottom:6px;right:6px;width:27px;height:27px}
+  }
+  /* Keep the same region of the recording in view across all three states. */
+  .hub-chapter .hx-report-check figure > button {
+    aspect-ratio:579/349;
+    background:#22232b;
+    img {
+      position:absolute;top:0;left:0;max-width:none;
+      width:calc(100% * 2562 / 579);height:auto;
+      transform:translate(-30.0546%,-32.4413%);
+    }
+  }
+  .hub-chapter .hx-delivered figure > button {
+    aspect-ratio:1.65;
+    background:black;
+    img {display:block;width:100%;height:100%;object-fit:contain}
+  }
+  .hx-close h4 {margin:0}
+  .hx-close article + article {margin-top:26px}
+  @media(max-width:800px) {
+    .hx-report-check ol, .hx-delivered {grid-template-columns:minmax(0,1fr);gap:26px}
+    :is(.hx-report-check,.hx-delivered) figcaption {margin-top:10px}
+  }
+}

@@ -1,25 +1,31 @@
-export const featured = [
-  {
-    id: "hubx", title: "HubX", kind: "Enterprise fintech", image: "hubx", layout: "hubx",
-    summary: "A workspace for fund managers to bring portfolio data, trading and reporting together.",
-    role: "Independent product designer",
-  },
-  {
-    id: "courtcanva", title: "CourtCanva", kind: "Court design & e-commerce", image: "courtcanva", layout: "court",
-    summary: "Helping customers turn a court layout into a quote, from choosing the surface to reviewing their design.",
-    role: "UX/UI design and handoff",
-  },
-  {
-    id: "slshub", title: "SLS Hub", kind: "Member services · Completed contract", image: "sls-hub", layout: "sls",
-    summary: "Making it clear to members what they’ve submitted, what a club still needs to approve, and where to check progress.",
-    role: "Sole product designer",
-  },
+import { CASE_PRESENTATIONS } from "./case-study-presentation";
+
+// Cover photography (Unsplash License)
+// SurfGuard — Paul Orford, https://unsplash.com/photos/U3c_dgEQWGc
+// HubX — Tech Daily, https://unsplash.com/photos/ztYmIQecyH4
+
+// Three animated sheets per folder, with an optional foreground cover.
+const previews = [
+  ["slshub", "Member portal", "/studio/sls-checkin-screen.webp", "/studio/sls-patrols-screen.webp", "/studio/sls-awards-screen.webp", "/studio/sls-login-dashboard-angled.webp"],
+  ["surfguard", "Member administration", "/surfguard/SG Mobile screenshot.png", "/surfguard/Prototype - Add Member Form.png", "/surfguard/Member Search and Quick View.png", "/studio/surfguard-flag.webp"],
+  ["memberjoin", "Club registration & renewal", "/member join slsa/Complete Payment.png", "/member join slsa/Choose fees and add on services (summary).png", "/member join slsa/Logic Flow Step 1. Choose the type of membership.png", "/studio/memberjoin-angled.webp"],
+  ["hubx", "Brokerage risk management", "/hubx/MetaTrader 5 after.png", "/studio/hubx-symbols-screen.webp", "/studio/hubx-trade-settings-screen.webp", "/hubx/hubx-trading-desk.webp"],
+  ["courtcanva", "Sports court designer", "/studio/courtcanva-v2-templates.webp", "/studio/courtcanva-landing-viewport.webp", "/studio/courtcanva-v2-editor.webp", "/studio/courtcanva-v2-studio.webp"],
 ];
 
+export const featured = previews.map(([id, productType, back, mid, front, cover]) => ({
+  id, productType, cover, sheets: { back, mid, front },
+}));
+
 export const moreWork = [
-  ["surfguard", "SurfGuard", "Club administration"],
-  ["memberjoin", "Member Join", "Joining & renewal"],
-  ["surfcom", "SurfCom ICEMS", "Incident coordination"],
-  ["nootee", "NooTee", "Collaborative notes"],
-  ["jrfood", "JR Food Court", "Office canteen service"],
-];
+  { id: "surfcom", cover: "/studio/surfcom-dispatch.webp" },
+  { id: "nootee", cover: "/studio/nootee-brand.webp" },
+  { id: "jrfood", cover: "/studio/jrfood-blush.webp" },
+].map(project => ({ ...project, productType: CASE_PRESENTATIONS[project.id].category }));
+
+const homeProjects = [...featured, ...moreWork];
+
+export function nextHomeProject(currentId) {
+  const index = homeProjects.findIndex(project => project.id === currentId);
+  return index < 0 ? undefined : homeProjects[(index + 1) % homeProjects.length];
+}

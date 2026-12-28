@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1488" viewBox="0 0 360 744" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+<title>Mobile / history</title>
+<rect x="0" y="0" width="360" height="744" rx="0" fill="#f6f6f6" stroke="none"/><g id="Top-navigation">
+<rect x="0" y="0" width="360" height="58" rx="0" fill="#ebebeb" stroke="none"/><circle cx="27" cy="29" r="11" fill="#929292"/><rect x="48" y="24" width="65" height="10" rx="2.2" fill="#aaa" stroke="none"/><circle cx="295" cy="29" r="15" fill="#aaa"/><path d="M320 23h21m-21 6h21m-21 6h21" fill="none" stroke="#929292" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Title">
+<rect x="18" y="89.05" width="103" height="12" rx="2.64" fill="#949494" stroke="none"/>
+</g>
+<g id="Request-history">
+<rect x="18" y="137" width="324" height="552" rx="0" fill="#fff" stroke="none"/><rect x="33" y="157" width="68" height="11" rx="2.42" fill="#878787" stroke="none"/>
+<rect x="128" y="157" width="68" height="11" rx="2.42" fill="#cecece" stroke="none"/>
+<rect x="223" y="157" width="68" height="11" rx="2.42" fill="#cecece" stroke="none"/><rect x="18" y="186" width="324" height="1" rx="0" fill="#d7d7d7" stroke="none"/><g id="Row-0">
+<rect x="33" y="203" width="294" height="140" rx="3" fill="#fff" stroke="#d7d7d7"/><rect x="47" y="221" width="105" height="13" rx="2.86" fill="#aaa" stroke="none"/><rect x="213" y="218" width="96" height="20" rx="10" fill="#d7d7d7" stroke="none"/><rect x="47" y="260" width="62" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="226" y="260" width="80" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+<rect x="47" y="286" width="71" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="212" y="286" width="94" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+<rect x="47" y="312" width="80" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="198" y="312" width="108" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+</g>
+
+<g id="Row-1">
+<rect x="33" y="358" width="294" height="140" rx="3" fill="#fff" stroke="#d7d7d7"/><rect x="47" y="376" width="105" height="13" rx="2.86" fill="#aaa" stroke="none"/><rect x="213" y="373" width="96" height="20" rx="10" fill="#d7d7d7" stroke="none"/><rect x="47" y="415" width="62" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="226" y="415" width="80" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+<rect x="47" y="441" width="71" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="212" y="441" width="94" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+<rect x="47" y="467" width="80" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="198" y="467" width="108" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+</g>
+
+<g id="Row-2">
+<rect x="33" y="513" width="294" height="140" rx="3" fill="#fff" stroke="#d7d7d7"/><rect x="47" y="531" width="105" height="13" rx="2.86" fill="#aaa" stroke="none"/><rect x="213" y="528" width="96" height="20" rx="10" fill="#d7d7d7" stroke="none"/><rect x="47" y="570" width="62" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="226" y="570" width="80" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+<rect x="47" y="596" width="71" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="212" y="596" width="94" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+<rect x="47" y="622" width="80" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/><rect x="198" y="622" width="108" height="8" rx="1.76" fill="#c7c7c7" stroke="none"/>
+</g>
+
+</g>
+</svg>

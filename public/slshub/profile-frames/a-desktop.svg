@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1476" viewBox="0 0 1120 738" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+<title>Desktop / a</title>
+<rect x="0" y="0" width="1120" height="738" rx="0" fill="#f6f6f6" stroke="none"/><g id="Top-navigation">
+<rect x="0" y="0" width="1120" height="58" rx="0" fill="#303030" stroke="none"/><circle cx="47" cy="29" r="11" fill="#fff"/><text x="67" y="35" font-size="18" font-weight="600" fill="#fff">SLS Hub</text><text x="274" y="34" font-size="16" font-weight="500" fill="#fff">Dashboard</text><text x="429" y="34" font-size="16" font-weight="500" fill="#fff">Applications</text><text x="584" y="34" font-size="16" font-weight="500" fill="#fff">Settings</text><text x="739" y="34" font-size="16" font-weight="500" fill="#fff">More</text><circle cx="1065" cy="29" r="15" fill="#aaa"/>
+</g>
+<g id="Title">
+<text x="38" y="104" font-size="27" font-weight="650" fill="#232323">My Details</text><rect x="1014" y="78" width="68" height="34" rx="4" fill="#fff" stroke="#969696"/><text x="1033" y="101" font-size="16" font-weight="500" fill="#232323">Edit</text>
+</g>
+<g id="Personal-information">
+<rect x="38" y="135" width="1044" height="312" rx="3" fill="#fff" stroke="#d7d7d7"/><text x="56" y="167" font-size="18" font-weight="600" fill="#232323">Member details</text><rect x="56" y="183" width="1008" height="1" rx="0" fill="#d7d7d7" stroke="none"/><g id="Field-0">
+<text x="60" y="212" font-size="15" font-weight="400" fill="#232323">First name</text><rect x="60" y="222" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="72" y="235" width="68" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-1">
+<text x="315" y="212" font-size="15" font-weight="400" fill="#232323">Last name</text><rect x="315" y="222" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="327" y="235" width="44" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-2">
+<text x="570" y="212" font-size="15" font-weight="400" fill="#232323">Mobile</text><rect x="570" y="222" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="582" y="235" width="91" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-3">
+<text x="825" y="212" font-size="15" font-weight="400" fill="#232323">Email</text><rect x="825" y="222" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="837" y="235" width="147" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-4">
+<text x="60" y="292" font-size="15" font-weight="400" fill="#232323">Middle name</text><rect x="60" y="302" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="72" y="315" width="48" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-5">
+<text x="315" y="292" font-size="15" font-weight="400" fill="#232323">Preferred name</text><rect x="315" y="302" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="327" y="315" width="60" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-6">
+<text x="570" y="292" font-size="15" font-weight="400" fill="#232323">Title</text><rect x="570" y="302" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="582" y="315" width="27" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-7">
+<text x="825" y="292" font-size="15" font-weight="400" fill="#232323">Gender</text><rect x="825" y="302" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="837" y="315" width="51" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-8">
+<text x="60" y="372" font-size="15" font-weight="400" fill="#232323">Maiden name</text><rect x="60" y="382" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="72" y="395" width="49" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-9">
+<text x="315" y="372" font-size="15" font-weight="400" fill="#232323">Date of birth</text><rect x="315" y="382" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="327" y="395" width="83" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-10">
+<text x="570" y="372" font-size="15" font-weight="400" fill="#232323">Occupation</text><rect x="570" y="382" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="582" y="395" width="62" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-11">
+<text x="825" y="372" font-size="15" font-weight="400" fill="#232323">Post nominal</text><rect x="825" y="382" width="233" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="837" y="395" width="24" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+</g>
+<g id="Section-list">
+<rect x="38" y="459" width="1044" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M56 479l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="487" font-size="15" font-weight="550" fill="#232323">Contact details</text>
+<rect x="38" y="513" width="1044" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M56 533l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="541" font-size="15" font-weight="550" fill="#232323">Medical details</text>
+<rect x="38" y="567" width="1044" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M56 587l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="595" font-size="15" font-weight="550" fill="#232323">Working with children registration</text>
+<rect x="38" y="621" width="1044" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M56 641l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="649" font-size="15" font-weight="550" fill="#232323">Guardian information</text>
+<rect x="38" y="675" width="1044" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M56 695l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="703" font-size="15" font-weight="550" fill="#232323">Emergency contact</text>
+</g>
+<g id="Receipt">
+<rect x="417" y="657" width="286" height="55" rx="5" fill="#222" stroke="none"/><path d="M446 684l6 6 12-13" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/><text x="484" y="691" font-size="19" font-weight="500" fill="#fff">Request submitted</text>
+</g>
+</svg>

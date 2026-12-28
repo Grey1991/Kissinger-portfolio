@@ -26,7 +26,7 @@ const PROJECT_OVERVIEWS: Record<string, OverviewItem> = {
     status: 'Tested design and prototype delivered; implementation was still in progress at the documented stage.',
   },
   hubx: {
-    challenge: 'Bring fragmented trading tools, dense financial data and multi-step portfolio workflows into one coherent platform.',
+    challenge: 'Help brokerage risk teams update settings in bulk while keeping the affected servers clear.',
     contribution: 'Led research, UX/UI design, reusable Ant Design patterns, requirements documentation and implementation QA.',
     status: 'Launched and delivered; confidential commercial and adoption metrics are not published.',
   },

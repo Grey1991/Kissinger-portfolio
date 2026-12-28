@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2240" height="1476" viewBox="0 0 1120 738" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+<title>Desktop / edit</title>
+<rect x="0" y="0" width="1120" height="738" rx="0" fill="#f6f6f6" stroke="none"/><g id="Top-navigation">
+<rect x="0" y="0" width="1120" height="58" rx="0" fill="#ebebeb" stroke="none"/><circle cx="47" cy="29" r="11" fill="#929292"/><rect x="68" y="24" width="65" height="10" rx="2.2" fill="#aaa" stroke="none"/><rect x="274" y="25" width="80" height="8" rx="1.76" fill="#aaa" stroke="none"/><rect x="429" y="25" width="95" height="8" rx="1.76" fill="#aaa" stroke="none"/><rect x="584" y="25" width="64" height="8" rx="1.76" fill="#aaa" stroke="none"/><rect x="739" y="25" width="51" height="8" rx="1.76" fill="#aaa" stroke="none"/><circle cx="1065" cy="29" r="15" fill="#aaa"/>
+</g>
+<g id="Title">
+<rect x="38" y="86.45" width="143" height="14" rx="3.08" fill="#949494" stroke="none"/><rect x="1014" y="78" width="68" height="34" rx="4" fill="#ccc" stroke="none"/><rect x="1033" y="90.6" width="28" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+<g id="Personal-information">
+<rect x="38" y="135" width="1044" height="312" rx="3" fill="#fff" stroke="#d7d7d7"/><rect x="56" y="155.3" width="127" height="10" rx="2.2" fill="#949494" stroke="none"/><rect x="56" y="183" width="1008" height="1" rx="0" fill="#d7d7d7" stroke="none"/><g id="Field-0">
+<rect x="60" y="202.25" width="70" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="60" y="222" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="72" y="235" width="68" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-1">
+<rect x="315" y="202.25" width="64" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="315" y="222" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="327" y="235" width="44" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-2">
+<rect x="570" y="202.25" width="44" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="570" y="222" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="582" y="235" width="91" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-3">
+<rect x="825" y="202.25" width="39" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="825" y="222" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="837" y="235" width="147" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-4">
+<rect x="60" y="282.25" width="89" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="60" y="302" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="72" y="315" width="48" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-5">
+<rect x="315" y="282.25" width="115" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="315" y="302" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="327" y="315" width="60" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-6">
+<rect x="570" y="282.25" width="32" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="570" y="302" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="582" y="315" width="27" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-7">
+<rect x="825" y="282.25" width="55" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="825" y="302" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="837" y="315" width="51" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-8">
+<rect x="60" y="362.25" width="85" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="60" y="382" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="72" y="395" width="49" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-9">
+<rect x="315" y="362.25" width="75" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="315" y="382" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="327" y="395" width="83" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-10">
+<rect x="570" y="362.25" width="60" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="570" y="382" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="582" y="395" width="62" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+<g id="Field-11">
+<rect x="825" y="362.25" width="89" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/><rect x="825" y="382" width="233" height="34" rx="3" fill="#fff" stroke="#bbb"/><rect x="837" y="395" width="24" height="8" rx="1.76" fill="#c9c9c9" stroke="none"/>
+</g>
+
+</g>
+<g id="Actions">
+<rect x="959" y="481" width="123" height="40" rx="4" fill="#797979" stroke="none"/><rect x="988" y="496" width="66" height="10" rx="2.2" fill="#fff" stroke="none"/><rect x="824" y="481" width="118" height="40" rx="4" fill="#fff" stroke="#bbb"/><rect x="853" y="496" width="60" height="10" rx="2.2" fill="#c7c7c7" stroke="none"/>
+</g>
+</svg>

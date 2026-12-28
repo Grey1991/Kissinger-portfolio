@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="1488" viewBox="0 0 360 744" font-family="Inter, Helvetica Neue, Arial, sans-serif">
+<title>Mobile / b</title>
+<rect x="0" y="0" width="360" height="744" rx="0" fill="#f6f6f6" stroke="none"/><g id="Top-navigation">
+<rect x="0" y="0" width="360" height="58" rx="0" fill="#303030" stroke="none"/><circle cx="27" cy="29" r="11" fill="#fff"/><text x="47" y="35" font-size="18" font-weight="600" fill="#fff">SLS Hub</text><circle cx="295" cy="29" r="15" fill="#aaa"/><path d="M320 23h21m-21 6h21m-21 6h21" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Title">
+<text x="18" y="104" font-size="23" font-weight="650" fill="#232323">My Details</text><rect x="274" y="78" width="68" height="34" rx="4" fill="#fff" stroke="#969696"/><text x="293" y="101" font-size="16" font-weight="500" fill="#232323">Edit</text>
+</g>
+<g id="Approval-notice">
+<rect x="18" y="135" width="324" height="117" rx="3" fill="#e7e7e7" stroke="none"/><rect x="18" y="135" width="4" height="117" rx="0" fill="#454545" stroke="none"/><text x="35" y="162" font-size="17" font-weight="600" fill="#232323">Pending club approval</text><text x="35" y="186" font-size="15" font-weight="400" fill="#232323">Your club needs to approve this</text><text x="35" y="206" font-size="15" font-weight="400" fill="#232323">change.</text><text x="35" y="233" font-size="16" font-weight="600" fill="#232323">View pending request</text><rect x="35" y="237" width="161" height="1" rx="0" fill="#232323" stroke="none"/><path d="M204 228h14m-6-6 6 6-6 6" fill="none" stroke="#232323" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g id="Personal-information">
+<rect x="18" y="266" width="324" height="355" rx="3" fill="#fff" stroke="#d7d7d7"/><text x="36" y="298" font-size="18" font-weight="600" fill="#232323">Member details</text><rect x="36" y="314" width="288" height="1" rx="0" fill="#d7d7d7" stroke="none"/><g id="Field-0">
+<text x="36" y="343" font-size="15" font-weight="400" fill="#232323">First name</text><rect x="36" y="353" width="288" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="48" y="366" width="68" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-1">
+<text x="36" y="415" font-size="15" font-weight="400" fill="#232323">Last name</text><rect x="36" y="425" width="288" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="48" y="438" width="44" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-2">
+<text x="36" y="487" font-size="15" font-weight="400" fill="#232323">Mobile</text><rect x="36" y="497" width="288" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="48" y="510" width="91" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+<g id="Field-3">
+<text x="36" y="559" font-size="15" font-weight="400" fill="#232323">Email</text><rect x="36" y="569" width="288" height="34" rx="3" fill="#f3f3f3" stroke="none"/><rect x="48" y="582" width="147" height="8" rx="1.76" fill="#bdbdbd" stroke="none"/>
+</g>
+
+</g>
+<g id="Section-list">
+<rect x="18" y="633" width="324" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M36 653l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="661" font-size="15" font-weight="550" fill="#232323">Contact details</text>
+<rect x="18" y="687" width="324" height="45" rx="3" fill="#fff" stroke="#d7d7d7"/><path d="M36 707l5 5 5-5" fill="none" stroke="#737373" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><text x="62" y="715" font-size="15" font-weight="550" fill="#232323">Medical details</text>
+</g>
+</svg>

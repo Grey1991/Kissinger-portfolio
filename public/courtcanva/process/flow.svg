@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="640" viewBox="0 0 480 320" fill="none">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M1 1 9 5 1 9" stroke="#74492e" stroke-width="1.4"/></marker>
+  </defs>
+  <g stroke="#85593d" stroke-width="1.6" marker-end="url(#arrow)">
+    <path d="M152 45H226"/><path d="M331 67V102"/>
+    <path d="M331 148V173"/><path d="M235 212H133V257"/>
+    <path d="M331 250V277"/><path d="M40 277H18Q10 277 10 269V91Q10 83 18 83H202Q210 83 210 75V45H226"/>
+  </g>
+  <g stroke="#c7b7a8" fill="white">
+    <rect x="28" y="24" width="124" height="42" rx="21"/>
+    <rect x="227" y="23" width="208" height="44" rx="8"/>
+    <rect x="227" y="103" width="208" height="45" rx="8"/>
+    <rect x="40" y="257" width="152" height="40" rx="8"/>
+    <path d="M331 174 426 212 331 250 236 212Z" fill="#fae4c8"/>
+    <rect x="265" y="277" width="132" height="38" fill="#63402b" stroke="none" rx="19"/>
+  </g>
+  <g text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#36281f">
+    <text x="90" y="51">Pick template</text>
+    <text x="331" y="51">Set size and surface</text>
+    <text x="331" y="131">Check layout and cost</text>
+    <text x="331" y="217">Within budget?</text>
+    <text x="116" y="283">Revise design</text>
+    <text x="331" y="302" fill="#fff">Add to cart</text>
+    <g font-size="14" fill="#784327">
+      <text x="180" y="204">No</text><text x="353" y="270">Yes</text>
+      <text x="123" y="107">Keep the same court</text>
+    </g>
+  </g>
+</svg>

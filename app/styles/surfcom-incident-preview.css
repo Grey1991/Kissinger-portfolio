@@ -1,0 +1,85 @@
+.portfolio-home .project-detail-modal[data-project="surfcom"] .project-detail-content .sc-incident {
+  container-type:inline-size;position:relative;isolation:isolate;overflow:hidden;
+  border-radius:14px;border:1px solid var(--sc-rule);background:white;box-shadow:0 4px 12px #34281408;
+  .sc-artboard {position:relative;aspect-ratio:2148/1624;overflow:hidden}
+  .sc-artboard img,.sc-artboard > svg,.sc-artboard div > svg {width:100%;display:block;height:auto;border-radius:0;box-shadow:none}
+  .sc-artboard svg {font:500 22px Arial,sans-serif;letter-spacing:normal}
+  .sc-narrow {display:none}
+  .sc-artboard > svg,.sc-magnifiers {position:absolute;inset:0}
+  .sc-origin,.sc-frame,.sc-lens {position:absolute}
+  .sc-origin,.sc-frame {
+    &.sc-pin {left:0;top:1.047%;width:32.588%;height:3.571%}
+    &.sc-log {left:67.039%;top:4.618%;width:32.588%;height:10.53%}
+    &.sc-receipt {left:67.8%;top:86%;width:23.84%;height:6.47%}
+  }
+  .sc-frame {
+    border-radius:4px;box-shadow:0 0 0 2px var(--mark);color:var(--mark);
+    &::after {content:'';position:absolute;width:1.5px;background:currentColor}
+    &.sc-pin {left:2px;--mark:#227452}
+    &.sc-pin::after {top:100%;left:72%;height:14cqw}
+    &.sc-log {--mark:#3258ad}
+    &.sc-log::after {top:100%;left:66%;height:21cqw}
+    &.sc-receipt {--mark:#a55b2b}
+    &.sc-receipt::after {right:100%;top:50%;height:1.5px;width:10cqw}
+  }
+  .sc-lens {
+    background:white;box-shadow:0 6px 22px #1e273330,0 0 0 2px var(--mark);border-radius:1.25cqw;
+    overflow:hidden;transform-origin:top left;
+    &.sc-pin {--mark:#227452;left:4%;top:22%;width:74%;--source:translate(-4cqw,-15.84cqw) scale(.44)}
+    &.sc-log {--mark:#3258ad;right:4%;top:41%;width:70%;--source:translate(41.04cqw,-27.51cqw) scale(.466)}
+    &.sc-receipt {--mark:#a55b2b;left:10%;top:82%;width:52%;--source:translate(57.8cqw,3.02cqw) scale(.458)}
+  }
+  .sc-magnifiers {background:#1c24350e;pointer-events:none}
+  &[data-zoom=false] .sc-magnifiers,
+  &[data-dispatched=true] .sc-before-dispatch,
+  &[data-late=false] .sc-receipt {opacity:0}
+  &[data-late=true] .sc-thread {transform:translateY(-117px)}
+  > button {
+    position:absolute;left:10px;bottom:10px;display:grid;place-items:center;color:var(--accent);
+    width:40px;height:40px;border-radius:50%;border:1px solid #dfc6af;background:#fffaf4;box-shadow:0 3px 9px #34281420;
+    &:hover {background:white}
+  }
+  @container (max-width:540px) {
+    .sc-lens.sc-pin {width:92%;top:20%;--source:translate(-4cqw,-14.33cqw) scale(.354)}
+    .sc-lens.sc-log {width:92%;top:39%;--source:translate(63.04cqw,-26cqw) scale(.354)}
+    .sc-frame.sc-pin::after {height:13cqw}
+    .sc-frame.sc-log::after {height:19cqw}
+    .sc-frame.sc-receipt::after {width:3cqw}
+    .sc-receipt.sc-origin,.sc-receipt.sc-frame {left:68.5%}
+    .sc-lens svg {font-size:28px}
+    .sc-lens .sc-wide {display:none}
+    .sc-lens .sc-narrow {display:inline}
+    .sc-lens.sc-receipt text {font-size:29px}
+    .sc-lens {border-radius:2cqw}
+    .sc-lens.sc-receipt {width:62%;top:79%;left:4%;--source:translate(64.5cqw,5.29cqw) scale(.385)}
+  }
+  @media(max-width:800px) {
+    overflow:visible;
+    .sc-artboard {overflow:hidden;border-radius:inherit}
+    > button {left:auto;right:0;bottom:-54px}
+  }
+  @media(min-width:801px) {
+    @container (max-width:540px) {
+      .sc-lens.sc-receipt {left:13%;width:51%;top:81%;--source:translate(55.5cqw,3.78cqw) scale(.467)}
+      .sc-frame.sc-receipt::after {width:5cqw}
+    }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .sc-thread {transition:transform .55s var(--sc-ease)}
+    .sc-origin,.sc-before-dispatch {transition:opacity .34s ease}
+    &[data-late=true] .sc-origin.sc-receipt {transition-delay:220ms}
+    .sc-magnifiers {transition:opacity .36s ease .1s}
+    .sc-lens {transition:transform .46s cubic-bezier(.45,0,.4,1),opacity .32s ease .06s}
+    .sc-frame::after {transform-origin:top;transition:transform .4s ease}
+    .sc-frame.sc-receipt::after {transform-origin:right}
+    &[data-zoom=false] {
+      .sc-lens {transform:var(--source);opacity:0}
+      .sc-frame::after {transform:scaleY(0)}
+      .sc-frame.sc-receipt::after {transform:scaleX(0)}
+    }
+    &[data-zoom=true] {
+      .sc-magnifiers {transition-delay:0s}
+      .sc-lens {transition:transform .63s var(--sc-ease) .08s,opacity .3s ease .08s}
+    }
+  }
+}

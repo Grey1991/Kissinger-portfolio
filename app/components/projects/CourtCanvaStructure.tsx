@@ -1,4 +1,4 @@
-import { Maximize2 } from 'lucide-react';
+import { EnlargeIcon } from '../ui/EnlargeIcon';
 import { COURTCANVA_STRUCTURE } from '../../data/courtcanva-structure';
 import { PortfolioImage } from '../ui/PortfolioImage';
 
@@ -11,7 +11,7 @@ export function CourtCanvaStructure({ title, onInspect }: Props) {
       {COURTCANVA_STRUCTURE.map(screen => <figure key={screen.src}>
         <button type="button" className="case-structure-image" aria-label={`Enlarge CourtCanva ${screen.alt}`} onClick={() => onInspect(screen.src)}>
           <PortfolioImage src={screen.src} alt={`CourtCanva ${screen.alt}: ${screen.description}`} className="block h-auto w-full" />
-          <span className="case-image-inspect" aria-hidden="true"><Maximize2 size={14} /> View full size</span>
+          <EnlargeIcon />
         </button>
         <figcaption className="mt-4">
           <h4 className="mb-2 text-sm font-semibold text-white">{screen.title}</h4>

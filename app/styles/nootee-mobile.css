@@ -1,0 +1,77 @@
+.portfolio-home .project-detail-modal[data-project="nootee"] .project-detail-content .nt-study .nt-phone {
+  /* Each artboard is scaled as a unit from a 390pt iPhone. The navigation,
+     filter and search rows keep the artwork separate from the target size. */
+  .nt-artboard {
+    --unit:calc(100cqw / 390);
+    --hit:calc(48 * var(--unit));
+    --hair:max(.5px,.25cqw);
+    display:flex;flex-direction:column;align-items:start;height:100%;padding:0 4.6cqw;gap:3.4cqw;
+    background:#fafafa;color:#40403e;
+    > * {flex:none}
+    .nt-print {
+      display:block;flex:none;width:100%;background-image:var(--thumbnail);background-repeat:no-repeat;
+    }
+    .nt-phone-drawer {
+      position:absolute;inset:calc(var(--hit) + 17.8cqw + var(--hair)) 0 0;
+      background:#1e222748;
+      > div {
+        display:flex;flex-direction:column;gap:8cqw;width:85%;height:100%;padding:6cqw 4cqw;
+        background:#fafafa;box-shadow:2cqw 0 5cqw #1616161a;
+      }
+    }
+    .nt-phone-masthead,.nt-phone-heading,.nt-selection,.nt-recent,.nt-phone-query,.nt-apply {
+      display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--hit);
+    }
+    .nt-phone-masthead {
+      padding:1cqw 2cqw 2.5cqw;width:100cqw;margin-left:-4.6cqw;
+      border-bottom:var(--hair) solid #c6c6c6;
+      > span:not(.nt-print) {width:var(--hit);height:var(--hit);display:grid;place-items:center}
+      svg {width:6.15cqw;height:6.15cqw}
+    }
+    .nt-phone-query {
+      padding-left:3.2cqw;border:var(--hair) solid #686763;border-radius:2.1cqw;
+      > span:last-child {display:grid;place-items:center;width:var(--hit);height:var(--hit)}
+    }
+    .nt-shortcuts {width:100%;display:grid;grid-template-columns:1fr 1fr;gap:2.7cqw;margin-top:2.4cqw}
+    .nt-sketch {width:85%;align-self:center;margin-top:auto}
+    &:has(.nt-shortcuts) .nt-sketch {width:72%}
+    .nt-continuation {margin-top:-3.4cqw}
+    .nt-facet-list {
+      width:100%;display:grid;gap:2cqw;
+      > div {
+        min-height:var(--hit);display:flex;justify-content:space-between;align-items:center;
+        padding-inline:2cqw 1.8cqw;border-radius:1.2cqw;border:var(--hair) solid #bdbdbd;
+        background:linear-gradient(90deg,#eee 30%,#c9c9c9 30% 30.4%,#fafafa 30.4%);
+      }
+    }
+    .nt-month {
+      position:relative;width:100%;padding:1cqw;border:var(--hair) solid #dadada;border-radius:2.4cqw;
+      .nt-month-next {position:absolute;right:2.4cqw;top:4.4cqw}
+    }
+    .nt-apply {
+      justify-content:end;gap:2.4cqw;
+      .nt-print {height:var(--hit);border-radius:calc(var(--hit) / 2)}
+      .nt-print:first-child {box-shadow:inset 0 0 0 var(--hair) #878787}
+    }
+    .nt-recent {border-bottom:var(--hair) solid #c6c6c6;padding:0 2.6cqw}
+    .nt-phone-tools {width:100%;padding-block:1.4cqw;border-block:var(--hair) solid #c6c6c6}
+    .nt-popover {box-shadow:0 1cqw 3cqw #2121211a;border-radius:1.4cqw}
+    &.nt-entry {
+      justify-content:space-evenly;align-items:center;gap:2cqw;padding-block:2cqw 4cqw;
+      .nt-auth-line {
+        width:100%;display:grid;gap:1cqw;
+        > span:last-child {display:flex;align-items:center;padding-left:3cqw;min-height:var(--hit);border:var(--hair) solid #006ec5;border-radius:2.4cqw}
+      }
+      .nt-auth-buttons {
+        display:grid;width:100%;gap:2cqw;
+        > span {
+          background:#006dc7;display:grid;place-items:center;min-height:var(--hit);border-radius:2.4cqw;
+          &:nth-child(2) {background:#4285f4;margin-top:1.6cqw}
+          &:nth-child(3) {background:#455d94}
+          &:nth-child(4) {background:black}
+        }
+      }
+    }
+  }
+  .nt-hand .nt-print,&.product-phone .nt-print {background-image:var(--sheet)}
+}

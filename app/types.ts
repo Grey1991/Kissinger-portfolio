@@ -27,7 +27,7 @@ export interface Education {
 // 内容区块类型
 export interface ContentSection {
   id: string;
-  type: 'text-block' | 'image' | 'video' | 'video-cta' | 'image-masonry' | 'gallery' | 'stats-grid' | 'feature-list' | 'impact' | 'scrollytelling' | 'carousel-3d' | 'process-steps' | 'product-users' | 'survey-tabs' | 'hub-highlights-tabs' | 'info-cards' | 'chat-interview' | 'dual-image' | 'needs-list' | 'flow-images' | 'features-interactive' | 'next-steps' | 'wrapup-section' | 'flip-cards' | 'strategy-roadmap' | 'interactive-flow' | 'testing-refinement' | 'context-panel' | 'requirements-list' | 'structure-cards' | 'react-component' | 'reflection-dual' | 'feature-showcase' | 'hud-ribbon' | 'ecosystem-diagram' | 'console-nav' | 'before-after-slider' | 'hotspot-doc' | 'incident-scenario' | 'goals-interactive' | 'pattern-cards' | 'safety-rails' | 'problem-goal' | 'deliverables-circuit' | 'editorial-list' | 'artifact-delivery' | 'responsive-device' | 'qa-console' | 'video-multi';
+  type: 'text-block' | 'image' | 'video' | 'video-cta' | 'image-masonry' | 'gallery' | 'stats-grid' | 'feature-list' | 'impact' | 'scrollytelling' | 'carousel-3d' | 'process-steps' | 'product-users' | 'survey-tabs' | 'hub-highlights-tabs' | 'info-cards' | 'chat-interview' | 'dual-image' | 'needs-list' | 'flow-images' | 'features-interactive' | 'next-steps' | 'wrapup-section' | 'flip-cards' | 'strategy-roadmap' | 'interactive-flow' | 'testing-refinement' | 'context-panel' | 'requirements-list' | 'structure-cards' | 'react-component' | 'reflection-dual' | 'feature-showcase' | 'hubx-study' | 'incident-scenario' | 'goals-interactive' | 'pattern-cards' | 'safety-rails' | 'problem-goal' | 'deliverables-circuit' | 'editorial-list' | 'artifact-delivery' | 'responsive-device' | 'qa-console' | 'video-multi';
   title?: string;
   content?: string;
   highlight?: string;
@@ -198,47 +198,6 @@ export interface ContentSection {
       description: string;
     }>;
   };
-  consoleNav?: {
-    items: Array<{
-      navTitle: string;
-      tag: string;
-      displayTitle: string;
-      description: string;
-    }>;
-  };
-  beforeAfterSlider?: {
-    badge: string;
-    beforeImages: string[];
-    afterImages: string[];
-    beforeLabel: string;
-    afterLabel: string;
-    comparisons?: Array<{
-      label: string;
-      beforeImage: string;
-      afterImage: string;
-    }>;
-    improvements: Array<{
-      title: string;
-      description: string;
-      icon: React.ReactNode;
-    }>;
-  };
-  hotspotDoc?: {
-    imageSrc: string;
-    hotspots: Array<{
-      position: { top: string; left: string };
-      title: string;
-      description: string;
-      tooltipAlign?: 'left' | 'right';
-    }>;
-  };
-  safetyRails?: Array<{
-    risk: string;
-    guardrail: string;
-    image: string;
-    caption: string;
-    chips?: string[];
-  }>;
   eyebrow?: string;
   editorialItems?: Array<{
     icon: string;

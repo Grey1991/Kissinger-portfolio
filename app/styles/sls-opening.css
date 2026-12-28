@@ -1,0 +1,109 @@
+.portfolio-home .project-detail-modal[data-project] .sls-opening {
+  max-width:1240px;
+  padding-block:96px clamp(36px,4vw,56px);
+  .sls-opening-stage {
+    display:grid;grid-template-columns:42% 58%;align-items:center;isolation:isolate;
+    border-radius:28px;background:linear-gradient(110deg,#f5f2ed 40%,#ecebe5);
+    padding:clamp(30px,3.4vw,48px) clamp(28px,4vw,58px);color:#242320;
+  }
+  .sls-opening-label {
+    display:flex;align-items:center;gap:15px;font-size:14px;font-weight:550;color:var(--accent);
+  }
+  .case-opening-status {
+    margin:0;border-left:1px solid #d9cfc3;padding-left:15px;line-height:1.1;color:#455844;
+    > span {width:7px;height:7px;background:#56835a;box-shadow:0 0 0 3px #56835a15}
+  }
+  h2 {
+    position:relative;width:fit-content;margin:12px 0 24px;
+    font-size:clamp(54px,5.8vw,82px);line-height:1;letter-spacing:-.065em;font-weight:550;
+    svg {position:absolute;width:52%;right:-2%;bottom:-.15em;fill:none;stroke:#d29a55;stroke-width:3;stroke-linecap:round}
+  }
+  .sls-opening-purpose {
+    max-width:35ch;font-size:clamp(17px,1.45vw,21px);letter-spacing:-.02em;line-height:1.43;text-wrap:pretty;
+  }
+  .sls-opening-role {margin-top:10px;font-size:14px;line-height:1.5;color:#61594f}
+  .case-opening-link {margin-top:24px}
+  .sls-prints {position:relative;aspect-ratio:1.85;isolation:isolate}
+  .sls-prints button {
+    position:absolute;background:white;padding:1.25%;border-radius:5px;
+    box-shadow:0 2px 4px #40342512,0 12px 28px -5px #43351e38;cursor:zoom-in;
+    &:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
+    img {display:block;width:100%;height:auto}
+  }
+  .sls-patrol-print {
+    left:5%;top:0;width:48%;transform:rotate(-8deg);
+    span {display:block;aspect-ratio:1.15;overflow:hidden}
+    span img {height:111%;object-fit:cover;object-position:22% 0}
+    &::after {
+      content:"";position:absolute;top:-4%;left:28%;width:39%;height:13%;transform:rotate(3deg);
+      background:#e2d2adba;clip-path:polygon(1% 0,100% 0,99% 19%,100% 40%,99% 65%,100% 100%,0 98%,1% 82%,0 69%,1% 39%,0 26%);
+    }
+  }
+  .sls-device-print {right:0;bottom:-2%;width:64%;transform:rotate(5deg);aspect-ratio:1.43}
+  @media(max-width:760px) {
+    padding:84px 18px 34px;
+    .sls-opening-stage {grid-template-columns:1fr;gap:28px;padding:26px 22px 30px;border-radius:22px}
+    .sls-opening-label,.case-opening-status {font-size:13px}
+    h2 {font-size:clamp(46px,11vw,60px);margin:10px 0 18px}
+    .sls-opening-purpose {max-width:42ch;font-size:16px}
+    .sls-opening-role {margin-top:6px;font-size:13px}
+    .case-opening-link {margin-top:16px}
+    .sls-prints {width:100%;max-width:410px;justify-self:center}
+    .sls-patrol-print {left:0;width:51%}
+    .sls-device-print {width:67%}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    h2 path {stroke-dasharray:1;animation:sls-sign .82s .44s ease-out backwards}
+    .sls-prints button {transition:transform .56s cubic-bezier(.2,.8,.24,1),box-shadow .4s}
+    .sls-patrol-print {--spread:14%;animation:sls-unstack 1.2s .06s var(--sls-ease) backwards}
+    .sls-device-print {--spread:-12%;animation:sls-unstack 1.32s .18s var(--sls-ease) backwards}
+    .case-opening-link svg {transition:transform .28s}
+    .case-opening-link:is(:hover,:focus-visible) svg {transform:translateY(3px)}
+    .sls-prints button:is(:hover,:focus-visible) {box-shadow:0 4px 6px #40342512,0 20px 34px -6px #43351e42}
+    .sls-patrol-print:is(:hover,:focus-visible) {transform:translate(-7%,-5%) rotate(-11deg)}
+    .sls-prints:has(.sls-patrol-print:is(:hover,:focus-visible)) .sls-device-print {transform:translate(3%,4%) rotate(7deg)}
+    .sls-device-print:is(:hover,:focus-visible) {transform:translateY(-4%) rotate(1deg)}
+    .sls-prints:has(.sls-device-print:is(:hover,:focus-visible)) .sls-patrol-print {transform:translate(-3%,-2%) rotate(-10deg)}
+  }
+}
+@keyframes sls-sign {from {stroke-dashoffset:1} to {stroke-dashoffset:0}}
+@keyframes sls-unstack {from {opacity:0;transform:translate(var(--spread),14%) rotate(0) scale(.9)}}
+
+/* Match the two prints to each composition while keeping the full image in the viewer. */
+.portfolio-home .project-detail-modal[data-project]:not([data-project="slshub"]) .sls-opening {
+  .sls-opening-stage {container-type:inline-size}
+  header {min-width:0}
+  .sls-opening-label {flex-wrap:wrap;gap:8px 12px;line-height:1.4}
+  .case-opening-status {color:#765337;padding-left:12px;font-size:13px}
+  .case-opening-status > span {background:#b1783b;box-shadow:0 0 0 3px #b1783b15}
+  h2 {font-size:min(var(--case-title,7.4cqw),82px)}
+  .sls-opening-purpose {padding-right:14px}
+  .sls-patrol-print span img {height:100%;object-position:var(--print-position,center)}
+  .sls-device-print {
+    overflow:hidden;
+    img {position:absolute;inset:2.8% 1.95%;width:96.1%;height:94.4%;object-fit:cover;object-position:var(--product-position,center)}
+  }
+  .case-prototype-link {display:flex;align-items:center;gap:6px;width:fit-content;min-height:36px;margin-top:6px;color:var(--accent);font-size:14px;font-weight:550}
+  .case-prototype-link:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
+  @container (max-width:865px) {
+    .sls-opening-label {display:grid}
+    .case-opening-status {border:0;padding-left:2px}
+  }
+  @media(max-width:760px) {
+    .sls-opening-label {display:flex;column-gap:16px}
+    .sls-opening-purpose {padding-right:0}
+    h2 {font-size:min(var(--mobile-title,14cqw),60px)}
+  }
+}
+.portfolio-home .project-detail-modal {
+  &[data-project="surfguard"] {--print-position:4% 50%}
+  &[data-project="memberjoin"] {--case-title:6.7cqw;--print-position:37% 50%}
+  &[data-project="hubx"] {--print-position:25% 50%}
+  &[data-project="courtcanva"] {--case-title:6.9cqw;--print-position:50% 0%;--product-position:left center}
+  &[data-project="surfcom"] {--case-title:5.45cqw;--mobile-title:12.4cqw;--print-position:0% center;--product-position:50% 84%}
+  &[data-project="nootee"] {--print-position:82% center;--product-position:50% 80%}
+  &[data-project="jrfood"] {
+    --case-title:6cqw;--print-position:center 0%;--product-position:center 85%;
+    .sls-patrol-print img {scale:1.13;transform-origin:50% 0}
+  }
+}

@@ -380,7 +380,6 @@
 .case-opening-screen.case-screen-dashboard-widgets { background: #f5f4f2; }
 .case-widget-excerpts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: 30px; padding: 40px; width: 100%; }
 .case-opening-screen .case-widget-excerpts img { height: auto; }
-.case-screen-enlarge { position: absolute; display: inline-flex; align-items: center; gap: 7px; right: 12px; bottom: 12px; min-height: 32px; padding: 6px 9px; border-radius: 5px; border: 1px solid #ffffff26; color: #f2eff8; background: #0b111dec; font-size: 11px; }
 .case-opening-figure figcaption { margin-top: 12px; max-width: 70ch; color: #a5aebe; font-size: 12px; line-height: 1.6; }
 .case-opening-figure figcaption a { color: #c6bbff; text-decoration: underline; text-underline-offset: 3px; }
 .case-opening :is(a, button):focus-visible, .case-workspace-coverage :is(a, button):focus-visible { outline: 2px solid #c6bbff; outline-offset: 4px; }

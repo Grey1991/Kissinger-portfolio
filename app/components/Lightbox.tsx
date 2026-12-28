@@ -1,10 +1,10 @@
 'use client';
 
 import { PortfolioImage } from './ui/PortfolioImage';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAccessibleDialog } from '../hooks/useAccessibleDialog';
 import { createPortal } from 'react-dom';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ZoomIn, ZoomOut } from 'lucide-react';
 
 interface LightboxProps {
   isOpen: boolean;
@@ -15,6 +15,7 @@ interface LightboxProps {
   onPrev?: () => void;
   caption?: string;
   alt?: string;
+  inspectWidth?: number;
 }
 
 export default function Lightbox({
@@ -25,8 +26,10 @@ export default function Lightbox({
   onNext,
   onPrev,
   caption,
+  inspectWidth,
   alt = 'Enlarged image'
 }: LightboxProps) {
+  const [zoomed, setZoomed] = useState(false);
   const dialogRef = useRef<HTMLDivElement>(null);
   useAccessibleDialog(dialogRef, isOpen, onClose);
 
@@ -62,6 +65,36 @@ export default function Lightbox({
       onClick={onClose}
       style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0 }}
     >
+      {inspectWidth ? <div className="absolute inset-0 flex flex-col items-center py-3 gap-3 cursor-default">
+        <div className="flex items-center gap-4 text-sm text-white" onClick={event => event.stopPropagation()}>
+          <button type="button" className="flex gap-2 items-center rounded-full bg-white/15 px-4 py-2.5 hover:bg-white/25"
+            aria-pressed={zoomed} onClick={() => setZoomed(!zoomed)}>
+            {zoomed ? <ZoomOut size={17}/> : <ZoomIn size={17}/>}{zoomed ? 'Fit screen' : 'Zoom in'}
+          </button>
+          <button type="button" aria-label="Close" className="rounded-full p-2.5 bg-white/15 hover:bg-white/25" onClick={onClose}><X size={20}/></button>
+        </div>
+        <div key={`${currentIndex}-${zoomed}`} className="w-full min-h-0 flex-1 overflow-auto overscroll-contain flex"
+          role="region" aria-label={alt} tabIndex={zoomed ? 0 : -1}>
+          <PortfolioImage original src={currentImage} alt={alt} loading="eager"
+            className="m-auto shrink-0 h-auto object-contain"
+            style={zoomed ? { width: inspectWidth, maxWidth: 'none', cursor: 'zoom-out' }
+              : { maxWidth: '96%', maxHeight: '100%', cursor: 'zoom-in' }}
+            onClick={event => { event.stopPropagation(); setZoomed(!zoomed); }}/>
+        </div>
+        {hasMultipleImages && onPrev && onNext && (
+          <div className="flex shrink-0 items-center gap-4 text-sm text-white" onClick={event => event.stopPropagation()}>
+            <button type="button" aria-label="Previous image" onClick={onPrev}
+              className="grid size-11 place-items-center rounded-full bg-white/15 hover:bg-white/25">
+              <ChevronLeft size={22}/>
+            </button>
+            <span className="min-w-16 text-center tabular-nums" aria-live="polite">{currentIndex + 1} / {images.length}</span>
+            <button type="button" aria-label="Next image" onClick={onNext}
+              className="grid size-11 place-items-center rounded-full bg-white/15 hover:bg-white/25">
+              <ChevronRight size={22}/>
+            </button>
+          </div>
+        )}
+      </div> : <>
       <div className="relative w-full h-full flex items-center justify-center" onClick={(e) => e.stopPropagation()}>
         <div className="relative">
           <PortfolioImage original
@@ -120,6 +153,7 @@ export default function Lightbox({
           </div>
         </div>
       </div>
+      </>}
     </div>
   );
 

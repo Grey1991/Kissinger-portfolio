@@ -16,7 +16,7 @@ export const SURFGUARD_FORM_EVIDENCE: {
   context: {
     src: '/surfguard/Prototype - Operational Menu.png',
     label: 'Operational scope · menu prototype',
-    alt: 'SurfGuard menu prototype grouping Members, Education, Patrols, Reports, Org Management including Officers, and System Administration',
+    alt: 'SurfGuard menu with Members, Education, Patrols, Report, Org Management, Nippers, System Administration, Maintenance and ABSAMP',
     caption: 'The menu shows the wider operational scope: member tasks, education, patrols, reporting and organisation management, including Officers. This is the original prototype view.',
     source: { label: 'View the menu prototype', url: `${prototype}&node-id=36365-1519657&starting-point-node-id=36365%3A1519657` },
   },

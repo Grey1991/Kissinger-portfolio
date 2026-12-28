@@ -1,0 +1,168 @@
+.studio-portfolio {
+  .practice {
+    max-width:1150px;margin-top:clamp(104px,12vw,184px);scroll-margin-top:clamp(12px,4vh,40px);
+    --pencil:#b95150;
+    --sketch-ease:cubic-bezier(.18,.77,.26,1);
+    h2 {margin:0 0 clamp(33px,4vw,58px);font-size:clamp(34px,3.6vw,50px);line-height:1.12;letter-spacing:-.06em;text-wrap:balance}
+    h2 em {position:relative;white-space:nowrap;font:italic 1.14em/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+    h2 svg {position:absolute;width:102%;height:.26em;bottom:-.05em;left:0;stroke:var(--pencil);stroke-width:2.4;stroke-linecap:round;fill:none}
+    h3 {display:flex;align-items:center;gap:22px;font-size:clamp(18px,1.55vw,22px);font-weight:550;letter-spacing:-.04em;color:var(--ink)}
+    h3::after {content:"";height:1px;background:var(--line);flex:1}
+    ul {list-style:none;padding:0}
+  }
+  .pencil-filter {position:absolute;pointer-events:none}
+  .practice-map {
+    --row-gap:clamp(50px,4.2vw,62px);
+    --pic:clamp(96px,10.25vw,128px);
+    display:grid;position:relative;isolation:isolate;mix-blend-mode:multiply;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:var(--row-gap);
+    margin:clamp(36px,3.8vw,52px) 0 0;
+    li {position:relative;min-width:0;display:flex;flex-direction:column;align-items:center}
+    li:nth-child(n+5) {grid-row:2;grid-column:calc(8 - var(--order));--direction:-1}
+    button {
+      display:flex;flex-direction:column;align-items:center;gap:13px;min-width:0;width:90%;padding:0;border-radius:12px;
+      font:500 clamp(15px,1.36vw,18px)/1.26 "DM Sans",sans-serif;letter-spacing:-.026em;text-align:center;
+      span {text-wrap:balance;max-width:24ch;min-height:2lh;align-content:center}
+      &:is(:focus-visible,[aria-expanded=true]) {color:var(--accent)}
+    }
+    .practice-notes {
+      width:88%;max-width:31ch;margin-top:9px;text-align:center;text-wrap:balance;
+      color:#555650;font-size:clamp(14px,1.17vw,15px);letter-spacing:-.012em;line-height:1.42;
+    }
+    .practice-support {
+      margin-top:8px;color:#336457;font-weight:500;
+      svg {display:inline-block;vertical-align:-.15em;width:1.1em;height:1.1em;margin-right:.28em;fill:#c2ddcf;stroke:currentColor;stroke-width:1.55;stroke-linejoin:round}
+    }
+    .practice-art {
+      height:var(--pic);overflow:visible;width:100%;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;
+      color:#473c33;stroke-width:2.15;filter:url(#practice-pencil);pointer-events:none;
+      .soft-ink {stroke:#857462;stroke-width:1.7}
+    }
+    .practice-end {
+      pointer-events:none;--order:7;
+      img {width:calc(var(--pic) * 1.75);height:auto;mix-blend-mode:multiply;transform-origin:76% 63%}
+    }
+    .design-prompt {
+      position:absolute;bottom:calc(100% - 6px);z-index:1;pointer-events:none;opacity:0;visibility:hidden;
+      color:var(--cocoa);width:max-content;max-width:95%;font-size:14px;font-weight:500;text-align:center;text-wrap:balance;
+      border-radius:13px;border:1px solid #dfc7ad;padding:8px 14px;background:#fff8ee;box-shadow:0 4px 16px #47372410;
+      &::after {
+        content:"";position:absolute;left:48%;bottom:-6px;width:11px;height:11px;rotate:45deg;
+        background:inherit;border:solid #dfc7ad;border-width:0 1px 1px 0;
+      }
+    }
+    button[aria-expanded=true]+.design-prompt {visibility:visible;opacity:1}
+  }
+  .practice-thread {
+    position:absolute;left:0;right:0;top:calc(var(--pic) * .5);height:calc(100% + var(--row-gap));
+    transform:scaleX(var(--direction,1));pointer-events:none;z-index:-1;
+    --edge:calc(.38 * var(--pic));
+    svg {position:absolute;left:calc(50% + var(--edge));overflow:visible;fill:none;stroke:#c46762;stroke-width:1.2;stroke-linecap:round}
+    .across {height:calc(1.14 * var(--pic));width:calc(100% - var(--edge) - var(--end,var(--edge)));translate:0 -50%}
+    .bend {height:100%;width:calc(62% - var(--edge));display:none}
+  }
+  .practice-map li:first-child .practice-thread {--edge:calc(.28 * var(--pic));--end:calc(.46 * var(--pic))}
+  .practice-map li:nth-child(2) .practice-thread {--edge:calc(.44 * var(--pic))}
+  .practice-map li:nth-child(7) .practice-thread {--end:calc(.45 * var(--pic));z-index:1}
+  .practice-map li:nth-child(4) .practice-thread {
+    .across {display:none}
+    .bend {display:block}
+  }
+  .tool-shelf {
+    margin-top:clamp(44px,5.4vw,72px);
+    ul {display:grid;grid-template-columns:repeat(9,1fr);gap:8px;margin-top:32px}
+    li {display:flex;align-items:center;flex-direction:column;gap:13px;font-size:14px;line-height:1.2;letter-spacing:-.015em;text-align:center;color:#494945}
+  }
+  .tool-mark {
+    display:grid;place-items:center;width:clamp(49px,4.65vw,64px);aspect-ratio:1;border-radius:25%;background:white;
+    box-shadow:inset 0 1px 1px #ffffff45,inset 0 0 0 1px #331e0d14,0 2px 3px #3024150d,0 7px 15px -6px #38221126;
+    font-size:clamp(25px,2.3vw,33px);font-weight:650;letter-spacing:-.055em;
+    img {width:60%;height:60%;object-fit:contain}
+    &[data-tool=Figma] {background:#222;img {width:70%;height:70%}}
+    &[data-tool="Adobe Photoshop"] {background:#001e36;color:#31a8ff}
+    &[data-tool="Adobe Illustrator"] {background:#330000;color:#ff9a00}
+    &[data-tool=Codex] {overflow:hidden;img {height:100%;width:100%}}
+  }
+}
+
+@media(max-width:960px) {
+  .studio-portfolio .tool-shelf li {font-size:13px}
+}
+@media(max-width:760px) {
+  .studio-portfolio .practice {
+    max-width:540px;
+    h2 {font-size:clamp(30px,7.8vw,40px)}
+    .practice-map {
+      --row-gap:50px;--pic:clamp(81px,22vw,114px);
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      li:nth-child(n) {grid-column:auto;grid-row:auto;--direction:1}
+      li:is(:nth-child(3),:nth-child(7)) {grid-column:2;--direction:-1}
+      li:is(:nth-child(4),:nth-child(8)) {grid-column:1;--direction:-1}
+      li:is(:nth-child(3),:nth-child(4)) {grid-row:2}
+      li:is(:nth-child(7),:nth-child(8)) {grid-row:4}
+      li:nth-child(even) .practice-thread {
+        .across {display:none}
+        .bend {display:block;width:calc(50% + 10px - var(--edge))}
+      }
+      .practice-thread svg {stroke-width:1.5px}
+      button {font-size:clamp(13px,3.7vw,16px);gap:8px}
+      .practice-notes {font-size:clamp(13px,3.45vw,15px);width:91%;margin-top:7px}
+      .practice-support {margin-top:6px}
+      .design-prompt {font-size:12px;padding:6px 8px;bottom:calc(100% - 5px)}
+    }
+    .tool-shelf ul {grid-template-columns:repeat(3,1fr);row-gap:26px;margin-top:26px}
+    .tool-shelf li {gap:9px}
+    .tool-mark {width:52px}
+  }
+}
+@media(max-width:380px) {
+  .studio-portfolio .cv-link svg {display:none}
+  .studio-portfolio .practice h2 {font-size:clamp(24px,8vw,30px)}
+  .studio-portfolio .practice-map button span {min-height:3lh}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .studio-portfolio .practice {
+    h2[data-entered] path {stroke-dasharray:1;animation:practice-trace .9s .12s var(--sketch-ease) both}
+    .practice-map li[data-entered] :is(button,img,.practice-notes),.tool-shelf[data-entered] li {
+      animation:practice-rise .56s calc(.08s * var(--order)) var(--sketch-ease) both
+    }
+    li[data-entered] .practice-thread path {stroke-dasharray:1;animation:practice-trace .8s calc(.11s * var(--order)) var(--sketch-ease) both}
+    .tool-mark,.practice-art,.design-prompt {transition:transform .44s var(--sketch-ease),opacity .18s}
+    .design-prompt {transform:translateY(7px) scale(.96)}
+    .practice-map button[aria-expanded=true]+.design-prompt {transform:none}
+    .practice-map button[aria-expanded=true] .practice-art {transform:rotate(-3deg) scale(1.08)}
+    .practice-art :is(.pointer,.handset,.component-tile,.pencil,.chart-bar) {transform-box:fill-box;transform-origin:center}
+    .practice-map li[data-visible] {
+      .lens {animation:practice-scan 3.8s ease-in-out both}
+      .route path,.qa-tick {stroke-dasharray:1;animation:practice-trace 1.5s .48s ease-out both}
+      .pointer {animation:practice-press 2.5s .35s both}
+      .handset {animation:practice-shift 1.2s .45s var(--sketch-ease) both}
+      .component-tile {animation:practice-drop 1.35s .6s var(--sketch-ease) both}
+      .chart-bar {transform-origin:bottom;animation:practice-bars 1s .7s var(--sketch-ease) both}
+      .chart-bar:nth-of-type(odd) {animation-delay:.9s}
+      .qa-tick {animation-duration:.5s;animation-delay:.95s}
+      g:nth-of-type(2) .qa-tick {animation-delay:1.24s}
+      g:nth-of-type(3) .qa-tick {animation-delay:1.58s}
+      .pencil {animation:practice-write 1.9s ease-in-out both}
+    }
+    @media(hover:hover) {
+      .tool-shelf li:hover .tool-mark {transform:translateY(-9px) scale(1.18) rotate(-4deg)}
+      .tool-shelf li:has(+li:hover) .tool-mark,.tool-shelf li:hover+li .tool-mark {transform:translateY(-3px) scale(1.06)}
+    }
+    @supports (animation-timeline:view()) {
+      .practice-map .practice-end[data-entered] img {
+        animation:practice-rise .56s .56s var(--sketch-ease) both,practice-roll linear both;
+        animation-timeline:auto,view();
+        animation-range:normal,entry 0% exit 85%;
+      }
+    }
+  }
+}
+@keyframes practice-rise {from {opacity:0;translate:0 15px}}
+@keyframes practice-trace {from {stroke-dashoffset:1}to {stroke-dashoffset:0}}
+@keyframes practice-scan {0%,100% {translate:0}35% {translate:-24px -8px}70% {translate:6px 3px}}
+@keyframes practice-press {0%,100% {translate:0}25% {translate:10px 12px}50% {translate:0;scale:.8}70% {scale:1.04}}
+@keyframes practice-shift {from {translate:22px 6px;rotate:7deg}}
+@keyframes practice-drop {from {translate:13px -30px;rotate:-14deg}70% {translate:-2px 2px}}
+@keyframes practice-bars {from {scale:1 .15}}
+@keyframes practice-write {0%,44% {translate:-28px -40px}65% {translate:-16px -20px}90% {translate:-9px 2px}}
+@keyframes practice-roll {from {rotate:-5deg}to {rotate:4deg}}

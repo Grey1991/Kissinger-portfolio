@@ -1,127 +1,78 @@
 'use client';
 
-import React, { useState } from 'react';
-import Image from 'next/image';
-import { Shield, AlertTriangle } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { HandoverDemo } from './projects/SurfComHandover';
+import { handoverEvidence, operatorDecisions } from '../data/safetyRailsData';
+import { responseSteps, surfScreen } from '../data/surfcom-study';
+import { PortfolioImage } from './ui/PortfolioImage';
+import { EnlargeIcon } from './ui/EnlargeIcon';
 import Lightbox from './Lightbox';
-
-interface SafetyRailCard {
-  risk: string;
-  guardrail: string;
-  image: string;
-  caption: string;
-  chips?: string[];
-}
+import '../styles/surfcom-testing.css';
 
 interface SafetyRailsProps {
-  cards: SafetyRailCard[];
   onLightboxChange?: (isOpen: boolean) => void;
 }
 
-const SafetyRails: React.FC<SafetyRailsProps> = ({ cards, onLightboxChange }) => {
-  const [selectedImageIndex, setSelectedImageIndex] = useState<number>(-1);
-
-  const openImage = (index: number) => {
-    setSelectedImageIndex(index);
-    onLightboxChange?.(true);
-  };
-
-  const closeImage = () => {
-    setSelectedImageIndex(-1);
-    onLightboxChange?.(false);
-  };
-
-  const nextImage = () => {
-    setSelectedImageIndex((prev) => (prev + 1) % cards.length);
-  };
-
-  const prevImage = () => {
-    setSelectedImageIndex((prev) => (prev - 1 + cards.length) % cards.length);
-  };
-
-  return (
-    <div className="space-y-8">
-      {/* Title and Note */}
-      <div className="space-y-3">
-        <h3 className="case-study-heading text-2xl font-bold text-white mb-8 flex items-center gap-3">
-          <span className="w-8 h-[2px] bg-purple-500 inline-block"/> Risk Scenarios &amp; Solutions
-          <span className="ml-2 px-3 py-1 text-xs font-normal text-gray-400 bg-gray-800/50 border border-gray-700/50 rounded-full">
-            Post-testing iteration
-          </span>
-        </h3>
-        <p className="text-sm text-gray-400 italic">
-          These solutions were refined through usability feedback and design iteration. Prototype only — not yet implemented.
-        </p>
-      </div>
-
-      {/* 6-Card Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {cards.map((card, index) => (
-          <div
-            key={index}
-            className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 space-y-5 hover:bg-white/[0.07] transition-all duration-300"
-          >
-            {/* Risk Section */}
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-red-500/10 border border-red-500/20 rounded-md text-xs font-medium text-red-400">
-                  <AlertTriangle size={12} />
-                  Risk
-                </span>
-              </div>
-              <p className="text-sm text-gray-300 leading-relaxed">
-                {card.risk}
-              </p>
-            </div>
-
-            {/* Solution Section */}
-            <div className="space-y-2">
-              <div className="flex items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-500/10 border border-emerald-500/20 rounded-md text-xs font-medium text-emerald-400">
-                  <Shield size={12} />
-                  Solution
-                </span>
-              </div>
-              <p className="text-sm text-gray-300 leading-relaxed">
-                {card.guardrail}
-              </p>
-            </div>
-
-            {/* Supporting Screenshot */}
-            <div className="space-y-3 pt-2">
-              <div
-                className="relative w-full aspect-[16/10] rounded-lg overflow-hidden border border-white/10 cursor-pointer hover:border-white/20 transition-colors group"
-                onClick={() => openImage(index)}
-              >
-                <Image
-                  src={card.image}
-                  alt={card.caption}
-                  fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              </div>
-              <p className="text-xs text-gray-400 leading-relaxed">
-                {card.caption}
-              </p>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Lightbox */}
-      <Lightbox
-        isOpen={selectedImageIndex >= 0}
-        images={cards.map(card => card.image)}
-        currentIndex={selectedImageIndex >= 0 ? selectedImageIndex : 0}
-        onClose={closeImage}
-        onNext={nextImage}
-        onPrev={prevImage}
-        caption={selectedImageIndex >= 0 ? cards[selectedImageIndex].caption : ''}
-        alt="Risk scenario screenshot"
-      />
+function OperatorDecisions({ inspect }: { inspect: (index: number) => void }) {
+  return <section className="sc-decisions" aria-labelledby="sc-interrupt">
+    <h4 id="sc-interrupt" className="sc-check-title" data-case-motion="title">
+      When should SurfCom interrupt the operator?
+    </h4>
+    <div className="sc-decision-pair">
+      {operatorDecisions.map((item, index) => <article key={item.id} data-decision={item.id}>
+        <h5 data-case-motion="copy">
+          <span>{item.moment}</span>
+          <ArrowRight size={18} aria-hidden="true"/>
+          {item.action}
+        </h5>
+        <div data-case-motion="visual">
+          <button type="button" className="sc-shot" onClick={() => inspect(index)}
+            aria-label={'Enlarge ' + item.caption}>
+            <PortfolioImage src={surfScreen(item.workspace)} alt="" sizes="(max-width: 800px) 150vw, 1080px"/>
+            <span className="sc-feedback">
+              <PortfolioImage original src={item.image} alt={item.caption}/>
+            </span>
+            <EnlargeIcon/>
+          </button>
+        </div>
+        <p data-case-motion="copy">{item.reason}</p>
+      </article>)}
     </div>
-  );
-};
+  </section>;
+}
 
-export default SafetyRails;
+export default function SafetyRails({ onLightboxChange }: SafetyRailsProps) {
+  const [selected, setSelected] = useState(-1);
+  const dispatch = responseSteps[responseSteps.length - 1];
+  const evidence = [...handoverEvidence, ...operatorDecisions, { image: surfScreen(dispatch.image), caption: dispatch.alt }];
+  function inspect(index: number) {
+    setSelected(index);
+    onLightboxChange?.(index >= 0);
+  }
+  return <div className="sc-safety">
+    <h3 className="case-study-heading">What would you hand over at 15:48?</h3>
+    <p data-case-motion="copy">At Bondi Beach, the log showed a dispatch while the banner still showed an acknowledgement. Two operators looking at the same incident could give different answers.</p>
+    <div className="sc-proof">
+      <div className="sc-pair" data-case-motion="visual">
+        {handoverEvidence.map((item, index) => <div key={item.image}>
+          <h4><time>{item.time}</time> {item.title}</h4>
+          <button type="button" className="sc-shot" data-event={item.id}
+            aria-label={'Enlarge ' + item.caption} onClick={() => inspect(index)}>
+            <span className="sc-evidence-crop">
+              <PortfolioImage original loading="eager" src={item.image} alt={item.caption}/>
+            </span>
+            <EnlargeIcon/>
+          </button>
+        </div>)}
+      </div>
+      <HandoverDemo onInspect={() => inspect(evidence.length - 1)} suspended={selected >= 0}/>
+    </div>
+    <OperatorDecisions inspect={index => inspect(handoverEvidence.length + index)}/>
+    <Lightbox isOpen={selected >= 0} images={evidence.map(item => item.image)}
+      currentIndex={Math.max(0, selected)} onClose={() => inspect(-1)}
+      onNext={() => setSelected((selected + 1) % evidence.length)}
+      onPrev={() => setSelected((selected + evidence.length - 1) % evidence.length)}
+      caption={evidence[selected]?.caption} alt={evidence[selected]?.caption}/>
+  </div>;
+}

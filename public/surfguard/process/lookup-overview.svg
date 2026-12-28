@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1540" height="1000" viewBox="0 0 616 400" font-family="Helvetica Neue, Arial, sans-serif">
+  <title>Member lookup</title>
+  <desc>Open Find a Member from the menu. Use Quick View to check a search result before opening the full record or refining the search.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M1 1L6 4L1 7" fill="none" stroke="#885432" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="616" height="400" fill="#fffcf8"/>
+  <text x="24" y="43" font-weight="600" font-size="25" fill="#39291f">Member lookup</text>
+  <g fill="none" stroke="#885432" stroke-width="2" marker-end="url(#arrow)">
+    <path d="M167 117H210"/>
+    <path d="M367 117H410"/>
+    <path d="M488 164V220"/>
+    <path d="M411 268H364"/>
+    <path d="M215 268H168"/>
+    <path d="M289 330V350Q289 366 305 366H569Q588 366 588 347V135Q588 117 570 117H566" stroke-dasharray="6 5"/>
+  </g>
+  <g stroke="#c7ad96" stroke-width="1.6" fill="white">
+    <rect x="16" y="70" width="151" height="94" rx="15" fill="#f8e9d7"/>
+    <rect x="212" y="70" width="155" height="94" rx="15"/>
+    <rect x="412" y="70" width="152" height="94" rx="15"/>
+    <rect x="412" y="221" width="152" height="94" rx="15"/>
+    <path d="M289 206L363 268L289 330L215 268Z" fill="#fff5e7" stroke="#ac7853"/>
+    <rect x="16" y="221" width="151" height="94" rx="15" fill="#f8e9d7"/>
+  </g>
+  <g fill="none" stroke="#885432" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M79 91H104M79 100H104M79 109H104"/>
+    <circle cx="289" cy="94" r="7"/>
+    <path d="M275 113Q275 104 289 104T303 113"/>
+    <circle cx="485" cy="97" r="11"/>
+    <path d="M493 105L502 114"/>
+    <rect x="472" y="239" width="32" height="24" rx="3"/>
+    <path d="M491 239V263M478 247H485M478 254H482"/>
+    <rect x="75" y="239" width="33" height="24" rx="3"/>
+    <circle cx="85" cy="248" r="3"/>
+    <path d="M80 257Q85 250 90 257M96 248H103M96 254H101"/>
+  </g>
+  <g text-anchor="middle" font-size="17.5" font-weight="600" fill="#38291e">
+    <text x="91" y="143">Menu</text>
+    <text x="289" y="143">Find a Member</text>
+    <text x="488" y="143">Member Search</text>
+    <text x="488" y="294">Quick View</text>
+    <text x="289" y="264">Right<tspan x="289" dy="22">person?</tspan></text>
+    <text x="91" y="294">Member Details</text>
+    <text x="191" y="255" fill="#835030" font-size="17">Yes</text>
+    <text x="434" y="353" fill="#835030" font-size="18">No · Refine search</text>
+  </g>
+</svg>

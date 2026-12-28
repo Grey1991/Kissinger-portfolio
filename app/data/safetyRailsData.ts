@@ -1,46 +1,32 @@
-export interface SafetyRailCard {
-  risk: string;
-  guardrail: string;
-  image: string;
-  caption: string;
-  chips?: string[];
-}
+// The banner and event history are two parts of the same prototype.
+export const handoverEvidence = [
+  {
+    id: 'banner', time: '15:47', title: 'Banner · Acknowledged',
+    image: '/surfcom%20icems/last%20confirmed%20update.png',
+    caption: 'The pinned update shows Ambulance acknowledged at 15:47.',
+  },
+  {
+    id: 'history', time: '15:48', title: 'Event log · Dispatched',
+    image: '/surfcom%20icems/Key%20events%20+%20latest%20status.png',
+    caption: 'The same incident shows Dispatch at 15:48 in Key Events.',
+  },
+];
 
-export const safetyRailsData: SafetyRailCard[] = [
+// Pair the original feedback designs with their workspaces for the comparison.
+// The lightbox opens the unmodified component captures.
+export const operatorDecisions = [
   {
-    risk: "Acknowledgement is delayed or missing, leading to false assumptions.",
-    guardrail: "Persist \"awaiting acknowledgement\" state and keep the last confirmed update visibly pinned.",
-    image: "/surfcom%20icems/last%20confirmed%20update.png",
-    caption: "Pinned 'last confirmed update' and recency cues make acknowledgement uncertainty explicit."
+    id: 'create', moment: 'After creation', action: 'Keep working',
+    reason: 'I kept the queue visible and linked directly to the new incident.',
+    workspace: 'View ICEMS Summary',
+    image: '/surfcom%20icems/Light%20Toast.png',
+    caption: 'Creation notice with a link to the new ICEMS incident.',
   },
   {
-    risk: "Updates arrive out of order, causing confusion about what's current.",
-    guardrail: "Chronological log with latest-state emphasis to prevent stale decisions.",
-    image: "/surfcom%20icems/Key%20events%20+%20latest%20status.png",
-    caption: "Key events + latest status reduce reliance on reading the full message history."
+    id: 'close', moment: 'Before closure', action: 'Confirm first',
+    reason: 'I added a final check because closing an incident also notifies every assigned unit.',
+    workspace: 'View Incident Details',
+    image: '/surfcom%20icems/Close%20Incident%20Confirm.png',
+    caption: 'Close Incident confirmation explaining who will be notified, with Cancel and Close Incident actions.',
   },
-  {
-    risk: "Non-standard callers or channels create inconsistent data capture.",
-    guardrail: "Provide fast structured entry paths and prevent \"free text everywhere\" drift.",
-    image: "/surfcom%20icems/Caller%20modes.png",
-    caption: "Caller modes (Radio/Public/Agency) guide structured capture while keeping entry fast."
-  },
-  {
-    risk: "High-stress actions lead to accidental clicks (ack/close).",
-    guardrail: "Single primary action + clear confirmation hierarchy for critical moments.",
-    image: "/surfcom%20icems/Close%20Incident%20Confirm.png",
-    caption: "Destructive action separated and confirmed to reduce accidental closure."
-  },
-  {
-    risk: "Context switching between incident details and comms causes missed information.",
-    guardrail: "Keep coordination history attached to the incident context, with clear recency cues.",
-    image: "/surfcom%20icems/Split%20view.png",
-    caption: "Split view keeps incident context and communication trail visible together."
-  },
-  {
-    risk: "Handovers happen mid-incident; missing context slows continuity.",
-    guardrail: "Preserve an audit-like trail of key actions and messages for rapid re-orientation.",
-    image: "/surfcom%20icems/Incident%20recap.png",
-    caption: "Incident recap + key events support rapid re-orientation during handover."
-  }
 ];

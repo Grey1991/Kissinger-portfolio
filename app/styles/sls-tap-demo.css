@@ -1,0 +1,146 @@
+.portfolio-home .project-detail-modal[data-project="slshub"] #hub-research .research-plan .tap-demo {
+  container-type:inline-size;position:relative;isolation:isolate;min-width:0;width:100%;aspect-ratio:2.35;
+  border-radius:11px;border:1px solid var(--rule);overflow:clip;background:var(--cream);color:var(--cocoa);
+  display:grid;grid-template-rows:auto 1fr auto;
+  button {display:flex;align-items:center;justify-content:center;color:inherit;gap:5px}
+  button:focus-visible {outline-offset:-2px;z-index:3}
+  .tap-tools,.tap-caption {display:flex;align-items:center;font-size:clamp(12px,2.85cqw,14px);font-weight:550;line-height:1.2}
+  .tap-tools {
+    padding:0 2cqw;height:clamp(32px,8cqw,41px);gap:1.8cqw;border-bottom:1px solid var(--rule);
+    > div {display:flex;background:var(--surface);border-radius:99px;padding:2px}
+    button {height:clamp(24px,5.8cqw,30px);padding:0 2.7cqw;border-radius:99px}
+    button:hover {color:var(--accent);background:var(--latte)}
+    [aria-pressed=true] {background:white;color:var(--cocoa);box-shadow:0 1px 4px #58351429}
+    .tap-play {margin-left:auto;padding-inline:1.6cqw}
+    .tap-play svg {width:1em;height:1em}
+    .tap-expand {padding:0;aspect-ratio:1;cursor:zoom-in}
+    .preview-enlarge {inset:0;width:100%;height:100%}
+    .preview-enlarge svg {width:54%;height:54%}
+  }
+  .tap-caption {
+    height:clamp(22px,5.4cqw,28px);justify-content:center;gap:.5em;border-top:1px solid var(--rule);
+    svg {width:1.1em;height:1.1em}
+    button {text-decoration:underline;text-underline-offset:2px;height:100%;padding-inline:.5em}
+  }
+  &[data-step=accident] .tap-caption {color:#91391f;background:#fbe9df}
+  &:is([data-step=stayed],[data-step=view]) .tap-caption {color:#285d3b;background:#e6f1e8}
+  .tap-window {
+    container-type:size;position:relative;overflow:clip;user-select:none;
+    background-color:var(--surface);
+  }
+  .tap-progress {
+    position:absolute;top:50%;left:13%;transform:translate(-50%,-50%);width:23%;text-align:center;text-wrap:balance;line-height:1.2;
+    display:grid;justify-items:center;gap:clamp(3px,1.4cqw,7px);font-size:clamp(10px,2.7cqw,14px);font-weight:550;
+    svg {width:clamp(15px,5cqw,26px);height:auto;stroke-width:1.7;color:var(--accent)}
+    span {display:flex;gap:3px}
+    i {width:clamp(8px,3cqw,16px);height:3px;border-radius:9px;background:var(--rule)}
+    [data-current=true] {background:var(--accent)}
+  }
+  .tap-phone {
+    position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(48cqw,205cqh);height:100%;
+    box-shadow:0 0 0 1px #46301e12,0 5px 19px #50371d26;background:#efefef;overflow:clip;
+  }
+  /* Preserve the full 320px screen width, excluding the export's 18px shadow on each side.
+     Pin the original app bar above the scrolling 1027px list. */
+  .tap-list,.tap-record {position:absolute;inset:0;width:100%;height:100%}
+  .tap-track {position:relative;aspect-ratio:320/1027;transform:translateY(-15.6%);--row:21.5%}
+  .tap-list img {width:111.25%;left:-5.625%;top:0;pointer-events:none}
+  .tap-header {position:absolute;inset:0 0 auto;aspect-ratio:320/50;overflow:clip;pointer-events:none}
+  .tap-header img {top:-56%}
+  [data-result="2"] .tap-track {transform:translateY(-41%);--row:46.8%}
+  [data-result="3"] .tap-track {transform:translateY(-66.3%);--row:72.1%}
+  .tap-card,.tap-eye {position:absolute;border-radius:1cqw}
+  /* The visible hit area starts just below the app bar. Keep the full outline moving with the list. */
+  .tap-card {left:10%;top:var(--row);width:80%;height:min(24.6%,calc(100cqh - 5.8%))}
+  .tap-eye {
+    left:80.5%;top:calc(var(--row) + 2.7%);width:max(15%,26px);aspect-ratio:1;transform:translate(-50%,-50%);
+    &::after {content:"";width:clamp(11px,5.5cqw,30px);aspect-ratio:1;border-radius:30%}
+  }
+  .tap-record {overflow:clip;background:#efefef;transform:translateX(100%);visibility:hidden}
+  .tap-record img {width:100%;left:0;top:0;transform:translateY(-2.66%)}
+  .tap-record:enabled {transform:none;visibility:visible}
+  &[data-mode=Before] .tap-card::before {
+    content:"";position:absolute;inset:0 0 auto;aspect-ratio:256/253;pointer-events:none;
+    border-radius:inherit;background:#d9823910;box-shadow:inset 0 0 0 1.5px #bd6e42;
+  }
+  &[data-mode=After] .tap-eye::after {box-shadow:0 0 0 1.5px #38744a,0 0 0 4px #38854e27}
+  .tap-card:active,.tap-eye:active {background:#1953ac33}
+  &[data-step=accident] .tap-window {background:#fae7dc}
+  &:is([data-step=glide],[data-step=stayed],[data-step=view]) .tap-window {background:#e5eee7}
+  &[data-step=accident] .tap-progress svg {color:#a34c2e}
+  &[data-mode=After] .tap-progress {color:#285d3b;svg {color:inherit} [data-current=true] {background:currentColor}}
+  .tap-hand {
+    position:absolute;left:54%;top:73%;width:clamp(28px,11cqw,62px);pointer-events:none;
+    transform:translate(24cqw,-28cqh) rotate(-23deg);transform-origin:0 0;
+    svg {position:absolute;top:0;left:0;width:100%;transform:translate(-17%,-10%);filter:drop-shadow(1px 4px 3px #59361d24)}
+    i {position:absolute;top:0;left:0;width:32%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#1953ac36;box-shadow:0 0 0 2px #aa673e;opacity:0}
+  }
+  &:is([data-step=accident],[data-step=view]) .tap-hand {opacity:0}
+  &[data-step=tap] .tap-hand {transform:none;i {opacity:1}}
+  @container (max-width:270px) {
+    .tap-tools,.tap-caption {font-size:11px}
+    .tap-progress {gap:2px;font-size:10px;line-height:1.15}
+    .tap-progress svg {display:none}
+    .tap-tools button {padding-inline:2cqw}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .tap-tools button,.tap-window,.tap-progress i {transition:background-color .35s}
+    .tap-record {transition:transform .4s var(--ease),visibility 0s .4s}
+    .tap-record:enabled {transition-delay:0s}
+    .tap-hand {transition:opacity .24s}
+    &[data-playing=true][data-step=accident] .tap-hand {animation:sls-lift .4s ease-out both}
+    &[data-step=scroll] {
+      .tap-track {animation:sls-list-swipe 1.65s both}
+      .tap-hand {animation:sls-first-swipe 1.65s both}
+      .tap-hand i {animation:sls-contact 1.65s both}
+    }
+    &[data-step=tap] .tap-hand {
+      animation:sls-press .48s both;
+      i {animation:sls-ripple .48s ease-out both}
+    }
+    &[data-step=glide] {
+      .tap-track {animation:sls-list-glide 1.25s both}
+      .tap-hand {animation:sls-next-swipe 1.25s both}
+      .tap-hand i {animation:sls-contact 1.25s both}
+    }
+  }
+}
+/* The list follows the fingertip during contact, then coasts as the hand lifts. */
+@keyframes sls-list-swipe {
+  0%,24% {transform:translateY(-15.6%);animation-timing-function:cubic-bezier(.42,0,.8,.6)}
+  54% {transform:translateY(calc(-15.6% - 48cqh));animation-timing-function:cubic-bezier(.13,.68,.24,1)}
+  100% {transform:translateY(-41%)}
+}
+@keyframes sls-first-swipe {
+  0% {transform:translate(24cqw,-28cqh) rotate(-23deg)}
+  24% {transform:none;animation-timing-function:cubic-bezier(.42,0,.8,.6)}
+  54% {transform:translate(-1.2cqw,-48cqh) rotate(-6deg)}
+  70% {transform:translate(3cqw,-51cqh) rotate(-14deg) scale(1.06)}
+  100% {transform:translate(1cqw,-3cqh) rotate(-4deg)}
+}
+@keyframes sls-contact {0%,22%,58%,100% {opacity:0} 26%,52% {opacity:.85}}
+@keyframes sls-press {
+  from {transform:translate(1cqw,-3cqh) rotate(-4deg)}
+  30%,65% {transform:scale(.95)}
+  to {transform:none}
+}
+@keyframes sls-lift {
+  from {opacity:1;transform:none}
+  to {opacity:0;transform:translate(9cqw,10cqh) rotate(-12deg)}
+}
+@keyframes sls-ripple {
+  0% {opacity:0;transform:translate(-50%,-50%) scale(.4)}
+  30% {opacity:1}
+  100% {opacity:0;transform:translate(-50%,-50%) scale(1.65)}
+}
+@keyframes sls-list-glide {
+  0%,24% {transform:translateY(-41%);animation-timing-function:cubic-bezier(.42,0,.8,.6)}
+  54% {transform:translateY(calc(-41% - 47cqh));animation-timing-function:cubic-bezier(.13,.68,.24,1)}
+  100% {transform:translateY(-66.3%)}
+}
+@keyframes sls-next-swipe {
+  0%,24% {transform:none;animation-timing-function:cubic-bezier(.42,0,.8,.6)}
+  54% {transform:translate(-1cqw,-47cqh) rotate(-6deg)}
+  68% {transform:translate(3cqw,-51cqh) rotate(-12deg)}
+  100% {transform:translate(24cqw,-28cqh) rotate(-23deg)}
+}

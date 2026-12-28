@@ -1,0 +1,62 @@
+.portfolio-home .project-detail-modal[data-project="hubx"] .project-detail-content .hx-research {
+  h4,h5 {color:var(--hx-ink);font-weight:600;margin:0;letter-spacing:-.025em;line-height:1.25}
+  h4 {font-size:clamp(22px,2vw,28px)}
+  h5 {display:flex;align-items:center;gap:9px;font-size:clamp(17px,1.5vw,20px)}
+  .hx-map {container-type:inline-size}
+  .hx-map header {display:flex;gap:4px 20px;align-items:baseline;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
+  .hx-map header p {margin:0;font-size:14px;line-height:1.45}
+  .hx-board {
+    --note-gap:clamp(10px,1.3cqw,18px);
+    display:grid;gap:var(--note-gap);padding:clamp(14px,2.4cqw,30px);border-radius:18px;
+
+    grid-template-columns:minmax(0,2fr) minmax(0,1.1fr) minmax(0,2fr);row-gap:24px;
+    background:radial-gradient(ellipse at center,var(--surface),var(--cream));
+  }
+  .hx-operator {grid-area:1/2/3/3;align-self:center;text-align:center}
+  .hx-operator strong {
+    display:block;max-width:12ch;margin:auto;text-wrap:balance;font-weight:600;
+    color:var(--hx-ink);letter-spacing:-.04em;font-size:clamp(22px,2.75cqw,36px);line-height:1.1;
+  }
+  .hx-operator span {display:block;margin-top:8px;color:var(--hx-body);font-size:15px}
+  .hx-quadrant {display:grid;grid-template-rows:auto 1fr;gap:10px}
+  .hx-quadrant h5 {color:var(--accent);font-size:clamp(17px,1.75cqw,21px)}
+  .hx-quadrant ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--note-gap);list-style:none;padding:0;margin:0}
+  .hx-quadrant li {
+    padding:clamp(11px,1.35cqw,18px);color:var(--story-ink);background:white;
+    box-shadow:0 4px 8px -4px #3c322728,0 1px 1px #3c32270a;
+    font-size:clamp(14px,1.35cqw,16px);line-height:1.4;letter-spacing:-.01em;text-wrap:pretty;
+  }
+  @container (width < 750px) {
+    .hx-board {grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}
+    .hx-operator {grid-area:1/1/2/-1}
+    .hx-operator strong {max-width:none}
+    .hx-operator span {margin-top:5px;font-size:14px}
+  }
+  @container (width < 600px) {
+    .hx-board {grid-template-columns:minmax(0,1fr)}
+  }
+  .hx-priorities {margin-top:clamp(32px,4vw,56px)}
+  .hx-priorities ol {display:grid;list-style:none;margin:22px 0 0;padding:0;gap:clamp(16px,2vw,28px);grid-template-columns:repeat(4,minmax(0,1fr))}
+  .hx-priorities figure {margin:0}
+  .hx-priorities figure > button {aspect-ratio:1.46;border:0;background:#22232b;border-radius:14px;cursor:zoom-in}
+  /* Show the relevant control and keep the full frame for the lightbox. */
+  .hx-priorities figure > button img {position:absolute;top:0;left:0;max-width:none;width:var(--scale);height:auto;transform:translate(var(--x),var(--y))}
+  [data-detail="holiday"] {--scale:315%;--x:-26.5%;--y:-22%}
+  [data-detail="groups"] {--scale:418%;--x:-19.6%;--y:-20%}
+  [data-detail="access"] {--scale:296%;--x:-52%;--y:-59%}
+  [data-detail="time-review"] {--scale:356%;--x:-57.5%;--y:-21%}
+  .hx-priorities .preview-enlarge {top:8px;right:8px;width:30px;height:30px}
+  .hx-priorities figcaption {margin-top:16px;font-size:15px;line-height:1.5}
+  .hx-priorities h5 {margin-bottom:7px}
+  .hx-priorities h5 span {font:italic 24px/1 "Instrument Serif",Georgia,serif;letter-spacing:-.03em;color:var(--accent)}
+  @media(max-width:900px) {
+    .hx-priorities ol {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+    .hx-priorities figcaption {margin-top:10px;font-size:14px}
+  }
+  @media(max-width:540px) {
+    .hx-priorities ol {gap:18px 12px;margin-top:16px}
+    .hx-priorities h5 {gap:6px;font-size:16px}
+    .hx-priorities h5 span {font-size:19px}
+    .hx-priorities .preview-enlarge {top:auto;bottom:4px;right:4px;width:26px;height:26px}
+  }
+}

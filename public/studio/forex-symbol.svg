@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 660" width="960" height="660">
+  <rect width="960" height="660" fill="#253c71"/>
+  <g transform="rotate(-2 480 330)" font-family="Arial, Helvetica, sans-serif">
+    <rect x="57" y="77" width="851" height="520" rx="35" fill="#132342" opacity=".6"/>
+    <rect x="51" y="61" width="851" height="520" rx="35" fill="#20232e" stroke="#596074" stroke-width="3"/>
+    <g transform="translate(113 123)">
+      <rect width="68" height="68" rx="18" fill="#246bf2"/>
+      <path d="M15 24H51L42 15M53 44H17L26 53" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="207" y="173" font-size="46" fill="#d3d9ea">Forex · Major FX</text>
+    <text x="103" y="371" font-size="151" font-weight="700" letter-spacing="-7" fill="#fff">AUD<tspan fill="#81acff">/</tspan>USD</text>
+    <path d="M113 420H838" stroke="#41475a" stroke-width="3"/>
+    <text x="115" y="508" font-size="45" fill="#aab4c9">Execution</text>
+    <text x="838" y="508" text-anchor="end" font-size="51" font-weight="600" fill="#fff">Market</text>
+  </g>
+</svg>

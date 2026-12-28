@@ -1,0 +1,53 @@
+.portfolio-home .project-detail-modal[data-project="slshub"] #key-decisions .sls-workflows {
+  margin-top:clamp(42px,5vw,72px);
+  article {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.94fr);align-items:center;
+    gap:clamp(28px,4vw,58px);scroll-margin-top:90px;
+    & + & {margin-top:clamp(36px,4vw,56px)}
+  }
+  .workflow-copy > span {display:block;margin-bottom:12px;color:var(--accent);font-size:15px;font-weight:550}
+  h3 {font-size:clamp(23px,2.15vw,31px);line-height:1.13;font-weight:550;letter-spacing:-.04em;text-wrap:balance}
+  .workflow-copy p {margin:15px 0 0;font-size:16px;line-height:1.58;color:var(--story-copy);max-width:68ch}
+  .workflow-examples {
+    display:grid;align-items:center;grid-template-columns:1fr 1.22fr;gap:clamp(14px,1.5vw,22px);
+    padding:clamp(20px,2.3vw,32px);background:linear-gradient(125deg,var(--surface),var(--cream));border-radius:22px;
+  }
+  .workflow-examples .workflow-detail {
+    display:grid;align-content:start;gap:10px;min-width:0;cursor:zoom-in;text-align:left;
+    &:focus-visible {border-radius:8px}
+  }
+  .workflow-label {display:flex;align-items:center;justify-content:space-between;gap:4px;font:550 14px/1.35 'DM Sans',sans-serif;color:var(--story-copy)}
+  .workflow-label svg {flex:none;color:var(--accent)}
+  .workflow-crop {
+    display:block;position:relative;overflow:hidden;border-radius:10px;background:white;
+    box-shadow:0 2px 4px #2823210b,0 9px 22px #2823210f;
+    img {position:absolute;display:block;max-width:none;max-height:none;height:auto;border-radius:0;box-shadow:none}
+    > span {position:absolute;border-radius:5px;box-shadow:inset 0 0 0 2px var(--toast);opacity:0;pointer-events:none}
+  }
+  .workflow-detail:is(:hover,:focus-visible) .workflow-crop > span {opacity:1}
+  #hub-patrols .workflow-examples {grid-template-columns:1fr 1.01fr;background:linear-gradient(130deg,#e6eef0,#e3ebef)}
+  #hub-nippers .workflow-examples {
+    grid-template-columns:minmax(0,2.75fr) minmax(0,1fr);background:linear-gradient(135deg,var(--latte),var(--surface));
+    .workflow-detail:last-child {grid-area:1/2/3/3}
+  }
+  .award-gallery-link {margin-top:20px}
+  @media(max-width:960px) {
+    article {grid-template-columns:minmax(0,1fr);gap:20px}
+    .workflow-copy > span {margin-bottom:8px}
+    .workflow-copy p {margin-top:10px;max-width:none}
+    .workflow-examples {padding:24px;gap:20px}
+  }
+  @media(max-width:620px) {
+    .workflow-examples,#hub-patrols .workflow-examples,#hub-nippers .workflow-examples {
+      grid-template-columns:minmax(0,1fr);padding:16px;gap:20px;border-radius:18px;
+    }
+    #hub-nippers .workflow-examples .workflow-detail:last-child {grid-area:auto;width:min(58%,180px);justify-self:center}
+    .workflow-examples .workflow-detail {gap:7px}
+    .workflow-copy p {font-size:15px}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .workflow-crop > span {transition:opacity .24s ease}
+    .workflow-label svg {transition:transform .25s ease}
+    .workflow-detail:is(:hover,:focus-visible) .workflow-label svg {transform:translate(2px,-2px)}
+  }
+}

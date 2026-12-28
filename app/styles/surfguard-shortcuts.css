@@ -1,0 +1,139 @@
+.portfolio-home .project-detail-modal[data-project="surfguard"] #case-context .sg-shortcuts {
+  --sg-blue:#34529b;
+  --sg-ease:cubic-bezier(.2,.75,.25,1);
+  > p {max-width:80ch;margin-bottom:21px}
+  h5 {margin:0;display:flex;align-items:center;gap:8px;font-size:17px;line-height:1.3;letter-spacing:-.02em}
+  button {text-align:left;border:0;background:none}
+  .sg-shortcuts-demo {
+    display:grid;grid-template-columns:26% minmax(0,1fr);border:1px solid var(--rule);
+    border-radius:20px;overflow:hidden;color:#282a30;background:var(--surface);
+  }
+  .sg-shortcut-menu {
+    grid-column:2;padding:20px;
+    h5 {margin:0 2px 14px;justify-content:space-between}
+    h5 span {font-size:14px;letter-spacing:0;font-weight:450;color:var(--story-copy)}
+    > div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    button {
+      display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-content:start;align-items:center;
+      padding:13px;line-height:1.28;background:white;border-radius:11px;box-shadow:0 1px 4px #30291a0a;
+      border:1px solid var(--rule);
+      span {font-size:13px;color:#555961}
+      strong {grid-column:1/-1;font-size:15px;text-wrap:pretty;letter-spacing:-.015em}
+      svg {color:#727780;fill:transparent}
+      &[aria-pressed=true] svg {color:var(--sg-blue);fill:currentColor}
+      &:is(:focus-visible,:hover) {border-color:#8999bc;box-shadow:0 3px 12px #20326910}
+    }
+  }
+  .sg-shortcut-list {
+    grid-column:1;grid-row:1;background:#e3e8f4;border-right:1px solid #d1d7e6;padding:20px 14px;
+    h5 {padding:0 7px 13px;border-bottom:1px solid #c4ccdf;margin:0 0 10px}
+    h5 svg {color:var(--sg-blue);fill:currentColor}
+    ul {list-style:none;display:grid;gap:2px;margin:0;padding:0}
+    li,> span:not(.sr-only) {display:block;font-size:14px;line-height:1.35;padding:5px 8px;border-radius:8px}
+    @media(min-width:841px) {
+      li {padding-block:3px}
+    }
+    li[data-related=true] {background:#fff;color:var(--sg-blue)}
+  }
+  .sg-menu-links {
+    display:flex;align-items:center;justify-content:flex-end;gap:18px;flex-wrap:wrap;margin-top:8px;
+    button,a {display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-weight:550;font-size:14px;min-height:34px;padding:0}
+    button {cursor:zoom-in}
+    button:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:4px}
+  }
+  .sg-released {
+    margin-top:16px;padding-top:18px;border-top:1px solid var(--rule);
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 22px;
+    h5 {grid-column:1/-1;font-size:15px;color:var(--accent);letter-spacing:0}
+    > div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:start}
+    button {position:relative;display:grid;grid-template-columns:62px 1fr;gap:3px 10px;cursor:zoom-in;padding:0}
+    img {box-shadow:none;filter:none}
+    .sg-guide-thumb {grid-row:1/3;align-self:center;object-fit:cover;object-position:top;width:100%;height:46px;border-radius:6px;border:1px solid var(--rule)}
+    button > span:nth-child(2) {font-size:15px;line-height:1.35;font-weight:550}
+    button svg {display:inline;margin-left:6px;color:var(--accent)}
+    button:is(:hover,:focus-visible) > span:nth-child(2) {color:var(--accent)}
+    small {font-size:13px;line-height:1.4;color:var(--graphite)}
+    a {display:flex;align-items:center;font-size:13px;gap:2px;min-height:24px}
+    .sg-evidence-preview {
+      position:absolute;bottom:calc(100% + 10px);left:0;width:min(325px,80vw);
+      z-index:3;padding:13px 16px;background:white;border:1px solid var(--rule);border-radius:15px;
+      box-shadow:0 8px 32px #3726191c;font-size:13px;line-height:1.46;
+      opacity:0;visibility:hidden;pointer-events:none;
+      &::after {content:"";position:absolute;inset:100% 0 auto;height:12px}
+      img {display:block;margin:0 auto;max-height:min(24vh,185px);width:100%;object-fit:contain}
+      strong {display:block;margin:10px 0 4px;font-size:14px;line-height:1.36}
+    }
+    > div:last-child .sg-evidence-preview {left:auto;right:0}
+    @media(hover:hover) and (min-width:671px) and (min-height:620px) {
+      button[data-preview=true] .sg-evidence-preview {opacity:1;visibility:visible;pointer-events:auto}
+    }
+  }
+  @media(max-width:1000px) {
+    .sg-shortcut-menu {padding:14px}
+    .sg-shortcut-menu button {padding:10px}
+    .sg-shortcut-list {padding:14px 8px}
+    .sg-released {gap:14px}
+    .sg-released button {grid-template-columns:48px 1fr;gap:3px 7px}
+    .sg-released button svg {display:none}
+    .sg-released > div {grid-template-columns:1fr}
+    .sg-released a {justify-self:start;margin-left:55px}
+  }
+  @media(max-width:840px) {
+    .sg-shortcuts-demo {grid-template-columns:minmax(0,1fr)}
+    .sg-shortcut-menu,.sg-shortcut-list {grid-area:auto}
+    .sg-shortcut-list {
+      padding:14px;border-right:0;border-top:1px solid #d1d7e6;
+      h5 {padding:0;border-bottom:0}
+      ul {display:flex;flex-wrap:wrap;gap:6px}
+      li {padding:5px 9px;font-size:13px;background:#f8faff}
+    }
+  }
+  @media(max-width:670px) {
+    > p {font-size:15px;line-height:1.48;margin:9px 0 16px}
+    .sg-shortcuts-demo {border-radius:16px}
+    .sg-shortcut-menu {
+      padding:10px;
+      h5 {flex-wrap:wrap;gap:3px 10px;margin:3px 2px 10px}
+      h5 span {font-size:13px}
+      > div {grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+      button {
+        padding:8px;gap:3px;overflow-wrap:anywhere;
+        span {font-size:12px}
+        strong {font-size:14px}
+        svg {width:15px}
+      }
+      button:last-child {min-height:44px;grid-column:1/-1;grid-template-columns:1fr 1fr auto}
+      button:last-child strong {grid-area:1/2}
+    }
+    .sg-menu-links {justify-content:space-between;gap:4px}
+    .sg-shortcut-list {padding:10px}
+    .sg-shortcut-list h5 {margin-bottom:7px;font-size:15px}
+    .sg-shortcut-list li {padding:4px 7px}
+    .sg-menu-links :is(a,button) {font-size:13px;gap:4px}
+    .sg-released {
+      grid-template-columns:minmax(0,1fr);gap:5px;margin-top:9px;padding-top:12px;
+      button {align-items:center;min-height:44px}
+      button svg {display:inline}
+      button > span:nth-child(2) {font-size:14px;grid-row:1/3}
+      .sg-guide-thumb {height:34px}
+      small {display:none}
+      > div {grid-template-columns:minmax(0,1fr) auto;align-items:center}
+      a {margin:0;min-height:40px}
+    }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .sg-shortcut-menu button {
+      transition:box-shadow .25s,border-color .25s,transform .32s var(--sg-ease);
+      svg {transition:fill .22s,color .22s,transform .32s var(--sg-ease)}
+      &:active {transform:scale(.98)}
+      &:is(:hover,:focus-visible) svg {transform:translateY(-2px)}
+    }
+    .sg-shortcut-list li {transition:background-color .24s,color .24s}
+    .sg-evidence-preview {
+      transform:translateY(5px);transition:opacity .2s,transform .3s var(--sg-ease),visibility .2s;
+    }
+    .sg-released button[data-preview=true] .sg-evidence-preview {transform:none;transition-delay:.12s}
+    .sg-released button svg {transition:transform .32s var(--sg-ease)}
+    .sg-released button:is(:hover,:focus-visible) svg {transform:scale(1.2)}
+  }
+}

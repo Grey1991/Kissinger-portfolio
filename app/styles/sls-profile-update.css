@@ -1,0 +1,112 @@
+.portfolio-home .project-detail-modal[data-project="slshub"] #hub-development .profile-finished {
+  .profile-update {margin-bottom:clamp(40px,5vw,72px)}
+  .profile-update > p {max-width:73ch;margin:12px 0 24px}
+  .profile-update button,.pending-edit-link {cursor:pointer}
+  .profile-update :is(input,button):focus-visible,.pending-edit-link:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+  .update-demo {
+    display:grid;grid-template-columns:minmax(266px, .95fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);
+    padding:clamp(24px,3vw,42px);align-items:center;border-radius:22px;background:linear-gradient(120deg,var(--surface),var(--latte));
+    fieldset,figure,form {min-width:0}
+    legend {font-size:19px;font-weight:600;letter-spacing:-.03em;margin-bottom:6px}
+    label {display:flex;align-items:center;gap:12px;cursor:pointer;padding:15px 0;border-bottom:1px solid var(--rule)}
+    label span {font-size:16px;line-height:1.35;font-weight:550}
+    input {accent-color:var(--accent);width:19px;height:19px;cursor:pointer;flex:none}
+    small {display:block;color:var(--story-copy);font-size:13px;font-weight:400;margin-top:3px}
+    figcaption {margin-top:18px}
+    figcaption p,.update-actions button {font-size:14px}
+    figcaption p {margin-top:5px;color:var(--story-copy);line-height:1.45;min-height:3em}
+    .result-image {display:block;position:relative;width:100%;aspect-ratio:2.12;overflow:hidden;background:#eee;cursor:zoom-in;border-radius:11px;box-shadow:0 9px 24px #392b2015,0 2px 4px #392b2012}
+    .result-image img {width:100%;height:100%;display:block;object-fit:cover;object-position:top;max-height:none;box-shadow:none;border-radius:0}
+    .result-image > .preview-enlarge {top:auto;bottom:9px;right:9px}
+    button:disabled {cursor:default;opacity:.5}
+  }
+  .update-actions {display:flex;gap:8px 16px;align-items:center;flex-wrap:wrap;margin-top:20px}
+  .run-update {border-radius:28px;display:flex;align-items:center;gap:10px;padding:12px 20px;min-height:44px;background:var(--cocoa);color:white;font-weight:550}
+  .run-update:hover:enabled {background:var(--accent)}
+  .update-failure,.pending-edit-link {color:var(--cocoa);min-height:44px;font-weight:550;text-decoration:underline;text-decoration-color:var(--toast);text-underline-offset:4px}
+  .update-failure:hover:enabled,.pending-edit-link:hover {color:var(--accent);text-decoration-color:currentColor}
+  .pending-edit-link {display:inline-flex;align-items:center;gap:7px;margin:-15px 0 21px;font-size:15px}
+  .update-prompts {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,54px);margin-top:32px;
+    figure {min-width:0;display:grid;grid-template-rows:1fr auto auto}
+    p {font-size:15px;line-height:1.5;margin-top:7px;color:var(--story-copy)}
+    .prompt-choices {display:flex;gap:0 clamp(10px,1.6vw,22px);flex-wrap:wrap;border-bottom:1px solid var(--rule);margin:10px 0 14px}
+    .prompt-choices button {font-size:clamp(13px,4vw,14px);color:var(--story-copy);font-weight:500;min-height:44px;border-bottom:2px solid transparent}
+    .prompt-choices button:is(:hover,[aria-pressed=true]) {color:var(--cocoa);border-bottom-color:var(--accent)}
+    .prompt-image {position:relative;display:grid;place-items:center;width:100%;background:var(--surface);aspect-ratio:1.56;overflow:hidden;border-radius:14px;cursor:zoom-in}
+    .prompt-image img {position:absolute;width:94%;height:91%;max-height:none;object-fit:contain;box-shadow:none;border-radius:0}
+    .prompt-image > .preview-enlarge {width:32px;height:32px;right:7px;top:7px}
+  }
+  .profile-update strong {display:block;font-size:clamp(16px,1.4vw,19px);line-height:1.25;letter-spacing:-.025em;font-weight:600}
+  @media (max-width:850px) {
+    .update-demo {grid-template-columns:1fr;gap:20px}
+    .update-demo fieldset {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .update-demo legend {margin:0}
+    .update-actions {margin-top:14px}
+  }
+  @media (max-width:720px) {
+    .update-prompts {grid-template-columns:1fr}
+    .update-demo {padding:18px}
+    .update-demo fieldset {grid-template-columns:1fr;gap:0}
+    .update-demo label {padding:11px 0}
+    .update-demo .result-image > .preview-enlarge {width:28px;height:28px;bottom:4px;right:4px}
+    .update-actions {gap:4px 12px}
+    .run-update {padding-inline:15px}
+    .update-demo figcaption p {min-height:0}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .profile-update button {transition:color .2s,background-color .2s,border-color .2s}
+    .prompt-image img {animation:profile-response .32s cubic-bezier(.22,.7,.25,1)}
+    .result-image:not([data-result="edit"]) img {animation:profile-receipt .38s cubic-bezier(.2,.7,.3,1)}
+    .result-image[data-result="error"] {--receipt-top:19.8%;--receipt-end:30%}
+  }
+}
+@keyframes profile-response {
+  from {opacity:.3;transform:translateY(-5px)}
+  to {opacity:1;transform:none}
+}
+
+/* Reveal the original feedback strip in place, keeping the surrounding form still. */
+@keyframes profile-receipt {
+  from {clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 var(--receipt-top,18.6%),20% var(--receipt-top,18.6%),20% var(--receipt-end,28.5%),80% var(--receipt-end,28.5%),80% var(--receipt-top,18.6%),0 var(--receipt-top,18.6%))}
+  to {clip-path:polygon(0 0,100% 0,100% 100%,0 100%,0 var(--receipt-end,28.5%),20% var(--receipt-end,28.5%),20% var(--receipt-end,28.5%),80% var(--receipt-end,28.5%),80% var(--receipt-end,28.5%),0 var(--receipt-end,28.5%))}
+}
+
+.portfolio-home .project-detail-modal[data-project="slshub"] #hub-development .profile-update {
+  .prompt-image[data-prompt="Confirmation"] img {max-width:374px}
+  .family-contacts {
+    display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.75fr);gap:clamp(24px,4vw,54px);
+    margin-top:32px;border-top:1px solid var(--rule);padding-top:32px;align-items:center;
+    p {font-size:15px;color:var(--story-copy);line-height:1.55;margin-top:12px}
+    figure {min-width:0;background:var(--surface);border-radius:18px;padding:clamp(16px,2vw,26px);container-type:inline-size}
+    figcaption {display:flex;align-items:center;justify-content:space-between;gap:8px}
+    figcaption strong {font-size:17px}
+    figcaption button {display:flex;gap:7px;align-items:center;font-weight:550;color:var(--cocoa);font-size:14px;min-height:40px}
+    figcaption button:hover {text-decoration:underline;text-underline-offset:4px}
+    figure p {min-height:3em;font-size:14px}
+    .contact-switch {display:flex;gap:6px;margin:6px 0 16px;flex-wrap:wrap}
+    .contact-switch button {font-size:14px;line-height:1.25;padding:9px 14px;border-radius:30px;color:var(--cocoa);border:1px solid transparent}
+    .contact-switch button[aria-pressed="true"] {background:#fff;border-color:var(--toast);box-shadow:0 2px 4px #58371a0d}
+    .contact-switch button:hover {background:var(--cream)}
+    .contact-row + .contact-row {margin-top:14px}
+    .contact-row > span {display:block;font-size:14px;font-weight:550;line-height:1.4;margin-bottom:6px;color:var(--story-ink)}
+    .contact-row > div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .contact-row div span {display:block;position:relative;aspect-ratio:191/57;border-radius:6px;overflow:hidden;opacity:.62}
+    .contact-row div span[data-match="true"] {outline:1.5px solid var(--toast);opacity:1}
+    .contact-row img {position:absolute;display:block;width:523.56%;max-width:none;height:auto;max-height:none;border-radius:0;box-shadow:none}
+    @container (max-width:510px) {
+      .contact-row > div {grid-template-columns:repeat(2,minmax(0,1fr))}
+      .contact-switch button {font-size:13px;padding:9px 10px}
+    }
+    @container (max-width:276px) {
+      .contact-switch button {font-size:12px;padding-inline:6px}
+      figcaption strong {font-size:15px}
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .contact-row div span {transition:opacity .24s,outline-color .24s}
+    }
+  }
+  @media (max-width:850px) {
+    .family-contacts {grid-template-columns:minmax(0,1fr);gap:15px}
+  }
+}

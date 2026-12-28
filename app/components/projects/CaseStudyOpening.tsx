@@ -1,38 +1,52 @@
-'use client';
-
 import { ArrowDown, ExternalLink } from 'lucide-react';
-import type { ReactNode } from 'react';
 import { CASE_PRESENTATIONS } from '../../data/case-study-presentation';
+import { openingPrints } from '../../data/case-opening-art';
 import { PortfolioImage } from '../ui/PortfolioImage';
-import { SurfGuardComparisons } from './SurfGuardComparisons';
-import { CourtCanvaContext } from './CourtCanvaContext';
+import '../../styles/sls-opening.css';
 
 type Props = {
-  project: { id: string; title: string; image?: string; backgroundImage?: string };
+  project: { id: string; image?: string };
   onInspect: (src: string) => void;
+  highlightId?: string;
   onNavigate: (id: string) => void;
-  leadingMedia?: ReactNode;
 };
 
-/** A representative cover, not a second gallery of detailed UI screenshots. */
-export function CaseStudyOpening({ project, onInspect, onNavigate, leadingMedia }: Props) {
-  const presentation = CASE_PRESENTATIONS[project.id];
-  if (!presentation) return null;
-  return <section id="case-overview" tabIndex={-1} className="case-opening" aria-label={`${presentation.name} overview`}>
-    <header className="case-opening-copy">
-      <div><p className="case-opening-category">{presentation.category}</p><h2>{presentation.name}</h2></div>
-      <p className="case-opening-headline">{presentation.purpose ?? presentation.headline}</p>
-    </header>
-    {leadingMedia ?? (project.id === 'courtcanva' ? <CourtCanvaContext /> : project.id === 'surfguard' ? <SurfGuardComparisons kind="dashboard-comparison" onInspect={onInspect} compact /> : project.image && <button type="button" className={`case-cover ${project.id === 'nootee' ? 'case-cover-nootee' : ''}`} onClick={() => onInspect(project.image!)} aria-label={`Enlarge ${presentation.name} project cover`}
-      style={project.backgroundImage && project.id !== 'nootee' ? { backgroundImage: `url("${project.backgroundImage}")`, backgroundSize: 'cover', backgroundPosition: 'center' } : undefined}>
-      <PortfolioImage src={project.image} alt={`${presentation.name}: ${presentation.purpose ?? presentation.headline}`} loading="eager" className="block h-auto w-full" sizes="(min-width: 1024px) 90vw, 100vw" />
-    </button>)}
-    <div className="case-cover-footer">
-      <p className="case-opening-status"><span aria-hidden="true" />{presentation.status}</p>
-      <div className="case-cover-actions">
-        <button type="button" className="case-opening-link" onClick={() => onNavigate(presentation.navigation[0].id)}>Explore the design <ArrowDown size={15} aria-hidden="true" /></button>
-        {presentation.prototypeUrl && <a className="case-opening-link" href={presentation.prototypeUrl} target="_blank" rel="noopener noreferrer">Open clickable prototype <ExternalLink size={14} aria-hidden="true" /></a>}
+export function CaseStudyOpening({ project, onInspect, onNavigate, highlightId }: Props) {
+  const study = CASE_PRESENTATIONS[project.id];
+  const prints = openingPrints(project.id, project.image);
+  if (!study || !prints) return null;
+  return (
+    <section id="case-overview" className="case-opening sls-opening" tabIndex={-1} aria-label={`${study.name} overview`}>
+      <div className="sls-opening-stage">
+        <header>
+          <p className="sls-opening-label">
+            {study.category}
+            {study.status && <span className="case-opening-status"><span aria-hidden="true" />{study.status}</span>}
+          </p>
+          <h2>
+            {study.name}
+            <svg viewBox="0 0 154 16" aria-hidden="true">
+              <path pathLength="1" d="M3 11Q37 3 78 6T151 4M33 14Q73 9 106 11" />
+            </svg>
+          </h2>
+          <p className="sls-opening-purpose">{study.purpose ?? study.headline}</p>
+          <p className="sls-opening-role">{study.contribution.split(' · ')[0]}</p>
+          <button className="case-opening-link" type="button" onClick={() => onNavigate(highlightId ?? study.navigation[0].id)}>
+            Explore the design <ArrowDown size={16} aria-hidden="true" />
+          </button>
+          {study.prototypeUrl && <a className="case-prototype-link" href={study.prototypeUrl} target="_blank" rel="noopener noreferrer">
+            Open clickable prototype <ExternalLink size={14} aria-hidden="true" />
+          </a>}
+        </header>
+        <div className="sls-prints">
+          <button type="button" className="sls-patrol-print" onClick={() => onInspect(prints.back)} aria-label={`Enlarge ${prints.backAlt}`}>
+            <span><PortfolioImage src={prints.back} alt={prints.backAlt} loading="eager" sizes="(min-width: 760px) 65vw, 110vw" /></span>
+          </button>
+          <button type="button" className="sls-device-print" onClick={() => onInspect(prints.frontOriginal)} aria-label={`Enlarge ${prints.frontAlt}`}>
+            <PortfolioImage src={prints.front} alt={prints.frontAlt} loading="eager" sizes="(min-width: 760px) 36vw, 68vw" />
+          </button>
+        </div>
       </div>
-    </div>
-  </section>;
+    </section>
+  );
 }
