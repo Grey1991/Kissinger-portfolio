@@ -14,6 +14,10 @@
     .hub-chapter h4 {font-size:clamp(18px,1.6vw,22px);line-height:1.25;letter-spacing:-.025em;font-weight:580;color:var(--sc-ink)}
     .hub-chapter button:focus-visible {outline:3px solid var(--accent);outline-offset:4px}
     .hub-chapter .sc-shot {position:relative;display:block;width:100%;overflow:hidden;cursor:zoom-in;background:white;border-radius:14px;border:1px solid var(--sc-rule);box-shadow:0 4px 12px #34281408}
+    @media(max-width:760px) {
+      #case-context figure img {aspect-ratio:auto 7748/4160}
+      #journey .cursor-zoom-in img {aspect-ratio:auto 3294/1812}
+    }
     .sc-shot img {display:block;box-shadow:none;width:100%;height:auto;border-radius:0}
     .sc-shot > .preview-enlarge {width:32px;height:32px;top:8px;right:8px}
     .sc-player {background:var(--hub-wash);border-radius:24px;padding:clamp(20px,3vw,38px);color:var(--sc-ink)}

@@ -21,6 +21,10 @@
     }
     .cc-label,.cc-studio a {display:inline-flex;align-items:center;gap:5px;font-size:15px;font-weight:600;color:var(--accent)}
     .cc-label {margin-bottom:12px}
+    @media(max-width:760px) {
+      :is(.cc-estimate,.cc-pair) .cc-screen img {aspect-ratio:auto 2160/1296}
+      .cc-pair figure:first-child .cc-screen img {aspect-ratio:auto 5760/3024}
+    }
     .cc-tasks {
       display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 clamp(26px,4vw,50px);padding:26px 0;
       background:var(--hub-wash);border-radius:20px;list-style:none;

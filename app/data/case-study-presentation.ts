@@ -103,7 +103,7 @@ export const CASE_PRESENTATIONS: Record<string, CasePresentation> = {
     evidence: 'Inspect the split-view prototype and the confirmation patterns designed for changing incidents.',
     screens: [
       { src: '/surfcom icems/Split view.png', label: 'Incident workspace', alt: 'SurfCom split-view prototype with incident details, message panel and confirmed-update banner', caption: 'Incident details and communication remain in the same working view. Shown at prototype stage.' },
-      { src: '/surfcom icems/Key events + latest status.png', label: 'Events & latest state', alt: 'SurfCom key events and latest confirmed incident status', caption: 'Confirmed status and event timestamps give updates an explicit context.' },
+      { src: '/surfcom%20icems/Key%20events%20%2B%20latest%20status.png', label: 'Events & latest state', alt: 'SurfCom key events and latest confirmed incident status', caption: 'Confirmed status and event timestamps give updates an explicit context.' },
     ],
     order: ['design-highlights', 'safety-rails', 'case-context', 'incident-scenario', 'journey', 'wrapup', 'demo-video'],
     navigation: [{ id: 'design-highlights', label: 'Layout exploration' }, { id: 'incident-scenario', label: 'The response timeline' }, { id: 'safety-rails', label: 'Risk scenarios & solutions' }, { id: 'case-context', label: 'Bondi Beach · Example incident #L230215003' }, { id: 'wrapup', label: 'Final Product' }, { id: 'demo-video', label: 'Prototype walkthrough' }],

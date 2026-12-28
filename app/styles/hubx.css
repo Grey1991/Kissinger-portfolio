@@ -169,6 +169,13 @@
     .hx-proof .preview-enlarge {top:auto;bottom:4px;right:4px;width:26px;height:26px}
     .hx-proof figcaption {margin-top:14px;font-size:15px;line-height:1.55}
     .hx-proof strong {color:var(--accent);font-weight:600;margin-right:6px}
+    @media(max-width:760px) {
+      .hx-frame .mj-trigger::before {
+        inset:50% auto auto 50%;transform:translate(-50%,-50%);
+        min-width:44px;width:100%;height:max(100%,44px);
+      }
+      .hx-frame [data-join-lens][data-open=true] {pointer-events:auto}
+    }
     @media(max-width:1049px) {
       .hx-switch button {padding:8px 12px}
     }

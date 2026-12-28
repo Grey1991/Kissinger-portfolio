@@ -14,6 +14,10 @@
       &:is(:hover,:focus-visible) {background:var(--latte);border-color:var(--toast)}
     }
     #design-system .flex:has(> a) {flex-wrap:wrap}
+    @media(max-width:760px) {
+      #design-system .cursor-zoom-in img {aspect-ratio:auto 3194/1676}
+      #design-system .grid > div:nth-child(2) .cursor-zoom-in img {aspect-ratio:auto 3198/1672}
+    }
     .sg-overview {
       display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:clamp(24px,4vw,56px);
       p {margin:14px 0 0;max-width:56ch}
@@ -224,6 +228,22 @@
         ul {display:flex;flex-wrap:wrap;gap:4px 0;padding:0;list-style:none}
         li {font-size:inherit;line-height:1.5}
         li:not(:last-child)::after {content:"·";color:var(--accent);margin-inline:10px}
+      }
+      @media(max-width:760px) {
+        figcaption :is(.sg-variant-switch,.sg-variant-links) button,figcaption a {min-height:44px}
+        /* Let the QA annotations determine the height on narrow screens. */
+        .sg-ownership-stage:has(> :not([inert]) > [data-variant="checks"]:not([inert])) {
+          aspect-ratio:auto;
+          > [data-view="devices"], [data-variant="checks"] {position:relative}
+          [data-variant="checks"] {
+            width:100%;gap:18px;
+            .sg-check-question,.sg-check-tablet,.sg-check-phone {font-size:14px;line-height:1.4}
+            .sg-check-question strong {font-size:16px}
+            .sg-check-tablet,.sg-check-phone {grid-template-columns:1fr;gap:8px}
+            strong {display:inline;margin-right:6px}
+            .preview-enlarge {width:26px;height:26px}
+          }
+        }
       }
       @media(max-width:870px) {
         grid-template-columns:1fr;gap:16px;

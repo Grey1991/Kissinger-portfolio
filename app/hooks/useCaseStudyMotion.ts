@@ -89,7 +89,8 @@ export function useCaseStudyMotion(ref: RefObject<HTMLElement | null>, projectId
 
     // Let the leading edge enter the viewport before starting the motion.
     // The observed elements keep their full layout size, even when pending.
-    const inset = 52;
+    const compact = window.matchMedia('(max-width:760px)').matches;
+    const inset = compact ? 16 : 52;
     const observer = new IntersectionObserver(entries => {
       const visible = entries.filter(entry => entry.isIntersecting)
         .sort((a, b) => {
@@ -107,7 +108,10 @@ export function useCaseStudyMotion(ref: RefObject<HTMLElement | null>, projectId
         // After a large scroll, position alone cannot tell which edge was crossed.
         const fromAbove = scrollingUp;
         // On a chapter jump or a fast fling, keep material already being read still.
-        if (element === opening || (!fromAbove && top < readingEdge) || element.matches(':focus-within')) {
+        const pastEdge = fromAbove
+          ? compact && entry.boundingClientRect.bottom > root.clientHeight - readingEdge
+          : top < readingEdge;
+        if (element === opening || pastEdge || element.matches(':focus-within')) {
           delete element.dataset.slsEnter;
           continue;
         }
@@ -137,7 +141,6 @@ export function useCaseStudyMotion(ref: RefObject<HTMLElement | null>, projectId
 
     // The mobile layout uses display:contents on the research cards.
     // Animate their buttons there, and the whole card on wider screens.
-    const compact = window.matchMedia('(max-width:760px)').matches;
     const selectors = Object.entries(groups);
     if (projectId !== 'slshub') selectors.push(...Object.entries(portfolioGroups));
     if (projectId === 'surfguard') selectors.push(...Object.entries(surfGuardGroups));

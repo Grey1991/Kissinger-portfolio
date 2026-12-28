@@ -207,6 +207,9 @@
     .chapter-options {left:50%;right:auto;transform:translateX(-50%);width:min(350px,84vw)}
     .chapter-options a {min-height:44px}
   }
+  @media(max-width:760px) {
+    .chapter-picker button {min-height:44px}
+  }
   @media(prefers-reduced-motion:no-preference) {
     .chapter-options:not([hidden]) {animation:chapter-reveal .2s ease-out}
   }

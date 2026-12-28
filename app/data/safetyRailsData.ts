@@ -7,7 +7,7 @@ export const handoverEvidence = [
   },
   {
     id: 'history', time: '15:48', title: 'Event log · Dispatched',
-    image: '/surfcom%20icems/Key%20events%20+%20latest%20status.png',
+    image: '/surfcom%20icems/Key%20events%20%2B%20latest%20status.png',
     caption: 'The same incident shows Dispatch at 15:48 in Key Events.',
   },
 ];

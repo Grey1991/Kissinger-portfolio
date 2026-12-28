@@ -58,11 +58,11 @@
 
     @media (max-width:760px) {
       [data-sls-enter]:where(:not([data-sls-enter="pending"])) {
-        animation-duration:calc(var(--sls-duration,1.1s) * .8);
-        animation-delay:calc(var(--sls-delay,0ms) * .68);
+        animation-duration:calc(var(--sls-duration,1.1s) * .6);
+        animation-delay:calc(var(--sls-delay,0ms) * .4);
       }
-      [data-sls-enter="title"] {--sls-shift:-26px}
-      [data-sls-enter="title"].case-study-heading {--sls-shift:38px}
+      [data-sls-enter="title"] {--sls-shift:-14px}
+      [data-sls-enter="title"].case-study-heading {--sls-shift:16px}
     }
     [data-sls-enter]:is(:focus-visible,:has(:focus-visible)) {animation-duration:0s;animation-delay:0s}
   }

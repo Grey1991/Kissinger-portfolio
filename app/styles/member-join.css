@@ -2,6 +2,13 @@
 
 .portfolio-home .project-detail-modal[data-project="memberjoin"] .project-detail-content {
   --mj-ease:cubic-bezier(.22,.7,.24,1);
+  @media(max-width:760px) {
+    #case-context figure img {aspect-ratio:auto 1890/1620}
+    .device-walkthrough-tabs button {min-height:44px}
+    .device-walkthrough-desktop video {aspect-ratio:2978/1794}
+    .device-walkthrough-tablet video {aspect-ratio:1294/1794}
+    .device-walkthrough-mobile video {aspect-ratio:926/1790}
+  }
   :is(#problem-goal,#scope,#joining-journey,#ui-walkthrough) {
     button {cursor:pointer}
     button:focus-visible {outline:2px solid var(--accent);outline-offset:4px}

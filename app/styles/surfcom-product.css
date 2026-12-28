@@ -42,6 +42,9 @@
     }
     @media(max-width:740px) {
       .sc-delivery {grid-template-columns:minmax(0,1fr);gap:16px}
+      /* Give lazy images a definite width before the grid sees their intrinsic size. */
+      .sc-delivery .sc-shot {grid-template-columns:minmax(0,1fr)}
+      .sc-delivery .sc-print {width:100%}
       .sc-film video,.sc-film figcaption {width:100%}
       .sc-film video {border-width:3px}
       .sc-wings {display:none}

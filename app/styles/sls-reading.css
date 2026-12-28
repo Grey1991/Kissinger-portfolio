@@ -169,6 +169,10 @@
 
 .portfolio-home .project-detail-modal[data-project="slshub"] .project-detail-content {
   #case-context figure img {aspect-ratio:6192/6588}
+  @media(max-width:760px) {
+    #design-system .grid > div strong.block {font-size:15px}
+    #design-system .grid > div strong.block + span.block {font-size:14px;line-height:1.5}
+  }
 }
 
 @keyframes hub-screen-in {from {opacity:.4;transform:translateY(5px) scale(.985)} to {opacity:1;transform:none}}
